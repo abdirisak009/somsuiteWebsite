@@ -7,6 +7,7 @@ const cmsBackendInternal =
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  output: "standalone",
   // Resolve @/ to src for existing components
   transpilePackages: [],
   async rewrites() {

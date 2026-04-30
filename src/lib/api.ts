@@ -1,14 +1,14 @@
 /**
  * Central API client for the backend.
- * - Base URL from VITE_API_BASE_URL (e.g. http://localhost:4000)
+ * - Base URL from NEXT_PUBLIC_API_BASE_URL (Next.js / Docker)
  * - JSON requests/responses
  * - Attaches JWT to protected requests via getToken()
  * - Centralized error handling
  */
 
 const getBaseUrl = (): string => {
-  const url = import.meta.env.VITE_API_BASE_URL;
-  if (!url) throw new Error("VITE_API_BASE_URL is not set");
+  const url = process.env.NEXT_PUBLIC_API_BASE_URL?.trim();
+  if (!url) throw new Error("NEXT_PUBLIC_API_BASE_URL is not set");
   return url.replace(/\/$/, "");
 };
 

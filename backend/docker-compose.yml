@@ -1,15 +1,60 @@
-# Optional: PostgreSQL matching .env defaults (host port 5434 → container 5432)
-services:
-  postgres:
-    image: postgres:16-alpine
-    environment:
-      POSTGRES_USER: somsuit
-      POSTGRES_PASSWORD: Somsuit@2026
-      POSTGRES_DB: somsuit_db
-    ports:
-      - "5434:5432"
-    volumes:
-      - somsuit_pg:/var/lib/postgresql/data
+# Full stack: Go API + Next.js, using PostgreSQL on the host (not in Docker).
+#
+# Run from repo root:
+#   docker compose -f backend/docker-compose.yml up --build
+#
+# PostgreSQL must accept TCP from Docker (listen_addresses, pg_hba for the bridge
+# subnet, e.g. 172.16.0.0/12). DATABASE_* in backend/.env except host — overridden below.
+#
+# Optional: local Postgres in Docker (host port 5434) — profile "local-db"
+#   docker compose -f backend/docker-compose.yml --profile local-db up --build
 
-volumes:
-  somsuit_pg:
+name: somsuit
+
+services:
+  backend:
+    build:
+      context: ..
+      dockerfile: backend/Dockerfile
+    env_file:
+      - .env
+    environment:
+      DATABASE_HOST: host.docker.internal
+      GIN_MODE: release
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "${BACKEND_PUBLISH_PORT:-8081}:8081"
+    restart: unless-stopped
+
+  web:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+      args:
+        CMS_BACKEND_INTERNAL_URL: http://backend:8081
+        # Browser-visible REST API (client portal). Override when building, e.g. https://api.example.com
+        NEXT_PUBLIC_API_BASE_URL: ${NEXT_PUBLIC_API_BASE_URL:-http://localhost:8081}
+        NEXT_PUBLIC_CMS_API_URL: ${NEXT_PUBLIC_CMS_API_URL:-}
+    environment:
+      CMS_BACKEND_INTERNAL_URL: http://backend:8081
+    ports:
+      - "${WEB_PUBLISH_PORT:-3000}:3000"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+#   postgres:
+#     profiles: [local-db]
+#     image: postgres:16-alpine
+#     environment:
+#       POSTGRES_USER: somsuit
+#       POSTGRES_PASSWORD: Somsuit@2026
+#       POSTGRES_DB: somsuit_db
+#     ports:
+#       - "5434:5432"
+#     volumes:
+#       - somsuit_pg:/var/lib/postgresql/data
+
+# volumes:
+#   somsuit_pg:

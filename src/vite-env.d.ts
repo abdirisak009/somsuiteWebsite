@@ -1,7 +1,8 @@
 /// <reference types="vite/client" />
 
 interface ImportMetaEnv {
-  readonly VITE_API_BASE_URL: string
+  /** @deprecated use NEXT_PUBLIC_API_BASE_URL for Next.js */
+  readonly VITE_API_BASE_URL?: string
 }
 
 interface ImportMeta {

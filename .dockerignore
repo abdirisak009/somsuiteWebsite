@@ -1,0 +1,9 @@
+node_modules
+.next
+.git
+**/.git
+*.log
+.env.local
+.DS_Store
+backend/tmp
+*.md
