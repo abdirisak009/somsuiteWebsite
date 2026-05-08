@@ -3,6 +3,9 @@ node_modules
 .git
 **/.git
 *.log
+.env
+.env.*
+!.env.example
 .env.local
 .DS_Store
 backend/tmp

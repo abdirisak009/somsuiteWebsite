@@ -1,16 +1,4 @@
 # Full stack: Go API + Next.js, using PostgreSQL on the host (not in Docker).
-#
-# Run from repo root:
-#   docker compose -f backend/docker-compose.yml up --build
-#
-# PostgreSQL must accept TCP from Docker (listen_addresses, pg_hba for the bridge
-# subnet, e.g. 172.16.0.0/12). DATABASE_* in backend/.env except host — overridden below.
-#
-# Optional: local Postgres in Docker (host port 5434) — profile "local-db"
-#   docker compose -f backend/docker-compose.yml --profile local-db up --build
-
-name: somsuit
-
 services:
   backend:
     build:
@@ -38,8 +26,9 @@ services:
         NEXT_PUBLIC_CMS_API_URL: ${NEXT_PUBLIC_CMS_API_URL:-}
     environment:
       CMS_BACKEND_INTERNAL_URL: http://backend:8081
+    # Host port defaults to 3100 so another app can keep 3000. Override: WEB_PUBLISH_PORT=3000 docker compose ...
     ports:
-      - "${WEB_PUBLISH_PORT:-3000}:3000"
+      - "${WEB_PUBLISH_PORT:-3100}:3000"
     depends_on:
       - backend
     restart: unless-stopped
