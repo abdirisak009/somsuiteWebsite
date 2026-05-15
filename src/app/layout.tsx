@@ -20,6 +20,11 @@ const outfit = Outfit({
 export const metadata: Metadata = {
   title: "Somsuite Technology",
   description: "Empowering businesses through innovative technology solutions",
+  icons: {
+    icon: [{ url: "/fave.png", type: "image/png" }],
+    apple: [{ url: "/fave.png", type: "image/png" }],
+    shortcut: "/fave.png",
+  },
 };
 
 export default function RootLayout({
