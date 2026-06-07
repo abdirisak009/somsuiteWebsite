@@ -1,117 +1,76 @@
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
-import { Palette, Code, Smartphone, Database, HeadphonesIcon, ArrowRight, CheckCircle, Network, GraduationCap, Cloud, Shield } from 'lucide-react';
+import {
+  Code,
+  Smartphone,
+  Cloud,
+  Shield,
+  Eye,
+  Briefcase,
+  Bot,
+  Server,
+  Network,
+  ArrowRight,
+  ArrowUpRight,
+  CheckCircle,
+} from 'lucide-react';
 
 const Services = () => {
 const services = [
     {
-      icon: Palette,
-      title: "Company Branding",
-      description: "Create a powerful brand identity that resonates with your target audience and sets you apart from the competition.",
-      features: [
-        "Logo Design & Brand Identity",
-        "Brand Guidelines & Strategy",
-        "Marketing Materials Design",
-        "Brand Positioning & Messaging",
-        "Visual Identity Systems"
-      ]
-    },
-    {
       icon: Code,
-      title: "Web Design & Development",
-      description: "Build stunning, responsive websites that deliver exceptional user experiences and drive business growth.",
-      features: [
-        "Custom Website Design",
-        "Responsive Development",
-        "E-commerce Solutions",
-        "CMS Integration",
-        "SEO Optimization"
-      ]
-    },
-    {
-      icon: Database,
       title: "Software Development",
-      description: "Develop custom software solutions tailored to your specific business needs and workflows.",
-      features: [
-        "Custom Software Solutions",
-        "Enterprise Applications",
-        "API Development & Integration",
-        "Database Design & Management",
-        "System Architecture"
-      ]
+      description: "Custom enterprise platforms engineered for scale, performance and longevity.",
+      features: ["API & microservices", "DevSecOps pipelines", "Performance engineering"]
     },
     {
       icon: Smartphone,
-      title: "Mobile App Development",
-      description: "Create engaging mobile applications for iOS and Android that connect with your customers on the go.",
-      features: [
-        "Native iOS & Android Apps",
-        "Cross-platform Development",
-        "UI/UX Design",
-        "App Store Optimization",
-        "Maintenance & Support"
-      ]
-    },
-    {
-      icon: HeadphonesIcon,
-      title: "IT Consultancy",
-      description: "Get expert guidance on technology strategy, digital transformation, and IT infrastructure optimization.",
-      features: [
-        "Technology Strategy",
-        "Digital Transformation",
-        "IT Infrastructure Planning",
-        "Security Assessment",
-        "Performance Optimization"
-      ]
-    },
-    {
-      icon: Network,
-      title: "Network Infrastructure",
-      description: "Design and implement robust network infrastructure solutions for seamless connectivity and optimal performance.",
-      features: [
-        "Network Design & Planning",
-        "Hardware Installation & Configuration",
-        "Network Security Implementation",
-        "Performance Monitoring",
-        "Maintenance & Support"
-      ]
-    },
-    {
-      icon: GraduationCap,
-      title: "IT Training",
-      description: "Comprehensive training programs to enhance your team's technical skills and digital literacy.",
-      features: [
-        "Custom Training Programs",
-        "Certification Preparation",
-        "Hands-on Workshops",
-        "Online Learning Modules",
-        "Progress Tracking"
-      ]
+      title: "Web & Mobile Applications",
+      description: "Beautifully designed, accessible products across web, iOS and Android.",
+      features: ["React & Next.js", "iOS / Android native", "Cross-platform Flutter"]
     },
     {
       icon: Cloud,
-      title: "Cloud Computing",
-      description: "Migrate to the cloud and leverage scalable, secure, and cost-effective cloud solutions.",
-      features: [
-        "Cloud Migration Strategy",
-        "Multi-cloud Solutions",
-        "Data Backup & Recovery",
-        "Cloud Security",
-        "Cost Optimization"
-      ]
+      title: "Cloud Solutions",
+      description: "Architecture, migration and modernization across AWS, Azure and GCP.",
+      features: ["Lift-and-shift to cloud-native", "Kubernetes & serverless", "FinOps cost optimization"]
     },
     {
       icon: Shield,
-      title: "Cyber Security",
-      description: "Protect your business with comprehensive cybersecurity solutions and threat prevention strategies.",
-      features: [
-        "Security Audits & Assessment",
-        "Threat Detection & Response",
-        "Data Protection & Encryption",
-        "Compliance Management",
-        "Employee Security Training"
-      ]
+      title: "Cybersecurity Services",
+      description: "Offensive testing, defensive architecture and compliance programs.",
+      features: ["Penetration testing", "Zero-trust architecture", "Compliance & readiness"]
+    },
+    {
+      icon: Eye,
+      title: "SOC Monitoring",
+      description: "24/7 Security Operations Center with threat hunting and incident response.",
+      features: ["SIEM/SOAR engineering", "MDR & XDR", "Tabletop & IR playbooks"]
+    },
+    {
+      icon: Briefcase,
+      title: "IT Consulting",
+      description: "Strategy, architecture and governance for technology leaders.",
+      features: ["Digital strategy", "Enterprise architecture", "Vendor selection"]
+    },
+    {
+      icon: Bot,
+      title: "AI & Automation",
+      description: "Production-grade LLM agents, RAG pipelines and intelligent automation.",
+      features: ["LLM agent platforms", "RAG & vector search", "RPA & workflow AI"]
+    },
+    {
+      icon: Server,
+      title: "Managed IT Services",
+      description: "Proactive operations and support for distributed organizations.",
+      features: ["24/7 helpdesk", "Endpoint management", "Identity & access"]
+    },
+    {
+      icon: Network,
+      title: "Infrastructure Solutions",
+      description: "On-prem, hybrid and edge infrastructure designed for resilience.",
+      features: ["Data center modernization", "Network engineering", "Disaster recovery"]
     }
   ];
 
@@ -144,61 +103,69 @@ const services = [
   ];
 
   return (
-    <div className="py-20">
+    <div className="marketing-page">
       {/* Hero Section */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-20">
-        <div className="text-center">
-          <h1 className="text-4xl md:text-5xl font-bold mb-6">
-            Our <span className="text-accent">Services</span>
+      <section className="relative overflow-hidden">
+        <div
+          className="pointer-events-none absolute inset-0 opacity-70"
+          style={{
+            background:
+              "radial-gradient(ellipse 80% 60% at 50% -10%, hsl(var(--brand-accent) / 0.22), transparent 70%)",
+          }}
+          aria-hidden
+        />
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-24">
+          <div className="inline-flex items-center gap-2 rounded-full border border-accent/20 bg-accent/10 px-4 py-1.5">
+            <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+            <span className="text-sm font-medium text-accent">Services</span>
+          </div>
+          <h1 className="mt-8 max-w-4xl text-5xl md:text-7xl font-bold leading-[1.05] tracking-tight">
+            Everything you need to build, secure and scale.
           </h1>
-          <p className="text-xl text-foreground-muted max-w-3xl mx-auto mb-8">
-            We offer comprehensive technology solutions designed to help your business 
-            thrive in the digital age. From branding to development, we've got you covered.
+          <p className="mt-8 max-w-2xl text-lg md:text-xl text-foreground-muted leading-relaxed">
+            A complete portfolio of engineering, cloud, security and AI services
+            delivered by senior teams.
           </p>
         </div>
       </section>
 
       {/* Services Grid */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-20">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-24">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {services.map((service, index) => (
-            <Card key={index} className="p-8 border-glow card-hover bg-card">
-              <div className="flex items-start space-x-4 mb-6">
-                <div className="w-16 h-16 bg-accent/10 rounded-xl flex items-center justify-center flex-shrink-0">
-                  <service.icon className="w-8 h-8 text-accent" />
-                </div>
-                <div>
-                  <h3 className="text-2xl font-bold mb-2">{service.title}</h3>
-                  <p className="text-foreground-muted">{service.description}</p>
-                </div>
+            <Card
+              key={index}
+              className="group flex flex-col p-7 border-glow card-hover bg-card"
+            >
+              <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-xl bg-accent/10 ring-1 ring-accent/20 transition-transform group-hover:scale-110">
+                <service.icon className="h-6 w-6 text-accent" />
               </div>
+              <h3 className="text-xl font-bold mb-2">{service.title}</h3>
+              <p className="text-foreground-muted leading-relaxed">{service.description}</p>
 
-              <div className="mb-6">
-                <h4 className="font-semibold mb-3">What's Included:</h4>
-                <ul className="space-y-2">
-                  {service.features.map((feature, featureIndex) => (
-                    <li key={featureIndex} className="flex items-center space-x-3">
-                      <CheckCircle className="w-5 h-5 text-accent flex-shrink-0" />
-                      <span className="text-foreground-muted">{feature}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              <ul className="mt-6 space-y-2.5">
+                {service.features.map((feature, featureIndex) => (
+                  <li key={featureIndex} className="flex items-center gap-2.5 text-sm text-foreground-muted">
+                    <ArrowRight className="h-4 w-4 shrink-0 text-accent" />
+                    <span>{feature}</span>
+                  </li>
+                ))}
+              </ul>
 
-              <div className="flex justify-end">
-                <Button variant="accent" asChild>
-                  <a href="/contact">
-                    Get Quote <ArrowRight className="ml-2 w-4 h-4" />
-                  </a>
-                </Button>
-              </div>
+              <Link
+                href="/contact"
+                className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-accent transition-colors hover:text-accent-hover"
+              >
+                Discuss this service
+                <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </Link>
             </Card>
           ))}
         </div>
       </section>
 
       {/* Process Section */}
-      <section className="bg-background-secondary py-20">
+      <section className="marketing-section-muted">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-4xl font-bold mb-4">
@@ -225,7 +192,7 @@ const services = [
       </section>
 
       {/* Why Choose Us */}
-      <section className="py-20">
+      <section className="marketing-page">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>

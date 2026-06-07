@@ -86,7 +86,7 @@ const QRCodeGenerator = () => {
   };
 
   return (
-    <div className="py-20">
+    <div className="marketing-page">
       {/* Hero Section */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-20">
         <div className="text-center">

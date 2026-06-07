@@ -1,6 +1,8 @@
 "use client";
 
 import { useState, useRef, useEffect } from 'react';
+import { usePathname } from 'next/navigation';
+import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card } from '@/components/ui/card';
@@ -24,6 +26,8 @@ const LANGUAGES = {
 };
 
 export const SupportChat = () => {
+  const pathname = usePathname();
+  const isHome = pathname === '/';
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState('');
@@ -115,7 +119,12 @@ export const SupportChat = () => {
     <>
       {/* Greeting Bubble - Mobile Responsive */}
       {showGreetingBubble && !isOpen && (
-        <div className="fixed bottom-20 sm:bottom-6 right-4 sm:right-28 z-50 animate-fade-in">
+        <div
+          className={cn(
+            "fixed z-50 animate-fade-in right-4 sm:right-28",
+            isHome ? "bottom-24 max-lg:bottom-20 lg:hidden" : "bottom-20 sm:bottom-6"
+          )}
+        >
           <div className="relative">
             <div className="bg-card border-2 border-accent/30 rounded-2xl p-3 sm:p-4 shadow-2xl max-w-[240px] sm:max-w-[280px]">
               <button 

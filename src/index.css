@@ -12,9 +12,9 @@
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     --tracking-normal: -0.01em;
 
-    /* Brand — #1d1d1d text, #4191c3 accent, white surfaces */
+    /* Brand — #1d1d1d text, #78d655 accent, white surfaces */
     --brand-primary: 0 0% 11%; /* #1d1d1d */
-    --brand-accent: 204 51% 51%; /* #4191c3 */
+    --brand-accent: 204 51% 51%; /* #78d655 */
     --brand-accent-muted: 204 45% 42%;
 
     /* Light Mode Color System - DEFAULT */

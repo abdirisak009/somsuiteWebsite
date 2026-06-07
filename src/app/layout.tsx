@@ -1,21 +1,8 @@
 import type { Metadata } from "next";
-import { Inter, Outfit } from "next/font/google";
+import { GeistSans } from "geist/font/sans";
 import { Providers } from "./providers";
 import { ConditionalLayout } from "@/components/ConditionalLayout";
 import "./globals.css";
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-sans",
-  display: "swap",
-});
-
-/** Display / metrics — distinct from body copy (hero stats, big numbers) */
-const outfit = Outfit({
-  subsets: ["latin"],
-  variable: "--font-display",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   title: "Somsuite Technology",
@@ -27,15 +14,30 @@ export const metadata: Metadata = {
   },
 };
 
+const themeInitScript = `
+(function () {
+  try {
+    var t = localStorage.getItem('moral-tech-theme');
+    document.documentElement.classList.remove('light', 'dark');
+    document.documentElement.classList.add(t === 'light' ? 'light' : 'dark');
+  } catch (e) {
+    document.documentElement.classList.add('dark');
+  }
+})();
+`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className="dark" style={{ colorScheme: "dark" }} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body
-        className={`${inter.variable} ${outfit.variable} font-sans antialiased`}
+        className={`${GeistSans.variable} ${GeistSans.className} antialiased`}
         suppressHydrationWarning
       >
         <Providers>

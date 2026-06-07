@@ -119,7 +119,7 @@ const Contact = () => {
   ];
 
   return (
-    <div className="py-20">
+    <div className="marketing-page">
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-20">
         <div className="text-center">
           <h1 className="text-4xl md:text-5xl font-bold mb-6">
@@ -358,7 +358,7 @@ const Contact = () => {
         </div>
       </section>
 
-      <section className="bg-background-secondary py-20">
+      <section className="marketing-section-muted">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-3xl md:text-4xl font-bold mb-6">
             Let&apos;s Build the <span className="text-accent">Future Together</span>

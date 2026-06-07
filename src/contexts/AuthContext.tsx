@@ -1,5 +1,6 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from "react";
 import { login as apiLogin, setApiTokenProvider, type LoginResponse } from "@/lib/api";
+import { safeJsonParse } from "@/lib/safe-json";
 
 const TOKEN_KEY = "somsuite_token";
 const USER_KEY = "somsuite_user";
@@ -25,7 +26,10 @@ function readStored(): { token: string | null; user: User | null } {
   try {
     const token = localStorage.getItem(TOKEN_KEY);
     const userJson = localStorage.getItem(USER_KEY);
-    const user = userJson ? (JSON.parse(userJson) as User) : null;
+    const user = safeJsonParse<User>(userJson);
+    if (userJson?.trim() && !user) {
+      localStorage.removeItem(USER_KEY);
+    }
     return { token, user };
   } catch {
     return { token: null, user: null };

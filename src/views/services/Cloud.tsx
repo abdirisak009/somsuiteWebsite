@@ -5,9 +5,9 @@ import { Cloud, Database, Lock, TrendingUp, CheckCircle, ArrowRight } from 'luci
 
 const CloudComputing = () => {
   return (
-    <div className="min-h-screen">
+    <div className="marketing-page">
       {/* Hero Section */}
-      <section className="relative py-32 overflow-hidden bg-gradient-to-br from-primary via-primary to-primary/90">
+      <section className="marketing-hero">
         <div className="absolute inset-0 opacity-10">
           <div className="tech-pattern absolute inset-0" />
         </div>
@@ -33,7 +33,7 @@ const CloudComputing = () => {
       </section>
 
       {/* Cloud Services */}
-      <section className="py-20 bg-background">
+      <section className="marketing-section">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-4xl font-bold mb-4">
@@ -80,7 +80,7 @@ const CloudComputing = () => {
       </section>
 
       {/* Benefits */}
-      <section className="py-20 bg-background-secondary">
+      <section className="marketing-section-muted">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <Card className="p-10 bg-gradient-to-br from-accent/5 to-accent/10 border-accent/20">
@@ -143,7 +143,7 @@ const CloudComputing = () => {
       </section>
 
       {/* CTA */}
-      <section className="py-20 bg-gradient-to-r from-primary via-primary to-primary/90">
+      <section className="marketing-cta">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-4xl font-bold text-white mb-6">
             Ready to Move to the Cloud?

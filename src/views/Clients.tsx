@@ -60,9 +60,9 @@ const Clients = () => {
   ];
 
   return (
-    <div className="min-h-screen">
+    <div className="marketing-page">
       {/* Hero Section */}
-      <section className="relative py-20 overflow-hidden bg-gradient-to-br from-background via-background to-primary/5">
+      <section className="marketing-hero py-20">
         {/* Animated Background */}
         <div className="absolute inset-0 opacity-30">
           <div className="absolute inset-0" style={{
@@ -103,7 +103,7 @@ const Clients = () => {
       </section>
 
       {/* Testimonials */}
-      <section className="py-20 bg-background">
+      <section className="marketing-section">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-bold mb-4">
@@ -149,7 +149,7 @@ const Clients = () => {
       </section>
 
       {/* Case Studies */}
-      <section className="py-20 bg-gradient-to-br from-background via-primary/5 to-background">
+      <section className="marketing-section-muted">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-bold mb-4">
@@ -199,7 +199,7 @@ const Clients = () => {
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 relative overflow-hidden">
+      <section className="marketing-section relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-accent/5 to-background"></div>
         
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">

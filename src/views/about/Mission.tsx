@@ -3,9 +3,9 @@ import { Target, Eye, Heart, Zap } from 'lucide-react';
 
 const Mission = () => {
   return (
-    <div className="min-h-screen">
+    <div className="marketing-page">
       {/* Hero Section */}
-      <section className="relative py-32 overflow-hidden bg-gradient-to-br from-primary via-primary to-primary/90">
+      <section className="marketing-hero">
         <div className="absolute inset-0 opacity-10">
           <div className="tech-pattern absolute inset-0" />
         </div>
@@ -21,7 +21,7 @@ const Mission = () => {
       </section>
 
       {/* Mission */}
-      <section className="py-20 bg-background">
+      <section className="marketing-section">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <div>
@@ -62,7 +62,7 @@ const Mission = () => {
       </section>
 
       {/* Vision */}
-      <section className="py-20 bg-background-secondary">
+      <section className="marketing-section-muted">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <Card className="p-10 bg-gradient-to-br from-primary/5 to-primary/10 border-primary/20 order-2 lg:order-1">
@@ -113,7 +113,7 @@ const Mission = () => {
       </section>
 
       {/* Values */}
-      <section className="py-20 bg-background">
+      <section className="marketing-section">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-4xl font-bold mb-4">

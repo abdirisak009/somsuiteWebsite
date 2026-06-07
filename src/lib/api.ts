@@ -1,3 +1,5 @@
+import { safeResponseJson } from "@/lib/safe-json";
+
 /**
  * Central API client for the backend.
  * - Base URL from NEXT_PUBLIC_API_BASE_URL (Next.js / Docker)
@@ -52,11 +54,7 @@ async function request<T>(
   let body: unknown;
   const ct = res.headers.get("content-type");
   if (ct?.includes("application/json")) {
-    try {
-      body = await res.json();
-    } catch {
-      body = await res.text();
-    }
+    body = (await safeResponseJson(res)) ?? "";
   } else {
     body = await res.text();
   }

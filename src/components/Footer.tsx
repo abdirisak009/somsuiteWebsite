@@ -2,85 +2,162 @@
 
 import Link from "next/link";
 import { BrandLogo } from "@/components/BrandLogo";
-import { Mail, Phone, MapPin, Github, Linkedin, Twitter } from "lucide-react";
+import {
+  Mail,
+  Phone,
+  MapPin,
+  Linkedin,
+  ArrowRight,
+  Clock,
+} from "lucide-react";
+const quickLinks = [
+  { label: "Home", href: "/" },
+  { label: "About Us", href: "/about" },
+  { label: "Services", href: "/services" },
+  { label: "Projects", href: "/projects" },
+  { label: "Contact", href: "/contact" },
+  { label: "AsuiteERP", href: "/products/flowerp" },
+];
+
 const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-background-secondary border-t border-card-border">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-          {/* Company Info */}
-          <div className="col-span-1 md:col-span-2">
+    <footer className="site-footer relative border-t border-[#78d655]/15 bg-[#1a2820]">
+      <div
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#78d655]/50 to-transparent"
+        aria-hidden
+      />
+
+      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-10">
+          {/* Brand */}
+          <div className="lg:col-span-5">
             <BrandLogo
-              width={200}
-              height={56}
-              className="mb-4 h-12 w-auto max-w-[200px] object-contain object-left"
+              width={220}
+              height={64}
+              className="mb-5 h-12 w-auto max-w-[220px] object-contain object-left sm:h-14"
             />
-            <p className="text-foreground-muted mb-4 max-w-md">
-              Empowering businesses through innovative technology solutions. We specialize in 
-              creating digital experiences that drive growth and success.
+            <p className="mb-6 max-w-md text-sm leading-relaxed text-white/55">
+              Somsuite Technology Solutions Inc empowers businesses with cloud, security,
+              networking, managed IT, and AsuiteERP—strategy through 24/7 support.
             </p>
-            <div className="flex space-x-4">
-              <a href="#" className="text-foreground-muted hover:text-accent transition-colors">
-                <Github size={20} />
-              </a>
-              <a href="#" className="text-foreground-muted hover:text-accent transition-colors">
-                <Linkedin size={20} />
-              </a>
-              <a href="#" className="text-foreground-muted hover:text-accent transition-colors">
-                <Twitter size={20} />
+            <div className="flex flex-wrap gap-2">
+              <a
+                href="https://www.linkedin.com/company/somsuite-technology"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="footer-social-btn"
+                aria-label="LinkedIn"
+              >
+                <Linkedin className="h-4 w-4" />
               </a>
             </div>
           </div>
 
-          {/* Quick Links */}
-          <div>
-            <h3 className="text-foreground font-semibold mb-4">Quick Links</h3>
-            <ul className="space-y-2">
-              <li><Link href="/" className="text-foreground-muted hover:text-accent transition-colors">Home</Link></li>
-              <li><Link href="/about" className="text-foreground-muted hover:text-accent transition-colors">About Us</Link></li>
-              <li><Link href="/services" className="text-foreground-muted hover:text-accent transition-colors">Services</Link></li>
-              <li><Link href="/projects" className="text-foreground-muted hover:text-accent transition-colors">Projects</Link></li>
-              <li><Link href="/contact" className="text-foreground-muted hover:text-accent transition-colors">Contact</Link></li>
+          {/* Quick links */}
+          <div className="lg:col-span-3">
+            <h3 className="footer-heading">Quick Links</h3>
+            <ul className="space-y-2.5">
+              {quickLinks.map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href} className="footer-link group inline-flex items-center gap-1.5">
+                    <span>{link.label}</span>
+                    <ArrowRight className="h-3 w-3 opacity-0 transition-all group-hover:translate-x-0.5 group-hover:opacity-100" />
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
-          {/* Contact Info */}
-          <div>
-            <h3 className="text-foreground font-semibold mb-4">Contact Info</h3>
-            <div className="space-y-3">
-              <div className="flex items-center space-x-3">
-                <Mail size={16} className="text-accent" />
-                <a href="mailto:info@somsuite.tech" className="text-foreground-muted hover:text-accent transition-colors">
-                  info@somsuite.tech
+          {/* Contact */}
+          <div className="lg:col-span-4">
+            <h3 className="footer-heading">Contact</h3>
+            <ul className="space-y-4">
+              <li>
+                <a href="mailto:info@somsuite.tech" className="footer-contact-row group">
+                  <span className="footer-contact-icon">
+                    <Mail className="h-4 w-4 text-[#78d655]" />
+                  </span>
+                  <span>
+                    <span className="block text-[10px] font-semibold uppercase tracking-wider text-white/35">
+                      Email
+                    </span>
+                    <span className="text-sm text-white/75 transition-colors group-hover:text-[#a8ef85]">
+                      info@somsuite.tech
+                    </span>
+                  </span>
                 </a>
-              </div>
-              <div className="flex items-center space-x-3">
-                <Phone size={16} className="text-accent" />
-                <div className="space-y-1">
-                  <a href="tel:+16784961792" className="text-foreground-muted hover:text-accent transition-colors block">
-                    +1 (678) 496-1792
-                  </a>
-                  <a href="tel:+14049386586" className="text-foreground-muted hover:text-accent transition-colors block">
-                    +1 (404) 938-6586
-                  </a>
+              </li>
+              <li>
+                <div className="footer-contact-row">
+                  <span className="footer-contact-icon">
+                    <Phone className="h-4 w-4 text-[#78d655]" />
+                  </span>
+                  <span>
+                    <span className="block text-[10px] font-semibold uppercase tracking-wider text-white/35">
+                      Phone
+                    </span>
+                    <a
+                      href="tel:+16784961792"
+                      className="block text-sm text-white/75 transition-colors hover:text-[#a8ef85]"
+                    >
+                      +1 (678) 496-1792
+                    </a>
+                    <a
+                      href="tel:+14049386586"
+                      className="block text-sm text-white/75 transition-colors hover:text-[#a8ef85]"
+                    >
+                      +1 (404) 938-6586
+                    </a>
+                  </span>
                 </div>
-              </div>
-              <div className="flex items-center space-x-3">
-                <MapPin size={16} className="text-accent" />
-                <span className="text-foreground-muted">
-                  Atlanta, GA
-                </span>
-              </div>
-            </div>
+              </li>
+              <li>
+                <div className="footer-contact-row">
+                  <span className="footer-contact-icon">
+                    <MapPin className="h-4 w-4 text-[#78d655]" />
+                  </span>
+                  <span>
+                    <span className="block text-[10px] font-semibold uppercase tracking-wider text-white/35">
+                      Office
+                    </span>
+                    <span className="text-sm text-white/75">Atlanta, GA</span>
+                  </span>
+                </div>
+              </li>
+              <li>
+                <div className="footer-contact-row">
+                  <span className="footer-contact-icon">
+                    <Clock className="h-4 w-4 text-[#78d655]" />
+                  </span>
+                  <span>
+                    <span className="block text-[10px] font-semibold uppercase tracking-wider text-white/35">
+                      Hours
+                    </span>
+                    <span className="text-sm text-white/75">Mon–Sat · 9:00–18:00 EST</span>
+                  </span>
+                </div>
+              </li>
+            </ul>
           </div>
         </div>
 
-        <div className="border-t border-card-border mt-8 pt-8 text-center">
-          <p className="text-foreground-muted">
-            © {currentYear} Somsuite Technology. All rights reserved.
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/[0.06] pt-8 sm:flex-row">
+          <p className="text-center text-xs text-white/40 sm:text-left">
+            © {currentYear} Somsuite Technology Solutions Inc. All rights reserved.
           </p>
+          <div className="flex flex-wrap items-center justify-center gap-4 text-xs">
+            <Link href="/contact" className="text-white/45 transition-colors hover:text-[#78d655]">
+              Get in touch
+            </Link>
+            <span className="text-white/20" aria-hidden>
+              ·
+            </span>
+            <Link href="/request" className="text-white/45 transition-colors hover:text-[#78d655]">
+              Request service
+            </Link>
+          </div>
         </div>
       </div>
     </footer>

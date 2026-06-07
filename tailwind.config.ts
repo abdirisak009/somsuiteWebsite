@@ -19,8 +19,9 @@ export default {
 		},
 		extend: {
 			fontFamily: {
-				sans: ["var(--font-sans)", "system-ui", "sans-serif"],
-				display: ["var(--font-display)", "var(--font-sans)", "system-ui", "sans-serif"],
+				sans: ["var(--font-geist-sans)", "system-ui", "sans-serif"],
+				display: ["var(--font-geist-sans)", "system-ui", "sans-serif"],
+				nav: ["var(--font-nav)", "var(--font-geist-sans)", "system-ui", "sans-serif"],
 				serif: ["var(--font-serif)", "Georgia", "serif"],
 				inter: ["Inter", "sans-serif"],
 				poppins: ["Poppins", "sans-serif"],
@@ -43,6 +44,10 @@ export default {
 					primary: 'hsl(var(--brand-primary))',
 					accent: 'hsl(var(--brand-accent))',
 					'accent-muted': 'hsl(var(--brand-accent-muted))',
+					surface: '#25362c',
+					green: '#78d655',
+					'green-hover': '#65c247',
+					glow: '#a8ef85',
 				},
 				primary: {
 					DEFAULT: 'hsl(var(--primary))',
@@ -85,7 +90,46 @@ export default {
 					'accent-foreground': 'hsl(var(--sidebar-accent-foreground))',
 					border: 'hsl(var(--sidebar-border))',
 					ring: 'hsl(var(--sidebar-ring))'
-				}
+				},
+				/* Google Stitch — Somsuite Obsidian */
+				surface: {
+					DEFAULT: '#0b1121',
+					dim: '#0b1121',
+					bright: '#0b1121',
+					base: '#0b1121',
+					glass: '#0b1121',
+					variant: '#0b1121',
+				},
+				'on-surface': '#e8f4fc',
+				'on-surface-variant': '#bfc7d0',
+				'on-background': '#cce6f8',
+				'border-glow': 'rgba(65, 145, 195, 0.3)',
+				'primary-stitch': '#4191c3',
+				'primary-container': '#4998ca',
+				'security-green': '#10B981',
+				'surface-container': {
+					DEFAULT: '#0b1121',
+					low: '#0b1121',
+					high: '#0b1121',
+					highest: '#0b1121',
+					lowest: '#0b1121',
+				},
+			},
+			maxWidth: {
+				'container-max': '1280px',
+			},
+			spacing: {
+				gutter: '24px',
+				'section-gap': '80px',
+				'margin-mobile': '16px',
+			},
+			fontSize: {
+				'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.02em', fontWeight: '700' }],
+				'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.01em', fontWeight: '600' }],
+				'headline-lg-mobile': ['24px', { lineHeight: '32px', fontWeight: '600' }],
+				'body-md': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+				'body-sm': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+				'label-caps': ['12px', { lineHeight: '16px', letterSpacing: '0.05em', fontWeight: '600' }],
 			},
 			borderRadius: {
 				lg: 'var(--radius)',

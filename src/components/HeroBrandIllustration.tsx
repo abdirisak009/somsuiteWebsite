@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Cartoon tech hero art — Somsuite brand (#4191c3 / #1d1d1d). Inline SVG, no external assets.
+ * Cartoon tech hero art — Somsuite brand (#78d655 / #1d1d1d). Inline SVG, no external assets.
  */
 export function HeroBrandIllustration() {
   return (

@@ -1,3 +1,5 @@
+import { safeJsonParse, safeResponseJson } from "@/lib/safe-json";
+
 /**
  * REST client for the Go CMS backend (categories, projects, requests).
  * Set NEXT_PUBLIC_CMS_API_URL (e.g. http://localhost:8081).
@@ -46,8 +48,11 @@ export function getCmsUser(): CmsAuthUser | null {
   if (typeof window === "undefined") return null;
   try {
     const raw = localStorage.getItem(CMS_USER_KEY);
-    if (!raw) return null;
-    return JSON.parse(raw) as CmsAuthUser;
+    const user = safeJsonParse<CmsAuthUser>(raw);
+    if (raw?.trim() && !user) {
+      localStorage.removeItem(CMS_USER_KEY);
+    }
+    return user;
   } catch {
     return null;
   }
@@ -76,12 +81,8 @@ export class CmsApiError extends Error {
 }
 
 async function parseError(res: Response): Promise<string> {
-  try {
-    const j = (await res.json()) as { error?: string };
-    if (j?.error) return j.error;
-  } catch {
-    /* ignore */
-  }
+  const j = await safeResponseJson<{ error?: string }>(res);
+  if (j?.error) return j.error;
   return res.statusText || `Request failed (${res.status})`;
 }
 
@@ -115,7 +116,14 @@ async function req<T>(path: string, init?: ReqInit): Promise<T> {
   if (res.status === 204) {
     return undefined as T;
   }
-  return res.json() as Promise<T>;
+  const data = await safeResponseJson<T>(res);
+  if (data === null) {
+    throw new CmsApiError(
+      res.status,
+      "Server returned an empty or invalid response. Is the CMS API running?"
+    );
+  }
+  return data;
 }
 
 /** True when the Go API requires JWT for CMS routes. */

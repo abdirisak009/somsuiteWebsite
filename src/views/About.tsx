@@ -1,178 +1,283 @@
-import { Card } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import Link from 'next/link';
-import { Target, Eye, Award, Users, ArrowRight } from 'lucide-react';
-import { BrandLogo } from '@/components/BrandLogo';
+"use client";
+
+import { Card } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import Link from "next/link";
+import {
+  Target,
+  Eye,
+  Award,
+  Handshake,
+  Lightbulb,
+  Heart,
+  ArrowRight,
+} from "lucide-react";
+
+const values = [
+  {
+    icon: Award,
+    title: "Excellence",
+    description: "Senior craft in every line of code, design and architecture decision.",
+  },
+  {
+    icon: Handshake,
+    title: "Partnership",
+    description: "We win when our clients win — long-term outcomes over short-term wins.",
+  },
+  {
+    icon: Lightbulb,
+    title: "Innovation",
+    description: "Constant experimentation with AI, cloud and security frontiers.",
+  },
+  {
+    icon: Heart,
+    title: "Integrity",
+    description: "Transparent communication, ethical AI and responsible engineering.",
+  },
+];
+
+const leaders = [
+  {
+    initial: "A",
+    name: "Hassen Ali",
+    role: "Chief Executive Officer",
+    bio: "20+ years across enterprise software and digital transformation.",
+  },
+  {
+    initial: "M",
+    name: "M. Hassan",
+    role: "Chief Technology Officer",
+    bio: "Former cloud architect at hyperscale fintech and healthcare platforms.",
+  },
+  {
+    initial: "C",
+    name: "L. Chen",
+    role: "Chief Security Officer",
+    bio: "OSCP, CISSP. Built SOC programs for Fortune 500 institutions.",
+  },
+];
+
+const certifications = [
+  "ISO 27001",
+  "SOC 2 Type II",
+  "GDPR Ready",
+  "PCI DSS",
+  "AWS Partner",
+  "Microsoft Azure",
+  "Cloudflare",
+  "Google Cloud",
+];
+
+const SectionLabel = ({ children }: { children: React.ReactNode }) => (
+  <p className="mb-4 text-xs font-bold uppercase tracking-[0.18em] text-[#a8ef85]">
+    {children}
+  </p>
+);
 
 const About = () => {
-  const values = [
-    {
-      icon: Target,
-      title: "Innovation",
-      description: "We constantly push the boundaries of technology to deliver cutting-edge solutions."
-    },
-    {
-      icon: Eye,
-      title: "Quality",
-      description: "Every project is executed with meticulous attention to detail and highest standards."
-    },
-    {
-      icon: Award,
-      title: "Excellence",
-      description: "We strive for excellence in everything we do, from concept to delivery."
-    },
-    {
-      icon: Users,
-      title: "Partnership",
-      description: "We work closely with our clients as partners, not just service providers."
-    }
-  ];
-
-  const expertise = [
-    "Company Branding & Identity",
-    "Web Design & Development", 
-    "Software Development",
-    "Mobile App Development",
-    "IT Consultancy & Strategy"
-  ];
-
   return (
-    <div className="py-20">
-      {/* Hero Section */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-20">
-        <div className="text-center mb-16">
-          <div className="float mb-8 flex justify-center">
-            <BrandLogo
-              width={200}
-              height={64}
-              className="h-16 w-auto opacity-20"
-            />
+    <div className="bg-[#25362c] text-white">
+      {/* Hero */}
+      <section className="relative overflow-hidden">
+        <div
+          className="pointer-events-none absolute inset-0 opacity-70"
+          style={{
+            background:
+              "radial-gradient(ellipse 80% 60% at 50% -10%, rgba(120,214,85,0.20), transparent 70%)",
+          }}
+          aria-hidden
+        />
+        <div
+          className="pointer-events-none absolute inset-0 opacity-[0.07]"
+          style={{
+            backgroundImage: `linear-gradient(rgba(120,214,85,0.4) 1px, transparent 1px), linear-gradient(90deg, rgba(120,214,85,0.4) 1px, transparent 1px)`,
+            backgroundSize: "56px 56px",
+          }}
+          aria-hidden
+        />
+        <div className="relative mx-auto max-w-7xl px-4 pt-40 pb-28 sm:px-6 lg:px-8">
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#78d655]/25 bg-[#78d655]/[0.06] px-4 py-1.5">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#78d655]" />
+            <span className="text-sm font-medium text-[#a8ef85]">About Somsuite</span>
           </div>
-          <h1 className="text-4xl md:text-5xl font-bold mb-6">
-            About <span className="text-accent">Somsuite Technology</span>
+          <h1 className="mt-8 max-w-4xl text-5xl font-bold leading-[1.05] tracking-tight md:text-7xl">
+            A global technology firm engineering what comes next.
           </h1>
-          <p className="text-xl text-foreground-muted max-w-3xl mx-auto">
-            We are a forward-thinking technology company dedicated to empowering businesses 
-            through innovative digital solutions and cutting-edge technology.
+          <p className="mt-8 max-w-2xl text-lg leading-relaxed text-white/65 md:text-xl">
+            Somsuite Technology Solutions Inc is a multidisciplinary team of
+            engineers, designers and security experts helping organizations
+            modernize, scale and stay secure.
           </p>
         </div>
       </section>
 
-      {/* Mission & Vision */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-20">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-          <Card className="p-8 border-glow bg-card">
-            <h2 className="text-2xl font-bold mb-4 text-accent">Our Mission</h2>
-            <p className="text-foreground-muted text-lg leading-relaxed">
-              To bridge the gap between traditional business practices and modern technology, 
-              providing comprehensive solutions that drive growth, efficiency, and innovation. 
-              We believe in the power of technology to transform businesses and create lasting value.
-            </p>
-          </Card>
+      {/* Our Story */}
+      <section className="border-t border-white/5">
+        <div className="mx-auto max-w-7xl px-4 py-28 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 gap-16 lg:grid-cols-2">
+            <div>
+              <SectionLabel>Our Story</SectionLabel>
+              <h2 className="text-3xl font-bold leading-tight md:text-4xl">
+                From a focused engineering studio to a global technology partner.
+              </h2>
+              <div className="mt-8 space-y-6 text-base leading-relaxed text-white/65">
+                <p>
+                  Somsuite was founded with a clear belief: modern enterprises
+                  deserve software that is fast, secure and intelligent — without
+                  the bloat of traditional consultancies.
+                </p>
+                <p>
+                  Today we operate across three continents, delivering platforms
+                  in regulated industries from healthcare to government to
+                  finance, while running a 24/7 Security Operations Center.
+                </p>
+                <p>
+                  We are SaaS builders, cloud architects, AI engineers and
+                  security analysts — united by craft and outcomes.
+                </p>
+              </div>
+            </div>
 
-          <Card className="p-8 border-glow bg-card">
-            <h2 className="text-2xl font-bold mb-4 text-accent">Our Vision</h2>
-            <p className="text-foreground-muted text-lg leading-relaxed">
-              To become the leading technology partner for businesses seeking digital transformation. 
-              We envision a future where every business, regardless of size, can leverage 
-              cutting-edge technology to achieve their goals and make a positive impact.
-            </p>
-          </Card>
+            <div className="space-y-6">
+              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+                <Card className="border-white/5 bg-white/[0.03] p-7">
+                  <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-xl bg-[#78d655]/12 text-[#a8ef85] ring-1 ring-[#78d655]/20">
+                    <Target className="h-5 w-5" />
+                  </div>
+                  <h3 className="text-lg font-bold">Mission</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-white/65">
+                    To make world-class engineering, AI and security accessible to
+                    every ambitious organization.
+                  </p>
+                </Card>
+                <Card className="border-white/5 bg-white/[0.03] p-7">
+                  <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-xl bg-[#78d655]/12 text-[#a8ef85] ring-1 ring-[#78d655]/20">
+                    <Eye className="h-5 w-5" />
+                  </div>
+                  <h3 className="text-lg font-bold">Vision</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-white/65">
+                    A digital economy where intelligent, secure technology powers
+                    every meaningful business.
+                  </p>
+                </Card>
+              </div>
+              <Card className="border-white/5 bg-white/[0.03] p-7">
+                <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#a8ef85]">
+                  Tagline
+                </p>
+                <p className="mt-4 text-2xl font-bold tracking-tight">
+                  &ldquo;Smart solutions. Secure systems.&rdquo;
+                </p>
+              </Card>
+            </div>
+          </div>
         </div>
       </section>
 
       {/* Core Values */}
-      <section className="bg-background-secondary py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">
-              Our Core <span className="text-accent">Values</span>
-            </h2>
-            <p className="text-xl text-foreground-muted max-w-3xl mx-auto">
-              These values guide everything we do and define who we are as a company.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {values.map((value, index) => (
-              <Card key={index} className="p-6 border-glow card-hover bg-card text-center">
-                <div className="w-16 h-16 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <value.icon className="w-8 h-8 text-accent" />
+      <section className="border-t border-white/5">
+        <div className="mx-auto max-w-7xl px-4 py-28 sm:px-6 lg:px-8">
+          <SectionLabel>Core Values</SectionLabel>
+          <h2 className="text-3xl font-bold tracking-tight md:text-4xl">
+            What we stand for
+          </h2>
+          <div className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {values.map((value) => (
+              <Card
+                key={value.title}
+                className="group border-white/5 bg-white/[0.03] p-7 transition-all duration-300 hover:border-[#78d655]/30 hover:bg-white/[0.05]"
+              >
+                <div className="mb-6 flex h-11 w-11 items-center justify-center rounded-xl bg-[#78d655]/12 text-[#a8ef85] ring-1 ring-[#78d655]/20 transition-transform group-hover:scale-110">
+                  <value.icon className="h-5 w-5" />
                 </div>
-                <h3 className="text-xl font-semibold mb-3">{value.title}</h3>
-                <p className="text-foreground-muted">{value.description}</p>
+                <h3 className="text-lg font-bold">{value.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-white/65">
+                  {value.description}
+                </p>
               </Card>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Expertise */}
-      <section className="py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <h2 className="text-3xl md:text-4xl font-bold mb-6">
-                Our <span className="text-accent">Expertise</span>
-              </h2>
-              <p className="text-xl text-foreground-muted mb-8">
-                With years of experience in the technology industry, we have developed 
-                expertise across multiple domains to serve our clients better.
-              </p>
-              
-              <div className="space-y-4 mb-8">
-                {expertise.map((item, index) => (
-                  <div key={index} className="flex items-center space-x-3">
-                    <div className="w-2 h-2 bg-accent rounded-full"></div>
-                    <span className="text-foreground font-medium">{item}</span>
-                  </div>
-                ))}
-              </div>
-
-              <Button variant="accent" size="lg" asChild>
-                <Link href="/services">
-                  Explore Our Services <ArrowRight className="ml-2" size={20} />
-                </Link>
-              </Button>
-            </div>
-
-            <div className="relative">
-              <Card className="p-8 border-glow bg-card">
-                <div className="text-center">
-                  <div className="text-4xl font-bold text-accent mb-2">5+</div>
-                  <div className="text-foreground-muted mb-6">Years of Excellence</div>
-                  
-                  <div className="grid grid-cols-2 gap-4 text-center">
-                    <div>
-                      <div className="text-2xl font-bold text-foreground mb-1">50+</div>
-                      <div className="text-sm text-foreground-muted">Projects Completed</div>
-                    </div>
-                    <div>
-                      <div className="text-2xl font-bold text-foreground mb-1">25+</div>
-                      <div className="text-sm text-foreground-muted">Happy Clients</div>
-                    </div>
-                  </div>
+      {/* Leadership */}
+      <section className="border-t border-white/5">
+        <div className="mx-auto max-w-7xl px-4 py-28 sm:px-6 lg:px-8">
+          <SectionLabel>Leadership</SectionLabel>
+          <h2 className="text-3xl font-bold tracking-tight md:text-4xl">
+            Built by senior operators
+          </h2>
+          <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-3">
+            {leaders.map((leader) => (
+              <Card
+                key={leader.name}
+                className="border-white/5 bg-white/[0.03] p-7 transition-all duration-300 hover:border-[#78d655]/30 hover:bg-white/[0.05]"
+              >
+                <div className="flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-[#78d655] to-[#65c247] text-xl font-bold text-[#25362c]">
+                  {leader.initial}
                 </div>
+                <h3 className="mt-6 text-lg font-bold">{leader.name}</h3>
+                <p className="mt-1 text-sm font-semibold text-[#a8ef85]">
+                  {leader.role}
+                </p>
+                <p className="mt-4 text-sm leading-relaxed text-white/65">
+                  {leader.bio}
+                </p>
               </Card>
-            </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="bg-background-secondary py-20">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl md:text-4xl font-bold mb-6">
-            Ready to Work With <span className="text-accent">Us?</span>
+      {/* Trust */}
+      <section className="border-t border-white/5">
+        <div className="mx-auto max-w-7xl px-4 py-28 sm:px-6 lg:px-8">
+          <SectionLabel>Trust</SectionLabel>
+          <h2 className="text-3xl font-bold tracking-tight md:text-4xl">
+            Certifications &amp; partnerships
           </h2>
-          <p className="text-xl text-foreground-muted mb-8">
-            Let's discuss how we can help transform your business with innovative technology solutions.
+          <div className="mt-14 grid grid-cols-2 gap-4 sm:grid-cols-4">
+            {certifications.map((cert) => (
+              <div
+                key={cert}
+                className="flex items-center justify-center rounded-xl border border-white/5 bg-white/[0.03] px-4 py-5 text-center text-sm font-semibold text-white/85 transition-colors hover:border-[#78d655]/30 hover:text-white"
+              >
+                {cert}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="border-t border-white/5">
+        <div className="mx-auto max-w-4xl px-4 py-28 text-center sm:px-6 lg:px-8">
+          <h2 className="text-3xl font-bold tracking-tight md:text-5xl">
+            Ready to build what comes next?
+          </h2>
+          <p className="mx-auto mt-6 max-w-2xl text-lg text-white/65">
+            Let&apos;s discuss how our engineers, architects and security experts
+            can move your business forward.
           </p>
-          <Button variant="hero" size="lg" asChild>
-            <Link href="/contact">
-              Get In Touch <ArrowRight className="ml-2" size={20} />
-            </Link>
-          </Button>
+          <div className="mt-10 flex flex-col justify-center gap-4 sm:flex-row">
+            <Button
+              asChild
+              size="lg"
+              className="rounded-full bg-[#78d655] px-8 text-base font-semibold text-[#25362c] shadow-[0_4px_24px_rgba(120,214,85,0.45)] hover:bg-[#65c247]"
+            >
+              <Link href="/contact">
+                Get in Touch <ArrowRight className="ml-2 h-5 w-5" />
+              </Link>
+            </Button>
+            <Button
+              asChild
+              size="lg"
+              variant="outline"
+              className="rounded-full border-white/15 bg-transparent px-8 text-base font-semibold text-white hover:bg-white/5"
+            >
+              <Link href="/services">Explore Services</Link>
+            </Button>
+          </div>
         </div>
       </section>
     </div>

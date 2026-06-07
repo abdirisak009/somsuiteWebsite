@@ -29,7 +29,7 @@ const SMSNotificationsEnable = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="marketing-page">
       {/* Hero Section */}
       <section className="relative py-20 md:py-28 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-b from-primary/5 to-transparent" />
@@ -64,7 +64,7 @@ const SMSNotificationsEnable = () => {
       </section>
 
       {/* About Section */}
-      <section className="py-16 md:py-20 bg-muted/30">
+      <section className="py-16 md:marketing-section-muted">
         <div className="container mx-auto px-4">
           <div className="max-w-3xl mx-auto">
             <h2 className="text-2xl md:text-3xl font-bold text-center mb-8">
@@ -132,7 +132,7 @@ const SMSNotificationsEnable = () => {
       </section>
 
       {/* Consent Information */}
-      <section className="py-16 md:py-20 bg-muted/30">
+      <section className="py-16 md:marketing-section-muted">
         <div className="container mx-auto px-4">
           <div className="max-w-3xl mx-auto">
             <h2 className="text-2xl md:text-3xl font-bold text-center mb-8">

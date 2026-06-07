@@ -193,9 +193,9 @@ const AsuitERP = () => {
   ];
 
   return (
-    <div className="min-h-screen">
+    <div className="marketing-page">
       {/* Hero Section - Enhanced */}
-      <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden bg-gradient-to-br from-primary via-background to-primary/20">
+      <section className="marketing-hero min-h-[90vh] flex items-center justify-center">
         {/* Advanced Animated Background */}
         <div className="absolute inset-0">
           {/* Dynamic Gradient Mesh */}
@@ -275,8 +275,8 @@ const AsuitERP = () => {
       </section>
 
       {/* Core Modules Grid */}
-      <section className="py-20 relative">
-        <div className="absolute inset-0 bg-gradient-to-b from-background via-primary/5 to-background" />
+      <section className="marketing-section relative">
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_0%,rgba(120,214,85,0.12),transparent_70%)]" />
         
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
@@ -321,7 +321,7 @@ const AsuitERP = () => {
       </section>
 
       {/* Screenshots Section */}
-      <section className="py-20 bg-muted/30">
+      <section className="marketing-section-muted">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-secondary/10 border border-secondary/20 text-secondary mb-6">
@@ -400,7 +400,7 @@ const AsuitERP = () => {
       </section>
 
       {/* Key Features */}
-      <section className="py-20 relative overflow-hidden">
+      <section className="marketing-section relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-accent/5 via-background to-primary/5">
           <div className="absolute inset-0 bg-grid-pattern opacity-5" />
         </div>
@@ -443,7 +443,7 @@ const AsuitERP = () => {
       </section>
 
       {/* Benefits Section */}
-      <section className="py-20 relative overflow-hidden bg-gradient-to-b from-background via-background-secondary to-background">
+      <section className="marketing-section-muted relative overflow-hidden">
         <div className="absolute inset-0 opacity-5">
           <div className="absolute inset-0" style={{
             backgroundImage: `radial-gradient(circle at 2px 2px, hsl(var(--accent)) 1px, transparent 0)`,
@@ -493,7 +493,7 @@ const AsuitERP = () => {
       </section>
 
       {/* CTA Section - Enhanced */}
-      <section className="py-24 relative overflow-hidden bg-gradient-to-br from-primary via-primary/90 to-accent/20">
+      <section className="marketing-cta py-24 relative overflow-hidden">
         {/* Animated Background Elements */}
         <div className="absolute inset-0">
           <div className="absolute top-10 left-10 w-96 h-96 bg-accent/20 rounded-full blur-3xl animate-float" />

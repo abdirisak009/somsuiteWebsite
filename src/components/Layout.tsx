@@ -9,9 +9,9 @@ interface LayoutProps {
 
 const Layout = ({ children }: LayoutProps) => {
   return (
-    <div className="min-h-screen bg-gradient-to-b from-[hsl(204_42%_98%)] from-0% via-background to-background dark:from-[hsl(var(--background))] dark:via-background dark:to-background">
+    <div className="marketing-page min-h-screen text-foreground">
       <Navigation />
-      <main className="relative z-0 pt-[7.5rem]">
+      <main className="site-main-offset relative z-0">
         {children}
       </main>
       <Footer />

@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { BrandLogo } from "@/components/BrandLogo";
 import {
   cmsLogin,
   fetchCmsAuthStatus,
@@ -101,7 +100,7 @@ export default function DashboardLoginPage() {
   }
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-background text-foreground dark:bg-[hsl(222_47%_5%)] dark:text-zinc-100">
+    <div className="dark relative min-h-screen overflow-hidden bg-[#1a241e] text-zinc-100">
       {/* Ambient layers */}
       <div className="pointer-events-none fixed inset-0" aria-hidden>
         <div className="absolute -left-[20%] -top-[10%] h-[min(720px,90vw)] w-[min(720px,90vw)] rounded-full bg-[hsl(var(--brand-accent)/0.09)] blur-[100px]" />
@@ -151,30 +150,15 @@ export default function DashboardLoginPage() {
               "dark:bg-[hsl(var(--card))]/90 dark:supports-[backdrop-filter]:bg-[hsl(var(--card))]/75"
             )}
           >
-            {/* Logo */}
-            <div className="mb-8 flex justify-center">
-                <div
-                className={cn(
-                  "group relative rounded-2xl border border-border bg-white p-5 shadow-sm",
-                  "transition-all duration-500 hover:border-[hsl(var(--brand-accent)/0.35)] hover:shadow-[0_12px_40px_-16px_hsl(var(--brand-accent)/0.2)]",
-                  "dark:border-white/[0.08] dark:bg-white/[0.03] dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)]",
-                  "dark:hover:border-[hsl(var(--brand-accent)/0.25)] dark:hover:shadow-[0_0_40px_-12px_hsl(var(--brand-accent)/0.25),inset_0_1px_0_0_rgba(255,255,255,0.08)]"
-                )}
-              >
-                <div
-                  className={cn(
-                    "pointer-events-none absolute -inset-px rounded-2xl opacity-0 blur dark:opacity-0",
-                    "bg-gradient-to-br from-[hsl(var(--brand-accent)/0.18)] to-transparent",
-                    "transition-opacity duration-500 group-hover:opacity-100 dark:group-hover:opacity-100"
-                  )}
-                />
-                <BrandLogo
-                  width={200}
-                  height={64}
-                  className="relative h-11 w-auto max-w-[200px] object-contain sm:h-12"
-                  priority
-                />
-              </div>
+            {/* Brand mark (no logo image) */}
+            <div className="mb-8 flex flex-col items-center gap-3">
+              <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-[#78d655] to-[#65c247] text-[#1a241e] shadow-[0_8px_28px_-8px_rgba(120,214,85,0.6)]">
+                <Sparkles className="h-7 w-7" strokeWidth={2.25} />
+              </span>
+              <span className="text-center">
+                <span className="block text-lg font-bold tracking-tight text-white">Somsuite</span>
+                <span className="block text-[11px] font-medium text-white/45">Technology Solutions</span>
+              </span>
             </div>
 
             <div className="mb-8 space-y-2 text-center">
