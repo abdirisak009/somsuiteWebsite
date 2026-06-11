@@ -147,7 +147,7 @@ export function HomeLanding() {
 
           <p className="hero-lead mt-6 max-w-[34ch] sm:max-w-md">
             Cloud, cybersecurity, and{" "}
-            <span className="font-medium text-[#a8ef85]">AsuiteERP</span>—one partner delivering strategy,
+            <span className="font-medium text-[#a8ef85] light:text-[#4e9e2f]">AsuiteERP</span>—one partner delivering strategy,
             implementation, and 24/7 care.
           </p>
 
@@ -166,7 +166,7 @@ export function HomeLanding() {
               variant="outline"
               size="default"
               asChild
-              className="h-12 w-full rounded-full border-white/15 bg-white/[0.04] px-8 text-sm font-medium text-white backdrop-blur-sm transition-all hover:border-[#78d655]/50 hover:bg-[#78d655]/10 sm:w-auto"
+              className="h-12 w-full rounded-full border-white/15 bg-white/[0.04] px-8 text-sm font-medium text-white backdrop-blur-sm transition-all hover:border-[#78d655]/50 hover:bg-[#78d655]/10 light:border-border light:bg-transparent light:text-foreground light:hover:border-[#78d655]/60 sm:w-auto"
             >
               <Link href="/services">Explore services</Link>
             </Button>
@@ -175,7 +175,7 @@ export function HomeLanding() {
           <button
             type="button"
             onClick={() => setErpDialogOpen(true)}
-            className="mt-4 text-sm font-medium text-white/45 underline-offset-4 transition-colors hover:text-[#a8ef85] hover:underline"
+            className="mt-4 text-sm font-medium text-white/45 light:text-foreground-muted underline-offset-4 transition-colors hover:text-[#a8ef85] light:hover:text-[#4e9e2f] hover:underline"
           >
             View AsuiteERP modules
           </button>
@@ -188,19 +188,19 @@ export function HomeLanding() {
             ].map((s) => (
               <div
                 key={s.label}
-                className="bg-[#1a2820]/90 px-3 py-4 backdrop-blur-md sm:px-5 sm:py-5"
+                className="bg-[#1a2820]/90 light:bg-background-secondary px-3 py-4 backdrop-blur-md sm:px-5 sm:py-5"
               >
                 <p className="text-xl font-bold tabular-nums tracking-tight text-[#78d655] sm:text-2xl">
                   {s.value}
                 </p>
-                <p className="mt-1 text-[9px] font-semibold uppercase tracking-[0.14em] text-white/40 sm:text-[10px]">
+                <p className="mt-1 text-[9px] font-semibold uppercase tracking-[0.14em] text-white/40 light:text-foreground-muted sm:text-[10px]">
                   {s.label}
                 </p>
               </div>
             ))}
           </div>
 
-          <ul className="mt-8 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[11px] font-medium text-white/35 sm:text-xs">
+          <ul className="mt-8 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[11px] font-medium text-white/35 light:text-foreground-muted sm:text-xs">
             {["Cloud", "Security", "Networking", "Managed IT"].map((item) => (
               <li key={item} className="flex items-center gap-1.5">
                 <span className="h-1 w-1 rounded-full bg-[#78d655]/70" aria-hidden />
@@ -227,7 +227,7 @@ export function HomeLanding() {
               <p className="hero-eyebrow mb-3">Who we are</p>
               <h2 className="hero-headline text-3xl sm:text-4xl lg:text-[2.65rem]">
                 What is{" "}
-                <span className="hero-headline-accent !inline bg-gradient-to-r from-[#a8ef85] to-[#78d655] bg-clip-text !text-transparent">
+                <span className="hero-headline-accent !inline bg-gradient-to-r from-[#a8ef85] to-[#78d655] light:from-[#4e9e2f] light:to-[#3f8f24] bg-clip-text !text-transparent">
                   Somsuite?
                 </span>
               </h2>
@@ -243,16 +243,16 @@ export function HomeLanding() {
                 return (
                   <div
                     key={p.title}
-                    className="group flex gap-4 rounded-2xl border border-white/[0.06] bg-[#1e2d24]/50 p-4 backdrop-blur-sm transition-all duration-300 hover:border-[#78d655]/25 hover:bg-[#1e2d24]/80 sm:p-5"
+                    className="group flex gap-4 rounded-2xl border border-white/[0.06] bg-[#1e2d24]/50 p-4 backdrop-blur-sm transition-all duration-300 hover:border-[#78d655]/25 hover:bg-[#1e2d24]/80 light:border-border light:bg-card light:hover:bg-background-secondary sm:p-5"
                   >
                     <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#78d655]/25 bg-[#78d655]/10 text-[#78d655] transition-colors group-hover:border-[#78d655]/40 group-hover:bg-[#78d655]/15">
                       <Icon className="h-5 w-5" strokeWidth={1.75} />
                     </div>
                     <div className="min-w-0 text-left">
-                      <h3 className="mb-1.5 text-base font-semibold tracking-tight text-white sm:text-lg">
+                      <h3 className="mb-1.5 text-base font-semibold tracking-tight text-white light:text-foreground sm:text-lg">
                         {p.title}
                       </h3>
-                      <p className="text-sm leading-relaxed text-white/55 sm:text-[15px]">{p.body}</p>
+                      <p className="text-sm leading-relaxed text-white/55 light:text-foreground-muted sm:text-[15px]">{p.body}</p>
                     </div>
                   </div>
                 );
@@ -283,7 +283,7 @@ export function HomeLanding() {
             <p className="hero-eyebrow mb-3">Our process</p>
             <h2 className="hero-headline text-3xl sm:text-4xl lg:text-[2.65rem]">
               How we{" "}
-              <span className="hero-headline-accent !inline bg-gradient-to-r from-[#a8ef85] to-[#78d655] bg-clip-text !text-transparent">
+              <span className="hero-headline-accent !inline bg-gradient-to-r from-[#a8ef85] to-[#78d655] light:from-[#4e9e2f] light:to-[#3f8f24] bg-clip-text !text-transparent">
                 work with you
               </span>
             </h2>
@@ -302,10 +302,10 @@ export function HomeLanding() {
             {steps.map(({ icon: Icon, title, body }, i) => (
               <article
                 key={title}
-                className="how-it-works-card group relative flex flex-col rounded-2xl border border-white/[0.06] bg-[#1e2d24]/60 p-6 text-center backdrop-blur-sm transition-all duration-300 hover:border-[#78d655]/30 hover:bg-[#1e2d24]/90 hover:shadow-[0_12px_40px_rgba(0,0,0,0.25)] sm:p-8 md:text-left"
+                className="how-it-works-card group relative flex flex-col rounded-2xl border border-white/[0.06] bg-[#1e2d24]/60 p-6 text-center backdrop-blur-sm transition-all duration-300 hover:border-[#78d655]/30 hover:bg-[#1e2d24]/90 hover:shadow-[0_12px_40px_rgba(0,0,0,0.25)] light:border-border light:bg-card light:hover:bg-background-secondary light:hover:shadow-[0_12px_40px_rgba(15,23,42,0.08)] sm:p-8 md:text-left"
               >
                 <span
-                  className="pointer-events-none absolute right-4 top-3 select-none text-5xl font-bold tabular-nums text-white/[0.04] transition-colors group-hover:text-[#78d655]/[0.08] sm:text-6xl"
+                  className="pointer-events-none absolute right-4 top-3 select-none text-5xl font-bold tabular-nums text-white/[0.04] light:text-[#25362c]/[0.06] transition-colors group-hover:text-[#78d655]/[0.08] sm:text-6xl"
                   aria-hidden
                 >
                   {String(i + 1).padStart(2, "0")}
@@ -316,13 +316,13 @@ export function HomeLanding() {
                 </div>
 
                 <div className="relative z-[1] flex flex-col items-center md:items-start">
-                  <span className="mb-2 inline-flex items-center rounded-full border border-[#78d655]/25 bg-[#78d655]/8 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#a8ef85]">
+                  <span className="mb-2 inline-flex items-center rounded-full border border-[#78d655]/25 bg-[#78d655]/8 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#a8ef85] light:text-[#4e9e2f]">
                     Step {i + 1}
                   </span>
-                  <h3 className="mb-2.5 text-lg font-semibold tracking-tight text-white sm:text-xl">
+                  <h3 className="mb-2.5 text-lg font-semibold tracking-tight text-white light:text-foreground sm:text-xl">
                     {title}
                   </h3>
-                  <p className="max-w-sm text-sm leading-relaxed text-white/55 sm:text-[15px]">
+                  <p className="max-w-sm text-sm leading-relaxed text-white/55 light:text-foreground-muted sm:text-[15px]">
                     {body}
                   </p>
                 </div>
@@ -352,7 +352,7 @@ export function HomeLanding() {
           <p className="hero-eyebrow mb-3">Proven impact</p>
           <h2 className="hero-headline mx-auto max-w-xl text-3xl sm:text-4xl">
             Trusted by{" "}
-            <span className="hero-headline-accent !inline bg-gradient-to-r from-[#a8ef85] to-[#78d655] bg-clip-text !text-transparent">
+            <span className="hero-headline-accent !inline bg-gradient-to-r from-[#a8ef85] to-[#78d655] light:from-[#4e9e2f] light:to-[#3f8f24] bg-clip-text !text-transparent">
               growing businesses
             </span>
           </h2>
@@ -365,15 +365,15 @@ export function HomeLanding() {
             ].map((stat) => (
               <div
                 key={stat.label}
-                className="flex flex-col items-center bg-[#1a2820]/90 px-6 py-8 backdrop-blur-md sm:py-10"
+                className="flex flex-col items-center bg-[#1a2820]/90 light:bg-background-secondary px-6 py-8 backdrop-blur-md sm:py-10"
               >
                 <p className="text-4xl font-bold tabular-nums tracking-tight text-[#78d655] sm:text-5xl">
                   {stat.value}
                 </p>
-                <p className="mt-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-white/70 sm:text-[11px]">
+                <p className="mt-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-white/70 light:text-foreground sm:text-[11px]">
                   {stat.label}
                 </p>
-                <p className="mt-2 max-w-[14rem] text-xs leading-relaxed text-white/40">{stat.hint}</p>
+                <p className="mt-2 max-w-[14rem] text-xs leading-relaxed text-white/40 light:text-foreground-muted">{stat.hint}</p>
               </div>
             ))}
           </div>
@@ -383,7 +383,7 @@ export function HomeLanding() {
       {/* ——— Services ——— */}
       <section className={cn("home-services-section relative py-section-gap", heroFont.variable)}>
         <div
-          className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,#1f2e26_0%,#25362c_40%,#25362c_100%)]"
+          className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,#1f2e26_0%,#25362c_40%,#25362c_100%)] light:bg-none"
           aria-hidden
         />
         <div className="relative mx-auto max-w-container-max px-margin-mobile">
@@ -391,7 +391,7 @@ export function HomeLanding() {
             <p className="hero-eyebrow mb-3">What we deliver</p>
             <h2 className="hero-headline text-3xl sm:text-4xl lg:text-[2.65rem]">
               Our{" "}
-              <span className="hero-headline-accent !inline bg-gradient-to-r from-[#a8ef85] to-[#78d655] bg-clip-text !text-transparent">
+              <span className="hero-headline-accent !inline bg-gradient-to-r from-[#a8ef85] to-[#78d655] light:from-[#4e9e2f] light:to-[#3f8f24] bg-clip-text !text-transparent">
                 services
               </span>
             </h2>
@@ -405,16 +405,16 @@ export function HomeLanding() {
               <Link
                 key={s.title}
                 href={s.link}
-                className="home-service-card group relative flex flex-col overflow-hidden rounded-2xl border border-white/[0.06] bg-[#1e2d24]/70 p-6 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#78d655]/35 hover:shadow-[0_16px_48px_rgba(0,0,0,0.3),0_0_24px_rgba(120,214,85,0.12)] sm:p-7"
+                className="home-service-card group relative flex flex-col overflow-hidden rounded-2xl border border-white/[0.06] bg-[#1e2d24]/70 p-6 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#78d655]/35 hover:shadow-[0_16px_48px_rgba(0,0,0,0.3),0_0_24px_rgba(120,214,85,0.12)] light:border-border light:bg-card light:hover:shadow-[0_16px_48px_rgba(15,23,42,0.1),0_0_24px_rgba(120,214,85,0.12)] sm:p-7"
               >
                 <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl border border-[#78d655]/25 bg-[#78d655]/10 text-[#78d655] transition-all duration-300 group-hover:scale-105 group-hover:border-[#78d655]/45 group-hover:bg-[#78d655]/18 group-hover:shadow-[0_0_20px_rgba(120,214,85,0.2)]">
                   <s.icon className="h-6 w-6" strokeWidth={1.75} />
                 </div>
-                <h3 className="mb-2 text-base font-semibold tracking-tight text-white sm:text-lg">
+                <h3 className="mb-2 text-base font-semibold tracking-tight text-white light:text-foreground sm:text-lg">
                   {s.title}
                 </h3>
-                <p className="flex-1 text-sm leading-relaxed text-white/55">{s.description}</p>
-                <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#78d655] transition-colors group-hover:text-[#a8ef85]">
+                <p className="flex-1 text-sm leading-relaxed text-white/55 light:text-foreground-muted">{s.description}</p>
+                <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#78d655] light:text-[#4e9e2f] transition-colors group-hover:text-[#a8ef85]">
                   Explore
                   <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
                 </span>
@@ -426,7 +426,7 @@ export function HomeLanding() {
             <Button
               variant="outline"
               asChild
-              className="h-11 rounded-full border-white/15 bg-white/[0.03] px-8 text-sm text-white hover:border-[#78d655]/45 hover:bg-[#78d655]/10"
+              className="h-11 rounded-full border-white/15 bg-white/[0.03] light:border-border light:bg-transparent px-8 text-sm text-white light:text-foreground hover:border-[#78d655]/45 hover:bg-[#78d655]/10"
             >
               <Link href="/services">
                 View all services
@@ -449,7 +449,7 @@ export function HomeLanding() {
           <div className="space-y-6 text-center lg:text-left">
             <p className="hero-eyebrow">Flagship platform</p>
             <h2 className="hero-headline text-3xl sm:text-4xl lg:text-[2.65rem]">
-              <span className="hero-headline-accent !inline bg-gradient-to-r from-[#a8ef85] to-[#78d655] bg-clip-text !text-transparent">
+              <span className="hero-headline-accent !inline bg-gradient-to-r from-[#a8ef85] to-[#78d655] light:from-[#4e9e2f] light:to-[#3f8f24] bg-clip-text !text-transparent">
                 AsuiteERP
               </span>{" "}
               &amp; custom software
@@ -463,12 +463,12 @@ export function HomeLanding() {
               {erpModules.slice(0, 8).map((m) => (
                 <li
                   key={m.title}
-                  className="rounded-full border border-[#78d655]/15 bg-[#78d655]/5 px-2.5 py-1 text-[10px] font-medium text-[#a8ef85]/90"
+                  className="rounded-full border border-[#78d655]/15 bg-[#78d655]/5 px-2.5 py-1 text-[10px] font-medium text-[#a8ef85]/90 light:text-[#4e9e2f]"
                 >
                   {m.title}
                 </li>
               ))}
-              <li className="rounded-full border border-white/10 px-2.5 py-1 text-[10px] font-medium text-white/45">
+              <li className="rounded-full border border-white/10 px-2.5 py-1 text-[10px] font-medium text-white/45 light:border-border light:text-foreground-muted">
                 +6 more
               </li>
             </ul>
@@ -483,7 +483,7 @@ export function HomeLanding() {
               <Button
                 variant="outline"
                 asChild
-                className="h-11 rounded-full border-white/15 bg-white/[0.03] px-7 text-sm text-white hover:border-[#78d655]/45 hover:bg-[#78d655]/10"
+                className="h-11 rounded-full border-white/15 bg-white/[0.03] light:border-border light:bg-transparent px-7 text-sm text-white light:text-foreground hover:border-[#78d655]/45 hover:bg-[#78d655]/10"
               >
                 <Link href="/products/flowerp">View AsuiteERP</Link>
               </Button>
@@ -499,7 +499,7 @@ export function HomeLanding() {
             <p className="hero-eyebrow mb-3">Portfolio</p>
             <h2 className="hero-headline text-3xl sm:text-4xl lg:text-[2.65rem]">
               Our{" "}
-              <span className="hero-headline-accent !inline bg-gradient-to-r from-[#a8ef85] to-[#78d655] bg-clip-text !text-transparent">
+              <span className="hero-headline-accent !inline bg-gradient-to-r from-[#a8ef85] to-[#78d655] light:from-[#4e9e2f] light:to-[#3f8f24] bg-clip-text !text-transparent">
                 projects
               </span>
             </h2>
@@ -523,7 +523,7 @@ export function HomeLanding() {
             <Button
               variant="outline"
               asChild
-              className="h-11 rounded-full border-white/15 bg-white/[0.03] px-8 text-sm text-white hover:border-[#78d655]/45 hover:bg-[#78d655]/10"
+              className="h-11 rounded-full border-white/15 bg-white/[0.03] light:border-border light:bg-transparent px-8 text-sm text-white light:text-foreground hover:border-[#78d655]/45 hover:bg-[#78d655]/10"
             >
               <Link href="/projects">
                 View all projects
@@ -548,9 +548,9 @@ export function HomeLanding() {
         <div className="relative z-10 mx-auto max-w-3xl px-margin-mobile">
           <div className="home-cta-panel rounded-2xl px-6 py-10 text-center sm:px-10 sm:py-12">
             <p className="hero-eyebrow mb-3">Let&apos;s build together</p>
-            <h2 className="hero-headline text-3xl text-white sm:text-4xl md:text-[2.65rem]">
+            <h2 className="hero-headline text-3xl text-white light:text-foreground sm:text-4xl md:text-[2.65rem]">
               Partner with{" "}
-              <span className="hero-headline-accent !inline bg-gradient-to-r from-[#a8ef85] to-[#78d655] bg-clip-text !text-transparent">
+              <span className="hero-headline-accent !inline bg-gradient-to-r from-[#a8ef85] to-[#78d655] light:from-[#4e9e2f] light:to-[#3f8f24] bg-clip-text !text-transparent">
                 Somsuite
               </span>{" "}
               today
@@ -574,7 +574,7 @@ export function HomeLanding() {
                 size="lg"
                 variant="outline"
                 asChild
-                className="h-12 rounded-full border-white/15 bg-transparent px-8 text-sm font-medium text-white hover:border-[#78d655]/40 hover:bg-[#78d655]/10"
+                className="h-12 rounded-full border-white/15 bg-transparent px-8 text-sm font-medium text-white hover:border-[#78d655]/40 hover:bg-[#78d655]/10 light:border-border light:text-foreground"
               >
                 <Link href="/request">Request a service</Link>
               </Button>
@@ -585,15 +585,15 @@ export function HomeLanding() {
 
       {/* ERP Dialog */}
       <Dialog open={erpDialogOpen} onOpenChange={setErpDialogOpen}>
-        <DialogContent className="max-h-[90vh] max-w-4xl overflow-y-auto border-[#78d655]/30 bg-[#25362c] text-on-surface">
+        <DialogContent className="max-h-[90vh] max-w-4xl overflow-y-auto border-[#78d655]/30 bg-[#25362c] text-on-surface light:border-border light:bg-card">
           <DialogHeader>
-            <DialogTitle className="text-2xl text-white">Somsuite ERP Modules</DialogTitle>
+            <DialogTitle className="text-2xl text-white light:text-foreground">Somsuite ERP Modules</DialogTitle>
             <DialogDescription className="text-on-surface-variant">
               Comprehensive modules to run your entire business
             </DialogDescription>
           </DialogHeader>
           <Tabs defaultValue="modules" className="mt-4">
-            <TabsList className="bg-[#25362c]">
+            <TabsList className="bg-[#25362c] light:bg-secondary">
               <TabsTrigger value="modules">All Modules</TabsTrigger>
             </TabsList>
             <TabsContent value="modules" className="mt-6">
@@ -601,7 +601,7 @@ export function HomeLanding() {
                 {erpModules.map((m) => (
                   <div
                     key={m.title}
-                    className="flex gap-4 rounded-xl border border-[#78d655]/20 bg-[#25362c] p-4"
+                    className="flex gap-4 rounded-xl border border-[#78d655]/20 bg-[#25362c] p-4 light:border-border light:bg-background-secondary"
                   >
                     <div
                       className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br ${m.color} text-white`}
@@ -609,7 +609,7 @@ export function HomeLanding() {
                       <m.icon className="h-6 w-6" />
                     </div>
                     <div>
-                      <h4 className="font-semibold text-white">{m.title}</h4>
+                      <h4 className="font-semibold text-white light:text-foreground">{m.title}</h4>
                       <p className="text-sm text-on-surface-variant">{m.description}</p>
                     </div>
                   </div>

@@ -9,7 +9,7 @@ type BrandLogoProps = {
 };
 
 /**
- * Light UI: `logo.png` · Dark UI: `logo-light.png` (both from `/public`).
+ * Light UI: `light.png` · Dark UI: `logo-light.png` (both from `/public`).
  */
 export function BrandLogo({
   className,
@@ -20,7 +20,7 @@ export function BrandLogo({
   return (
     <>
       <Image
-        src="/logo.png"
+        src="/light.png"
         alt="Somsuite Technology Solutions Inc"
         width={width}
         height={height}

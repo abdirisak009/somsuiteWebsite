@@ -15,10 +15,10 @@ const ManagedServices = () => {
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div>
-              <h1 className="text-5xl md:text-6xl font-bold text-white mb-6">
+              <h1 className="text-5xl md:text-6xl font-bold text-white light:text-foreground mb-6">
                 Managed <span className="text-accent">Services</span>
               </h1>
-              <p className="text-xl text-white/80 mb-8 leading-relaxed">
+              <p className="text-xl text-white/80 light:text-foreground-muted mb-8 leading-relaxed">
                 Proactive IT management and support to keep your systems running smoothly. Focus on your business while we handle the technology.
               </p>
               <Button 
@@ -34,7 +34,7 @@ const ManagedServices = () => {
             </div>
             <div className="grid grid-cols-2 gap-4">
               {[Wrench, HeadphonesIcon, Clock, TrendingUp].map((Icon, i) => (
-                <Card key={i} className="p-8 bg-white/5 backdrop-blur-sm border-white/10 flex items-center justify-center">
+                <Card key={i} className="p-8 bg-white/5 backdrop-blur-sm border-white/10 light:bg-card light:border-border flex items-center justify-center">
                   <Icon className="w-16 h-16 text-accent" />
                 </Card>
               ))}

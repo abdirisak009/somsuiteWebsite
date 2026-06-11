@@ -1,4 +1,5 @@
 import type { Config } from "tailwindcss";
+import plugin from "tailwindcss/plugin";
 
 export default {
 	darkMode: ["class"],
@@ -160,5 +161,12 @@ export default {
 			}
 		}
 	},
-	plugins: [require("tailwindcss-animate")],
+	plugins: [
+		require("tailwindcss-animate"),
+		// `light:` variant — applies when the <html> ancestor carries the `.light` class.
+		// The site is dark-first; use this to layer light-mode overrides onto hardcoded dark classes.
+		plugin(({ addVariant }) => {
+			addVariant("light", ".light &");
+		}),
+	],
 } satisfies Config;

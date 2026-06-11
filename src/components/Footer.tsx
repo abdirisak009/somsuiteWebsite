@@ -23,7 +23,7 @@ const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="site-footer relative border-t border-[#78d655]/15 bg-[#1a2820]">
+    <footer className="site-footer relative border-t border-[#78d655]/15 bg-[#1a2820] light:border-border light:bg-background-secondary">
       <div
         className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#78d655]/50 to-transparent"
         aria-hidden
@@ -38,7 +38,7 @@ const Footer = () => {
               height={64}
               className="mb-5 h-12 w-auto max-w-[220px] object-contain object-left sm:h-14"
             />
-            <p className="mb-6 max-w-md text-sm leading-relaxed text-white/55">
+            <p className="mb-6 max-w-md text-sm leading-relaxed text-white/55 light:text-foreground-muted">
               Somsuite Technology Solutions Inc empowers businesses with cloud, security,
               networking, managed IT, and AsuiteERP—strategy through 24/7 support.
             </p>
@@ -80,10 +80,10 @@ const Footer = () => {
                     <Mail className="h-4 w-4 text-[#78d655]" />
                   </span>
                   <span>
-                    <span className="block text-[10px] font-semibold uppercase tracking-wider text-white/35">
+                    <span className="block text-[10px] font-semibold uppercase tracking-wider text-white/35 light:text-foreground-muted">
                       Email
                     </span>
-                    <span className="text-sm text-white/75 transition-colors group-hover:text-[#a8ef85]">
+                    <span className="text-sm text-white/75 light:text-foreground transition-colors group-hover:text-[#a8ef85]">
                       info@somsuite.tech
                     </span>
                   </span>
@@ -95,18 +95,18 @@ const Footer = () => {
                     <Phone className="h-4 w-4 text-[#78d655]" />
                   </span>
                   <span>
-                    <span className="block text-[10px] font-semibold uppercase tracking-wider text-white/35">
+                    <span className="block text-[10px] font-semibold uppercase tracking-wider text-white/35 light:text-foreground-muted">
                       Phone
                     </span>
                     <a
                       href="tel:+16784961792"
-                      className="block text-sm text-white/75 transition-colors hover:text-[#a8ef85]"
+                      className="block text-sm text-white/75 light:text-foreground transition-colors hover:text-[#a8ef85]"
                     >
                       +1 (678) 496-1792
                     </a>
                     <a
                       href="tel:+14049386586"
-                      className="block text-sm text-white/75 transition-colors hover:text-[#a8ef85]"
+                      className="block text-sm text-white/75 light:text-foreground transition-colors hover:text-[#a8ef85]"
                     >
                       +1 (404) 938-6586
                     </a>
@@ -119,10 +119,10 @@ const Footer = () => {
                     <MapPin className="h-4 w-4 text-[#78d655]" />
                   </span>
                   <span>
-                    <span className="block text-[10px] font-semibold uppercase tracking-wider text-white/35">
+                    <span className="block text-[10px] font-semibold uppercase tracking-wider text-white/35 light:text-foreground-muted">
                       Office
                     </span>
-                    <span className="text-sm text-white/75">Atlanta, GA</span>
+                    <span className="text-sm text-white/75 light:text-foreground">Atlanta, GA</span>
                   </span>
                 </div>
               </li>
@@ -132,10 +132,10 @@ const Footer = () => {
                     <Clock className="h-4 w-4 text-[#78d655]" />
                   </span>
                   <span>
-                    <span className="block text-[10px] font-semibold uppercase tracking-wider text-white/35">
+                    <span className="block text-[10px] font-semibold uppercase tracking-wider text-white/35 light:text-foreground-muted">
                       Hours
                     </span>
-                    <span className="text-sm text-white/75">Mon–Sat · 9:00–18:00 EST</span>
+                    <span className="text-sm text-white/75 light:text-foreground">Mon–Sat · 9:00–18:00 EST</span>
                   </span>
                 </div>
               </li>
@@ -143,18 +143,18 @@ const Footer = () => {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/[0.06] pt-8 sm:flex-row">
-          <p className="text-center text-xs text-white/40 sm:text-left">
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/[0.06] pt-8 sm:flex-row light:border-border">
+          <p className="text-center text-xs text-white/40 sm:text-left light:text-foreground-muted">
             © {currentYear} Somsuite Technology Solutions Inc. All rights reserved.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4 text-xs">
-            <Link href="/contact" className="text-white/45 transition-colors hover:text-[#78d655]">
+            <Link href="/contact" className="text-white/45 light:text-foreground-muted transition-colors hover:text-[#78d655]">
               Get in touch
             </Link>
-            <span className="text-white/20" aria-hidden>
+            <span className="text-white/20 light:text-foreground-muted" aria-hidden>
               ·
             </span>
-            <Link href="/request" className="text-white/45 transition-colors hover:text-[#78d655]">
+            <Link href="/request" className="text-white/45 light:text-foreground-muted transition-colors hover:text-[#78d655]">
               Request service
             </Link>
           </div>

@@ -11,7 +11,7 @@ const Projects = () => {
   const router = useRouter();
 
   return (
-    <div className="bg-[#25362c] text-white">
+    <div className="bg-[#25362c] text-white light:bg-background light:text-foreground">
       {/* Hero */}
       <section className="relative overflow-hidden">
         <div
@@ -33,12 +33,12 @@ const Projects = () => {
         <div className="relative mx-auto max-w-7xl px-4 pt-40 pb-24 sm:px-6 lg:px-8">
           <div className="inline-flex items-center gap-2 rounded-full border border-[#78d655]/25 bg-[#78d655]/[0.06] px-4 py-1.5">
             <span className="h-1.5 w-1.5 rounded-full bg-[#78d655]" />
-            <span className="text-sm font-medium text-[#a8ef85]">Portfolio</span>
+            <span className="text-sm font-medium text-[#a8ef85] light:text-[#4e9e2f]">Portfolio</span>
           </div>
           <h1 className="mt-8 max-w-4xl text-5xl font-bold leading-[1.05] tracking-tight md:text-7xl">
             Platforms we&apos;ve shipped.
           </h1>
-          <p className="mt-8 max-w-2xl text-lg leading-relaxed text-white/65 md:text-xl">
+          <p className="mt-8 max-w-2xl text-lg leading-relaxed text-white/65 light:text-foreground-muted md:text-xl">
             From enterprise ERP to learning platforms and consulting portals —
             real products serving real organizations across the region.
           </p>
@@ -59,12 +59,12 @@ const Projects = () => {
       </section>
 
       {/* CTA */}
-      <section className="border-t border-white/5">
+      <section className="border-t border-white/5 light:border-border">
         <div className="mx-auto max-w-4xl px-4 py-28 text-center sm:px-6 lg:px-8">
           <h2 className="text-3xl font-bold tracking-tight md:text-5xl">
             Ready to build yours?
           </h2>
-          <p className="mx-auto mt-6 max-w-2xl text-lg text-white/65">
+          <p className="mx-auto mt-6 max-w-2xl text-lg text-white/65 light:text-foreground-muted">
             Let&apos;s turn your idea into a production-grade platform — designed,
             built and supported by senior teams.
           </p>
@@ -82,7 +82,7 @@ const Projects = () => {
               asChild
               size="lg"
               variant="outline"
-              className="rounded-full border-white/15 bg-transparent px-8 text-base font-semibold text-white hover:bg-white/5"
+              className="rounded-full border-white/15 bg-transparent px-8 text-base font-semibold text-white hover:bg-white/5 light:border-border light:text-foreground light:hover:bg-black/5"
             >
               <Link href="/services">Explore Services</Link>
             </Button>

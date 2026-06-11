@@ -126,13 +126,15 @@ const Navigation = () => {
   const itemClass = (active: boolean) =>
     cn(
       "font-nav group relative inline-flex items-center gap-2 rounded-lg px-3 py-2 text-[13px] font-semibold tracking-[-0.01em] transition-all duration-200",
-      active ? "text-[#a8ef85]" : "text-white/65 hover:bg-white/[0.05] hover:text-white"
+      active
+        ? "text-[#a8ef85] light:text-[#4e9e2f]"
+        : "text-white/65 hover:bg-white/[0.05] hover:text-white light:text-foreground-muted light:hover:bg-black/[0.04] light:hover:text-foreground"
     );
 
   const itemIconClass = (active: boolean) =>
     cn(
       "h-4 w-4 shrink-0 transition-colors duration-200",
-      active ? "text-[#78d655]" : "text-white/45 group-hover:text-[#78d655]"
+      active ? "text-[#78d655]" : "text-white/45 group-hover:text-[#78d655] light:text-foreground-muted"
     );
 
   return (
@@ -142,8 +144,8 @@ const Navigation = () => {
           className={cn(
             "relative z-[1] overflow-visible border-b transition-all duration-300",
             scrolled
-              ? "border-[#78d655]/20 bg-[#25362c]/95 shadow-[0_8px_32px_-12px_rgba(0,0,0,0.45)] backdrop-blur-2xl"
-              : "border-[#78d655]/15 bg-[#25362c]/90 backdrop-blur-xl"
+              ? "border-[#78d655]/20 bg-[#25362c]/95 shadow-[0_8px_32px_-12px_rgba(0,0,0,0.45)] backdrop-blur-2xl light:border-border light:bg-background/95 light:shadow-[0_8px_32px_-12px_rgba(15,23,42,0.12)]"
+              : "border-[#78d655]/15 bg-[#25362c]/90 backdrop-blur-xl light:border-border light:bg-background/90"
           )}
         >
           <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 overflow-visible px-4 sm:px-6 lg:gap-6 lg:px-8">
@@ -221,7 +223,7 @@ const Navigation = () => {
 
                       {/* Dropdown panel */}
                       <div className="invisible absolute left-1/2 top-full z-50 -translate-x-1/2 translate-y-1 pt-2 opacity-0 transition-all duration-200 group-hover/dd:visible group-hover/dd:translate-y-0 group-hover/dd:opacity-100 focus-within:visible focus-within:opacity-100">
-                        <div className="w-[320px] overflow-hidden rounded-2xl border border-[#78d655]/20 bg-[#25362c] shadow-[0_24px_60px_rgba(0,0,0,0.5)]">
+                        <div className="w-[320px] overflow-hidden rounded-2xl border border-[#78d655]/20 bg-[#25362c] shadow-[0_24px_60px_rgba(0,0,0,0.5)] light:border-border light:bg-card light:shadow-[0_24px_60px_rgba(15,23,42,0.14)]">
                           <div className="border-b border-[#78d655]/15 bg-[#78d655]/[0.06] px-4 py-2.5">
                             <p className="font-nav text-[11px] font-bold uppercase tracking-[0.14em] text-[#78d655]">
                               {entry.label}
@@ -234,25 +236,25 @@ const Navigation = () => {
                                   href={child.href}
                                   className="group/c flex items-center gap-3 rounded-xl px-2.5 py-2.5 transition-colors hover:bg-[#78d655]/10"
                                 >
-                                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#78d655]/12 text-[#a8ef85] ring-1 ring-[#78d655]/20 transition-colors group-hover/c:bg-[#78d655]/20">
+                                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#78d655]/12 text-[#a8ef85] light:text-[#4e9e2f] ring-1 ring-[#78d655]/20 transition-colors group-hover/c:bg-[#78d655]/20">
                                     <child.icon className="h-[18px] w-[18px]" strokeWidth={1.75} />
                                   </span>
                                   <span className="min-w-0 flex-1">
-                                    <span className="block text-[13.5px] font-semibold text-white/90">
+                                    <span className="block text-[13.5px] font-semibold text-white/90 light:text-foreground">
                                       {child.label}
                                     </span>
-                                    <span className="block text-[11.5px] text-white/45">{child.description}</span>
+                                    <span className="block text-[11.5px] text-white/45 light:text-foreground-muted">{child.description}</span>
                                   </span>
-                                  <ChevronRight className="h-4 w-4 shrink-0 text-white/25 transition-all group-hover/c:translate-x-0.5 group-hover/c:text-[#78d655]" />
+                                  <ChevronRight className="h-4 w-4 shrink-0 text-white/25 light:text-foreground-muted transition-all group-hover/c:translate-x-0.5 group-hover/c:text-[#78d655]" />
                                 </Link>
                               </li>
                             ))}
                           </ul>
                           {entry.overviewHref ? (
-                            <div className="border-t border-[#78d655]/15 p-2">
+                            <div className="border-t border-[#78d655]/15 p-2 light:border-border">
                               <Link
                                 href={entry.overviewHref}
-                                className="flex items-center justify-between rounded-xl px-2.5 py-2 text-[12.5px] font-semibold text-[#a8ef85] transition-colors hover:bg-[#78d655]/10"
+                                className="flex items-center justify-between rounded-xl px-2.5 py-2 text-[12.5px] font-semibold text-[#a8ef85] light:text-[#4e9e2f] transition-colors hover:bg-[#78d655]/10"
                               >
                                 {entry.overviewLabel}
                                 <ArrowUpRight className="h-4 w-4 opacity-70" />
@@ -288,7 +290,7 @@ const Navigation = () => {
                   variant="ghost"
                   size="icon"
                   onClick={() => setIsOpen(!isOpen)}
-                  className="h-9 w-9 text-white/80 hover:bg-white/[0.06] hover:text-[#a8ef85]"
+                  className="h-9 w-9 text-white/80 hover:bg-white/[0.06] hover:text-[#a8ef85] light:text-foreground-muted light:hover:bg-black/[0.04] light:hover:text-[#4e9e2f]"
                   aria-expanded={isOpen}
                   aria-label={isOpen ? "Close menu" : "Open menu"}
                 >
@@ -300,8 +302,8 @@ const Navigation = () => {
 
           {/* Mobile menu */}
           {isOpen && (
-            <div className="border-t border-white/[0.06] px-4 pb-4 pt-2 lg:hidden">
-              <div className="space-y-0.5 rounded-2xl border border-[#78d655]/20 bg-white/[0.03] p-2 shadow-[0_16px_40px_rgba(0,0,0,0.45)] backdrop-blur-xl">
+            <div className="border-t border-white/[0.06] px-4 pb-4 pt-2 lg:hidden light:border-border">
+              <div className="space-y-0.5 rounded-2xl border border-[#78d655]/20 bg-white/[0.03] p-2 shadow-[0_16px_40px_rgba(0,0,0,0.45)] backdrop-blur-xl light:border-border light:bg-card light:shadow-[0_16px_40px_rgba(15,23,42,0.1)]">
                 {navEntries.map((entry) => {
                   if (entry.type === "link") {
                     const active = isLinkActive(pathname, entry.href, entry.exact);
@@ -311,12 +313,14 @@ const Navigation = () => {
                         href={entry.href}
                         className={cn(
                           "font-nav flex items-center gap-3 rounded-xl px-3 py-3 text-[15px] font-semibold tracking-[-0.01em] transition-colors",
-                          active ? "bg-[#78d655]/12 text-[#a8ef85]" : "text-white/75 hover:bg-white/[0.05] hover:text-white"
+                          active
+                            ? "bg-[#78d655]/12 text-[#a8ef85] light:text-[#4e9e2f]"
+                            : "text-white/75 hover:bg-white/[0.05] hover:text-white light:text-foreground-muted light:hover:bg-black/[0.04] light:hover:text-foreground"
                         )}
                         onClick={() => setIsOpen(false)}
                       >
                         <entry.icon
-                          className={cn("h-[18px] w-[18px] shrink-0", active ? "text-[#78d655]" : "text-white/45")}
+                          className={cn("h-[18px] w-[18px] shrink-0", active ? "text-[#78d655]" : "text-white/45 light:text-foreground-muted")}
                           strokeWidth={2}
                           aria-hidden
                         />
@@ -332,7 +336,9 @@ const Navigation = () => {
                       <div
                         className={cn(
                           "flex items-center rounded-xl pr-1 transition-colors",
-                          active ? "text-[#a8ef85]" : "text-white/75 hover:bg-white/[0.05]"
+                          active
+                            ? "text-[#a8ef85] light:text-[#4e9e2f]"
+                            : "text-white/75 hover:bg-white/[0.05] light:text-foreground-muted light:hover:bg-black/[0.04]"
                         )}
                       >
                         {entry.overviewHref ? (
@@ -342,7 +348,7 @@ const Navigation = () => {
                             className="font-nav flex flex-1 items-center gap-3 px-3 py-3 text-[15px] font-semibold tracking-[-0.01em]"
                           >
                             <entry.icon
-                              className={cn("h-[18px] w-[18px] shrink-0", active ? "text-[#78d655]" : "text-white/45")}
+                              className={cn("h-[18px] w-[18px] shrink-0", active ? "text-[#78d655]" : "text-white/45 light:text-foreground-muted")}
                               strokeWidth={2}
                               aria-hidden
                             />
@@ -355,7 +361,7 @@ const Navigation = () => {
                             className="font-nav flex flex-1 items-center gap-3 px-3 py-3 text-left text-[15px] font-semibold tracking-[-0.01em]"
                           >
                             <entry.icon
-                              className={cn("h-[18px] w-[18px] shrink-0", active ? "text-[#78d655]" : "text-white/45")}
+                              className={cn("h-[18px] w-[18px] shrink-0", active ? "text-[#78d655]" : "text-white/45 light:text-foreground-muted")}
                               strokeWidth={2}
                               aria-hidden
                             />
@@ -365,7 +371,7 @@ const Navigation = () => {
                         <button
                           type="button"
                           onClick={() => toggleMobileSection(entry.label)}
-                          className="rounded-lg p-2 text-white/60 hover:text-white"
+                          className="rounded-lg p-2 text-white/60 hover:text-white light:text-foreground-muted light:hover:text-foreground"
                           aria-label={`Toggle ${entry.label} menu`}
                           aria-expanded={expanded}
                         >
@@ -384,8 +390,8 @@ const Navigation = () => {
                               className={cn(
                                 "font-nav flex items-center gap-3 rounded-lg px-3 py-2.5 text-[13.5px] font-medium transition-colors",
                                 pathname === child.href
-                                  ? "bg-[#78d655]/15 text-[#a8ef85]"
-                                  : "text-white/65 hover:bg-[#78d655]/10 hover:text-white"
+                                  ? "bg-[#78d655]/15 text-[#a8ef85] light:text-[#4e9e2f]"
+                                  : "text-white/65 hover:bg-[#78d655]/10 hover:text-white light:text-foreground-muted light:hover:text-foreground"
                               )}
                               onClick={() => {
                                 setIsOpen(false);
@@ -399,7 +405,7 @@ const Navigation = () => {
                           {entry.overviewHref ? (
                             <Link
                               href={entry.overviewHref}
-                              className="font-nav mt-0.5 flex items-center gap-2 rounded-lg px-3 py-2 text-[12.5px] font-semibold text-[#a8ef85]"
+                              className="font-nav mt-0.5 flex items-center gap-2 rounded-lg px-3 py-2 text-[12.5px] font-semibold text-[#a8ef85] light:text-[#4e9e2f]"
                               onClick={() => setIsOpen(false)}
                             >
                               {entry.overviewLabel}

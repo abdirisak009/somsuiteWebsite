@@ -226,18 +226,18 @@ const AsuitERP = () => {
           
           {/* Main Title */}
           <h1 className="text-6xl md:text-7xl lg:text-8xl font-bold mb-8 animate-fade-in leading-tight">
-            <span className="block mb-2 text-white">Somsuite</span>
+            <span className="block mb-2 text-white light:text-foreground">Somsuite</span>
             <span className="block bg-gradient-to-r from-accent via-accent to-accent bg-clip-text text-transparent drop-shadow-[0_0_30px_rgba(214,254,92,0.5)]">
               ERP System
             </span>
           </h1>
           
           {/* Subtitle */}
-          <p className="text-2xl md:text-3xl text-white/90 max-w-4xl mx-auto mb-6 animate-fade-in font-medium">
+          <p className="text-2xl md:text-3xl text-white/90 light:text-foreground-muted max-w-4xl mx-auto mb-6 animate-fade-in font-medium">
             The Complete Solution for All Business Needs
           </p>
 
-          <p className="text-lg md:text-xl text-white/70 max-w-3xl mx-auto mb-12 animate-fade-in leading-relaxed">
+          <p className="text-lg md:text-xl text-white/70 light:text-foreground-muted max-w-3xl mx-auto mb-12 animate-fade-in leading-relaxed">
             Integrate sales, accounting, inventory, HR, and reporting into one powerful platform. 
             Streamline operations, boost productivity, and scale your business with confidence.
           </p>
@@ -251,7 +251,7 @@ const AsuitERP = () => {
                 <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
               </Link>
             </Button>
-            <Button size="lg" variant="outline" className="text-lg px-8 py-6 border-2 border-white/30 text-white hover:bg-white/10 backdrop-blur-sm" asChild>
+            <Button size="lg" variant="outline" className="text-lg px-8 py-6 border-2 border-white/30 text-white hover:bg-white/10 backdrop-blur-sm light:border-border light:text-foreground light:hover:bg-black/5" asChild>
               <Link href="/contact">
                 Contact Sales
               </Link>
@@ -266,7 +266,7 @@ const AsuitERP = () => {
                 <Card key={index} className="bg-background/40 backdrop-blur-md border-accent/20 p-6 hover:bg-background/60 hover:border-accent/40 transition-all duration-300 hover:scale-105">
                   <StatIcon className="w-8 h-8 text-accent mx-auto mb-3" />
                   <div className="text-3xl md:text-4xl font-bold text-accent mb-1">{stat.number}</div>
-                  <div className="text-sm text-white/70 font-medium">{stat.label}</div>
+                  <div className="text-sm text-white/70 light:text-foreground-muted font-medium">{stat.label}</div>
                 </Card>
               );
             })}

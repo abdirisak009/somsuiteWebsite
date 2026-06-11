@@ -622,6 +622,129 @@
     background-image: none !important;
   }
 
+  /* ============================================================
+     LIGHT MODE — professional light surfaces (public site)
+     The site is dark-first; the rules below only apply when the
+     <html> element carries the `.light` class. Dark mode is
+     unaffected. Backgrounds become white/neutral, text turns
+     dark, and decorative dark vignettes are neutralised.
+     ============================================================ */
+  html.light,
+  html.light body {
+    background-color: hsl(var(--background));
+  }
+
+  /* Section / page backgrounds → light surfaces */
+  html.light .somsuite-page-bg,
+  html.light .hero-gradient-stitch,
+  html.light .marketing-page,
+  html.light .marketing-section,
+  html.light .how-it-works-section,
+  html.light .home-trust-section,
+  html.light .home-services-section {
+    background-color: hsl(var(--background));
+    background-image: none;
+  }
+
+  html.light .marketing-section-muted {
+    background-color: hsl(var(--background-secondary));
+    border-top-color: hsl(var(--border));
+  }
+
+  html.light .about-somsuite-section {
+    background: linear-gradient(
+      180deg,
+      hsl(var(--background)) 0%,
+      hsl(var(--background-secondary)) 50%,
+      hsl(var(--background)) 100%
+    );
+  }
+
+  html.light .home-cta-section {
+    background: linear-gradient(
+      180deg,
+      hsl(var(--background)) 0%,
+      hsl(var(--background-secondary)) 100%
+    );
+  }
+
+  html.light .home-cta-section::before {
+    background-image:
+      linear-gradient(hsl(var(--brand-accent) / 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--brand-accent) / 0.06) 1px, transparent 1px);
+  }
+
+  html.light .home-cta-panel {
+    border-color: hsl(var(--border));
+    background: hsl(var(--card));
+    box-shadow:
+      0 24px 64px rgba(15, 23, 42, 0.08),
+      inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  }
+
+  /* Hero — light surface, dark text */
+  html.light .marketing-hero {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+  }
+
+  html.light .marketing-hero::before {
+    background: radial-gradient(
+      ellipse 90% 70% at 50% -25%,
+      hsl(var(--brand-accent) / 0.1),
+      transparent 65%
+    );
+  }
+
+  html.light .somsuite-hero-grid {
+    background-color: hsl(var(--background));
+    background-image:
+      linear-gradient(hsl(var(--brand-accent) / 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--brand-accent) / 0.06) 1px, transparent 1px),
+      radial-gradient(ellipse 100% 80% at 50% 0%, hsl(var(--brand-accent) / 0.06), transparent 55%);
+    background-size: 56px 56px, 56px 56px, 100% 100%;
+  }
+
+  /* Dark-only bottom vignette removed on light */
+  html.light .hero-pro::after {
+    background: none;
+  }
+
+  /* Hero text colours */
+  html.light .hero-headline {
+    color: hsl(var(--foreground));
+  }
+
+  html.light .hero-lead {
+    color: hsl(var(--foreground-muted));
+  }
+
+  html.light .hero-eyebrow {
+    color: hsl(var(--accent));
+  }
+
+  html.light .text-primary-stitch {
+    color: hsl(var(--accent));
+  }
+
+  html.light .text-brand-glow {
+    color: hsl(var(--accent));
+    text-shadow: none;
+  }
+
+  /* Footer — light surface */
+  html.light .footer-heading {
+    color: hsl(var(--accent));
+  }
+
+  html.light .footer-link {
+    color: hsl(var(--foreground-muted));
+  }
+
+  html.light .footer-link:hover {
+    color: hsl(var(--foreground));
+  }
+
   .btn-brand {
     background: #78d655;
     color: #25362c;

@@ -13,10 +13,10 @@ const Integration = () => {
         </div>
         
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="text-5xl md:text-6xl font-bold text-white mb-6">
+          <h1 className="text-5xl md:text-6xl font-bold text-white light:text-foreground mb-6">
             System <span className="text-accent">Integration</span>
           </h1>
-          <p className="text-xl text-white/80 max-w-3xl mx-auto mb-8">
+          <p className="text-xl text-white/80 light:text-foreground-muted max-w-3xl mx-auto mb-8">
             Connect your diverse systems and applications into a unified, efficient technology ecosystem that works seamlessly together.
           </p>
           <Button 

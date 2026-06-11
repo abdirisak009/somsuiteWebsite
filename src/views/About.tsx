@@ -69,14 +69,14 @@ const certifications = [
 ];
 
 const SectionLabel = ({ children }: { children: React.ReactNode }) => (
-  <p className="mb-4 text-xs font-bold uppercase tracking-[0.18em] text-[#a8ef85]">
+  <p className="mb-4 text-xs font-bold uppercase tracking-[0.18em] text-[#a8ef85] light:text-[#4e9e2f]">
     {children}
   </p>
 );
 
 const About = () => {
   return (
-    <div className="bg-[#25362c] text-white">
+    <div className="bg-[#25362c] light:bg-background text-white light:text-foreground">
       {/* Hero */}
       <section className="relative overflow-hidden">
         <div
@@ -98,12 +98,12 @@ const About = () => {
         <div className="relative mx-auto max-w-7xl px-4 pt-40 pb-28 sm:px-6 lg:px-8">
           <div className="inline-flex items-center gap-2 rounded-full border border-[#78d655]/25 bg-[#78d655]/[0.06] px-4 py-1.5">
             <span className="h-1.5 w-1.5 rounded-full bg-[#78d655]" />
-            <span className="text-sm font-medium text-[#a8ef85]">About Somsuite</span>
+            <span className="text-sm font-medium text-[#a8ef85] light:text-[#4e9e2f]">About Somsuite</span>
           </div>
           <h1 className="mt-8 max-w-4xl text-5xl font-bold leading-[1.05] tracking-tight md:text-7xl">
             A global technology firm engineering what comes next.
           </h1>
-          <p className="mt-8 max-w-2xl text-lg leading-relaxed text-white/65 md:text-xl">
+          <p className="mt-8 max-w-2xl text-lg leading-relaxed text-white/65 light:text-foreground-muted md:text-xl">
             Somsuite Technology Solutions Inc is a multidisciplinary team of
             engineers, designers and security experts helping organizations
             modernize, scale and stay secure.
@@ -112,7 +112,7 @@ const About = () => {
       </section>
 
       {/* Our Story */}
-      <section className="border-t border-white/5">
+      <section className="border-t border-white/5 light:border-border">
         <div className="mx-auto max-w-7xl px-4 py-28 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-16 lg:grid-cols-2">
             <div>
@@ -120,7 +120,7 @@ const About = () => {
               <h2 className="text-3xl font-bold leading-tight md:text-4xl">
                 From a focused engineering studio to a global technology partner.
               </h2>
-              <div className="mt-8 space-y-6 text-base leading-relaxed text-white/65">
+              <div className="mt-8 space-y-6 text-base leading-relaxed text-white/65 light:text-foreground-muted">
                 <p>
                   Somsuite was founded with a clear belief: modern enterprises
                   deserve software that is fast, secure and intelligent — without
@@ -140,29 +140,29 @@ const About = () => {
 
             <div className="space-y-6">
               <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-                <Card className="border-white/5 bg-white/[0.03] p-7">
-                  <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-xl bg-[#78d655]/12 text-[#a8ef85] ring-1 ring-[#78d655]/20">
+                <Card className="border-white/5 bg-white/[0.03] p-7 light:border-border light:bg-card">
+                  <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-xl bg-[#78d655]/12 text-[#a8ef85] light:text-[#4e9e2f] ring-1 ring-[#78d655]/20">
                     <Target className="h-5 w-5" />
                   </div>
                   <h3 className="text-lg font-bold">Mission</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-white/65">
+                  <p className="mt-3 text-sm leading-relaxed text-white/65 light:text-foreground-muted">
                     To make world-class engineering, AI and security accessible to
                     every ambitious organization.
                   </p>
                 </Card>
-                <Card className="border-white/5 bg-white/[0.03] p-7">
-                  <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-xl bg-[#78d655]/12 text-[#a8ef85] ring-1 ring-[#78d655]/20">
+                <Card className="border-white/5 bg-white/[0.03] p-7 light:border-border light:bg-card">
+                  <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-xl bg-[#78d655]/12 text-[#a8ef85] light:text-[#4e9e2f] ring-1 ring-[#78d655]/20">
                     <Eye className="h-5 w-5" />
                   </div>
                   <h3 className="text-lg font-bold">Vision</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-white/65">
+                  <p className="mt-3 text-sm leading-relaxed text-white/65 light:text-foreground-muted">
                     A digital economy where intelligent, secure technology powers
                     every meaningful business.
                   </p>
                 </Card>
               </div>
-              <Card className="border-white/5 bg-white/[0.03] p-7">
-                <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#a8ef85]">
+              <Card className="border-white/5 bg-white/[0.03] p-7 light:border-border light:bg-card">
+                <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#a8ef85] light:text-[#4e9e2f]">
                   Tagline
                 </p>
                 <p className="mt-4 text-2xl font-bold tracking-tight">
@@ -175,7 +175,7 @@ const About = () => {
       </section>
 
       {/* Core Values */}
-      <section className="border-t border-white/5">
+      <section className="border-t border-white/5 light:border-border">
         <div className="mx-auto max-w-7xl px-4 py-28 sm:px-6 lg:px-8">
           <SectionLabel>Core Values</SectionLabel>
           <h2 className="text-3xl font-bold tracking-tight md:text-4xl">
@@ -185,13 +185,13 @@ const About = () => {
             {values.map((value) => (
               <Card
                 key={value.title}
-                className="group border-white/5 bg-white/[0.03] p-7 transition-all duration-300 hover:border-[#78d655]/30 hover:bg-white/[0.05]"
+                className="group border-white/5 bg-white/[0.03] p-7 transition-all duration-300 hover:border-[#78d655]/30 hover:bg-white/[0.05] light:border-border light:bg-card light:hover:bg-background-secondary"
               >
-                <div className="mb-6 flex h-11 w-11 items-center justify-center rounded-xl bg-[#78d655]/12 text-[#a8ef85] ring-1 ring-[#78d655]/20 transition-transform group-hover:scale-110">
+                <div className="mb-6 flex h-11 w-11 items-center justify-center rounded-xl bg-[#78d655]/12 text-[#a8ef85] light:text-[#4e9e2f] ring-1 ring-[#78d655]/20 transition-transform group-hover:scale-110">
                   <value.icon className="h-5 w-5" />
                 </div>
                 <h3 className="text-lg font-bold">{value.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-white/65">
+                <p className="mt-3 text-sm leading-relaxed text-white/65 light:text-foreground-muted">
                   {value.description}
                 </p>
               </Card>
@@ -201,7 +201,7 @@ const About = () => {
       </section>
 
       {/* Leadership */}
-      <section className="border-t border-white/5">
+      <section className="border-t border-white/5 light:border-border">
         <div className="mx-auto max-w-7xl px-4 py-28 sm:px-6 lg:px-8">
           <SectionLabel>Leadership</SectionLabel>
           <h2 className="text-3xl font-bold tracking-tight md:text-4xl">
@@ -211,16 +211,16 @@ const About = () => {
             {leaders.map((leader) => (
               <Card
                 key={leader.name}
-                className="border-white/5 bg-white/[0.03] p-7 transition-all duration-300 hover:border-[#78d655]/30 hover:bg-white/[0.05]"
+                className="border-white/5 bg-white/[0.03] p-7 transition-all duration-300 hover:border-[#78d655]/30 hover:bg-white/[0.05] light:border-border light:bg-card light:hover:bg-background-secondary"
               >
                 <div className="flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-[#78d655] to-[#65c247] text-xl font-bold text-[#25362c]">
                   {leader.initial}
                 </div>
                 <h3 className="mt-6 text-lg font-bold">{leader.name}</h3>
-                <p className="mt-1 text-sm font-semibold text-[#a8ef85]">
+                <p className="mt-1 text-sm font-semibold text-[#a8ef85] light:text-[#4e9e2f]">
                   {leader.role}
                 </p>
-                <p className="mt-4 text-sm leading-relaxed text-white/65">
+                <p className="mt-4 text-sm leading-relaxed text-white/65 light:text-foreground-muted">
                   {leader.bio}
                 </p>
               </Card>
@@ -230,7 +230,7 @@ const About = () => {
       </section>
 
       {/* Trust */}
-      <section className="border-t border-white/5">
+      <section className="border-t border-white/5 light:border-border">
         <div className="mx-auto max-w-7xl px-4 py-28 sm:px-6 lg:px-8">
           <SectionLabel>Trust</SectionLabel>
           <h2 className="text-3xl font-bold tracking-tight md:text-4xl">
@@ -240,7 +240,7 @@ const About = () => {
             {certifications.map((cert) => (
               <div
                 key={cert}
-                className="flex items-center justify-center rounded-xl border border-white/5 bg-white/[0.03] px-4 py-5 text-center text-sm font-semibold text-white/85 transition-colors hover:border-[#78d655]/30 hover:text-white"
+                className="flex items-center justify-center rounded-xl border border-white/5 bg-white/[0.03] px-4 py-5 text-center text-sm font-semibold text-white/85 transition-colors hover:border-[#78d655]/30 hover:text-white light:border-border light:bg-card light:text-foreground light:hover:bg-background-secondary"
               >
                 {cert}
               </div>
@@ -250,12 +250,12 @@ const About = () => {
       </section>
 
       {/* CTA */}
-      <section className="border-t border-white/5">
+      <section className="border-t border-white/5 light:border-border">
         <div className="mx-auto max-w-4xl px-4 py-28 text-center sm:px-6 lg:px-8">
           <h2 className="text-3xl font-bold tracking-tight md:text-5xl">
             Ready to build what comes next?
           </h2>
-          <p className="mx-auto mt-6 max-w-2xl text-lg text-white/65">
+          <p className="mx-auto mt-6 max-w-2xl text-lg text-white/65 light:text-foreground-muted">
             Let&apos;s discuss how our engineers, architects and security experts
             can move your business forward.
           </p>
@@ -273,7 +273,7 @@ const About = () => {
               asChild
               size="lg"
               variant="outline"
-              className="rounded-full border-white/15 bg-transparent px-8 text-base font-semibold text-white hover:bg-white/5"
+              className="rounded-full border-white/15 bg-transparent px-8 text-base font-semibold text-white hover:bg-white/5 light:border-border light:text-foreground light:hover:bg-black/5"
             >
               <Link href="/services">Explore Services</Link>
             </Button>

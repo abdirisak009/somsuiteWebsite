@@ -15,10 +15,10 @@ const Networking = () => {
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div>
-              <h1 className="text-5xl md:text-6xl font-bold text-white mb-6">
+              <h1 className="text-5xl md:text-6xl font-bold text-white light:text-foreground mb-6">
                 Corporate <span className="text-accent">Networking</span>
               </h1>
-              <p className="text-xl text-white/80 mb-8 leading-relaxed">
+              <p className="text-xl text-white/80 light:text-foreground-muted mb-8 leading-relaxed">
                 Enterprise-grade networking infrastructure designed for reliability, performance, and scalability. Build a foundation that supports your business growth.
               </p>
               <Button 
@@ -34,7 +34,7 @@ const Networking = () => {
             </div>
             <div className="grid grid-cols-2 gap-4">
               {[Network, Server, Shield, Zap].map((Icon, i) => (
-                <Card key={i} className="p-8 bg-white/5 backdrop-blur-sm border-white/10 flex items-center justify-center">
+                <Card key={i} className="p-8 bg-white/5 backdrop-blur-sm border-white/10 light:bg-card light:border-border flex items-center justify-center">
                   <Icon className="w-16 h-16 text-accent" />
                 </Card>
               ))}

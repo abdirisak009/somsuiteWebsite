@@ -69,7 +69,7 @@ const products: Product[] = [
 
 const Solutions = () => {
   return (
-    <div className="bg-[#25362c] text-white">
+    <div className="bg-[#25362c] text-white light:bg-background light:text-foreground">
       {/* Hero */}
       <section className="relative overflow-hidden">
         <div
@@ -91,12 +91,12 @@ const Solutions = () => {
         <div className="relative mx-auto max-w-7xl px-4 pt-40 pb-24 sm:px-6 lg:px-8">
           <div className="inline-flex items-center gap-2 rounded-full border border-[#78d655]/25 bg-[#78d655]/[0.06] px-4 py-1.5">
             <span className="h-1.5 w-1.5 rounded-full bg-[#78d655]" />
-            <span className="text-sm font-medium text-[#a8ef85]">Products &amp; Solutions</span>
+            <span className="text-sm font-medium text-[#a8ef85] light:text-[#4e9e2f]">Products &amp; Solutions</span>
           </div>
           <h1 className="mt-8 max-w-4xl text-5xl font-bold leading-[1.05] tracking-tight md:text-7xl">
             Enterprise platforms, ready to deploy.
           </h1>
-          <p className="mt-8 max-w-2xl text-lg leading-relaxed text-white/65 md:text-xl">
+          <p className="mt-8 max-w-2xl text-lg leading-relaxed text-white/65 light:text-foreground-muted md:text-xl">
             Production-grade products you can adopt as-is, extend, or use as the
             foundation for your own SaaS.
           </p>
@@ -109,39 +109,39 @@ const Solutions = () => {
           {products.map((product) => (
             <div
               key={product.name}
-              className="grid grid-cols-1 gap-8 rounded-2xl border border-white/5 bg-white/[0.03] p-8 transition-colors hover:border-[#78d655]/30 lg:grid-cols-[1.6fr_1fr] lg:p-10"
+              className="grid grid-cols-1 gap-8 rounded-2xl border border-white/5 bg-white/[0.03] p-8 transition-colors hover:border-[#78d655]/30 light:border-border light:bg-card lg:grid-cols-[1.6fr_1fr] lg:p-10"
             >
               {/* Left: content */}
               <div>
                 <div className="flex items-center gap-4">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#78d655]/12 text-[#a8ef85] ring-1 ring-[#78d655]/20">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#78d655]/12 text-[#a8ef85] light:text-[#4e9e2f] ring-1 ring-[#78d655]/20">
                     <product.icon className="h-6 w-6" />
                   </div>
                   <h2 className="text-2xl font-bold">{product.name}</h2>
                 </div>
 
-                <p className="mt-5 max-w-xl text-base leading-relaxed text-white/65">
+                <p className="mt-5 max-w-xl text-base leading-relaxed text-white/65 light:text-foreground-muted">
                   {product.description}
                 </p>
 
                 <div className="mt-6 flex flex-wrap gap-x-8 gap-y-3">
                   {product.features.map((feature) => (
-                    <span key={feature} className="flex items-center gap-2 text-sm font-medium text-white/90">
+                    <span key={feature} className="flex items-center gap-2 text-sm font-medium text-white/90 light:text-foreground">
                       <CheckCircle2 className="h-4 w-4 shrink-0 text-[#78d655]" />
                       {feature}
                     </span>
                   ))}
                 </div>
 
-                <p className="mt-6 text-sm text-white/55">
-                  <span className="font-semibold text-[#a8ef85]">Integrations:</span>{" "}
+                <p className="mt-6 text-sm text-white/55 light:text-foreground-muted">
+                  <span className="font-semibold text-[#a8ef85] light:text-[#4e9e2f]">Integrations:</span>{" "}
                   {product.integrations.join(", ")}
                 </p>
               </div>
 
               {/* Right: visual + CTA */}
               <div className="flex flex-col gap-4">
-                <div className="relative flex flex-1 items-center justify-center overflow-hidden rounded-xl border border-white/5 bg-[#1f2c25] py-12">
+                <div className="relative flex flex-1 items-center justify-center overflow-hidden rounded-xl border border-white/5 bg-[#1f2c25] py-12 light:border-border light:bg-background-secondary">
                   <div
                     className="pointer-events-none absolute inset-0 opacity-[0.06]"
                     style={{
@@ -168,12 +168,12 @@ const Solutions = () => {
       </section>
 
       {/* CTA */}
-      <section className="border-t border-white/5">
+      <section className="border-t border-white/5 light:border-border">
         <div className="mx-auto max-w-4xl px-4 py-28 text-center sm:px-6 lg:px-8">
           <h2 className="text-3xl font-bold tracking-tight md:text-5xl">
             Need something tailored?
           </h2>
-          <p className="mx-auto mt-6 max-w-2xl text-lg text-white/65">
+          <p className="mx-auto mt-6 max-w-2xl text-lg text-white/65 light:text-foreground-muted">
             Every platform can be extended or white-labeled. Tell us what you&apos;re
             building and we&apos;ll map it to the right foundation.
           </p>
@@ -191,7 +191,7 @@ const Solutions = () => {
               asChild
               size="lg"
               variant="outline"
-              className="rounded-full border-white/15 bg-transparent px-8 text-base font-semibold text-white hover:bg-white/5"
+              className="rounded-full border-white/15 bg-transparent px-8 text-base font-semibold text-white hover:bg-white/5 light:border-border light:text-foreground light:hover:bg-black/5"
             >
               <Link href="/services">Explore Services</Link>
             </Button>
