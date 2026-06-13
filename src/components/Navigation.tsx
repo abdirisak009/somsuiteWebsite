@@ -144,8 +144,8 @@ const Navigation = () => {
           className={cn(
             "relative z-[1] overflow-visible border-b transition-all duration-300",
             scrolled
-              ? "border-[#78d655]/20 bg-[#25362c]/95 shadow-[0_8px_32px_-12px_rgba(0,0,0,0.45)] backdrop-blur-2xl light:border-border light:bg-background/95 light:shadow-[0_8px_32px_-12px_rgba(15,23,42,0.12)]"
-              : "border-[#78d655]/15 bg-[#25362c]/90 backdrop-blur-xl light:border-border light:bg-background/90"
+              ? "border-[#78d655]/20 bg-[#25362c]/95 shadow-[0_8px_32px_-12px_rgba(0,0,0,0.45)] backdrop-blur-2xl light:border-border light:bg-background light:shadow-[0_8px_32px_-12px_rgba(15,23,42,0.12)]"
+              : "border-[#78d655]/15 bg-[#25362c]/90 backdrop-blur-xl light:border-border light:bg-background"
           )}
         >
           <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 overflow-visible px-4 sm:px-6 lg:gap-6 lg:px-8">

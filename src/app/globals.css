@@ -117,9 +117,10 @@
     --muted: 204 14% 95%;
     --muted-foreground: 0 0% 42%;
 
-    --accent: 204 51% 51%;
+    /* Brand green accent (matches the website branding) */
+    --accent: 101 54% 40%;
     --accent-foreground: 0 0% 100%;
-    --accent-hover: 204 51% 44%;
+    --accent-hover: 101 54% 34%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
@@ -127,7 +128,7 @@
     --border: 204 12% 90%;
     --input: 0 0% 100%;
     --input-border: 204 15% 85%;
-    --ring: 204 51% 51%;
+    --ring: 101 54% 40%;
 
     --gradient-hero: linear-gradient(
       165deg,
@@ -442,6 +443,21 @@
     box-shadow: 0 8px 32px rgba(120, 214, 85, 0.12);
   }
 
+  /* Light mode: clean elevated cards (no dark-mode green inner glow) */
+  .light .border-glow {
+    border-color: hsl(var(--card-border));
+    box-shadow:
+      0 1px 2px rgba(15, 23, 42, 0.04),
+      0 4px 12px rgba(15, 23, 42, 0.06);
+  }
+
+  .light .border-glow:hover {
+    border-color: hsl(var(--brand-accent) / 0.45);
+    box-shadow:
+      0 8px 24px rgba(15, 23, 42, 0.1),
+      0 2px 6px rgba(15, 23, 42, 0.05);
+  }
+
   .glass-card {
     background: #25362c;
     backdrop-filter: blur(12px);
@@ -743,6 +759,25 @@
 
   html.light .footer-link:hover {
     color: hsl(var(--foreground));
+  }
+
+  /* CTA band — light surface (default is the bright green band) */
+  html.light .marketing-cta {
+    background: linear-gradient(
+      180deg,
+      hsl(var(--background-secondary)) 0%,
+      hsl(var(--background)) 100%
+    );
+    color: hsl(var(--foreground));
+    border-top: 1px solid hsl(var(--border));
+  }
+
+  /* Flip white CTA copy to dark on the now-light band (beats utilities layer) */
+  html.light .marketing-cta h1,
+  html.light .marketing-cta h2,
+  html.light .marketing-cta h3,
+  html.light .marketing-cta p {
+    color: hsl(var(--foreground)) !important;
   }
 
   .btn-brand {

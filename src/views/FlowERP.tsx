@@ -509,7 +509,7 @@ const AsuitERP = () => {
 
           <h2 className="text-5xl md:text-6xl font-bold mb-8 text-white">
             Ready to Transform Your{' '}
-            <span className="bg-gradient-to-r from-accent to-accent bg-clip-text text-transparent drop-shadow-[0_0_20px_rgba(214,254,92,0.5)]">
+            <span className="bg-gradient-to-r from-accent to-accent bg-clip-text text-transparent drop-shadow-[0_0_20px_rgba(214,254,92,0.5)] light:drop-shadow-none">
               Business?
             </span>
           </h2>
@@ -527,7 +527,7 @@ const AsuitERP = () => {
                 <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
               </Link>
             </Button>
-            <Button size="lg" variant="outline" className="text-lg px-10 py-7 border-2 border-white/30 text-white hover:bg-white/10 backdrop-blur-sm" asChild>
+            <Button size="lg" variant="outline" className="text-lg px-10 py-7 border-2 border-white/30 text-white hover:bg-white/10 backdrop-blur-sm light:border-border light:text-foreground light:hover:bg-black/5" asChild>
               <Link href="/contact">
                 Contact Us
               </Link>
