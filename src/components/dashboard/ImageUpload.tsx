@@ -1,7 +1,6 @@
 "use client";
 
 import * as React from "react";
-import Image from "next/image";
 import { ImagePlus, Loader2, X, Upload } from "lucide-react";
 import { cmsUploadFile, CmsApiError } from "@/lib/cms-api";
 import { cn } from "@/lib/utils";
@@ -63,7 +62,6 @@ export function ImageUpload({ value, onChange, className, height = 160 }: ImageU
           className="group relative overflow-hidden rounded-xl border border-border dark:border-white/10"
           style={{ height }}
         >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={value}
             alt="Uploaded preview"
