@@ -54,19 +54,24 @@ func New(cfg Config) (*Storage, error) {
 		return nil, fmt.Errorf("storage: connect: %w", err)
 	}
 
-	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
-	defer cancel()
-
-	exists, err := client.BucketExists(ctx, cfg.Bucket)
-	if err != nil {
-		return nil, fmt.Errorf("storage: bucket check: %w", err)
-	}
-	if !exists {
-		if err := client.MakeBucket(ctx, cfg.Bucket, minio.MakeBucketOptions{}); err != nil {
-			return nil, fmt.Errorf("storage: make bucket: %w", err)
+	// Wait for the object store to be reachable (it may start after the API).
+	var lastErr error
+	for attempt := 0; attempt < 15; attempt++ {
+		ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+		exists, err := client.BucketExists(ctx, cfg.Bucket)
+		if err == nil {
+			if !exists {
+				err = client.MakeBucket(ctx, cfg.Bucket, minio.MakeBucketOptions{})
+			}
 		}
+		cancel()
+		if err == nil {
+			return &Storage{client: client, bucket: cfg.Bucket}, nil
+		}
+		lastErr = err
+		time.Sleep(2 * time.Second)
 	}
-	return &Storage{client: client, bucket: cfg.Bucket}, nil
+	return nil, fmt.Errorf("storage: bucket not ready after retries: %w", lastErr)
 }
 
 // Enabled reports whether storage is usable.
