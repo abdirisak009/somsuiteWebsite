@@ -100,16 +100,17 @@ export default function DashboardLoginPage() {
   }
 
   return (
-    <div className="dark relative min-h-screen overflow-hidden bg-[#1a241e] text-zinc-100">
+    <div className="relative min-h-screen overflow-hidden bg-background text-foreground dark:bg-[#1a241e] dark:text-zinc-100">
       {/* Ambient layers */}
       <div className="pointer-events-none fixed inset-0" aria-hidden>
-        <div className="absolute -left-[20%] -top-[10%] h-[min(720px,90vw)] w-[min(720px,90vw)] rounded-full bg-[hsl(var(--brand-accent)/0.09)] blur-[100px]" />
-        <div className="absolute -right-[15%] top-[20%] h-[min(560px,70vw)] w-[min(560px,70vw)] rounded-full bg-[hsl(215_70%_35%/0.2)] blur-[90px]" />
-        <div className="absolute bottom-[-20%] left-1/2 h-[min(480px,60vw)] w-[min(480px,60vw)] -translate-x-1/2 rounded-full bg-[hsl(var(--brand-accent)/0.05)] blur-[100px]" />
+        <div className="absolute -left-[20%] -top-[10%] h-[min(720px,90vw)] w-[min(720px,90vw)] rounded-full bg-[hsl(var(--brand-accent)/0.1)] blur-[100px]" />
+        <div className="absolute -right-[15%] top-[20%] h-[min(560px,70vw)] w-[min(560px,70vw)] rounded-full bg-[hsl(var(--brand-accent)/0.07)] blur-[90px] dark:bg-[hsl(215_70%_35%/0.2)]" />
+        <div className="absolute bottom-[-20%] left-1/2 h-[min(480px,60vw)] w-[min(480px,60vw)] -translate-x-1/2 rounded-full bg-[hsl(var(--brand-accent)/0.06)] blur-[100px]" />
         <div
           className={cn(
             "absolute inset-0 opacity-[0.35]",
-            "bg-[linear-gradient(hsl(0_0%_100%/0.04)_1px,transparent_1px),linear-gradient(90deg,hsl(0_0%_100%/0.04)_1px,transparent_1px)]",
+            "bg-[linear-gradient(hsl(150_19%_18%/0.05)_1px,transparent_1px),linear-gradient(90deg,hsl(150_19%_18%/0.05)_1px,transparent_1px)]",
+            "dark:bg-[linear-gradient(hsl(0_0%_100%/0.04)_1px,transparent_1px),linear-gradient(90deg,hsl(0_0%_100%/0.04)_1px,transparent_1px)]",
             "bg-[length:56px_56px]",
             "[mask-image:radial-gradient(ellipse_75%_65%_at_50%_42%,black_15%,transparent_68%)]"
           )}
@@ -156,8 +157,8 @@ export default function DashboardLoginPage() {
                 <Sparkles className="h-7 w-7" strokeWidth={2.25} />
               </span>
               <span className="text-center">
-                <span className="block text-lg font-bold tracking-tight text-white">Somsuite</span>
-                <span className="block text-[11px] font-medium text-white/45">Technology Solutions</span>
+                <span className="block text-lg font-bold tracking-tight text-foreground dark:text-white">Somsuite</span>
+                <span className="block text-[11px] font-medium text-muted-foreground dark:text-white/45">Technology Solutions</span>
               </span>
             </div>
 

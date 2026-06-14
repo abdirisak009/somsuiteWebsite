@@ -100,15 +100,15 @@ export function DashboardDataTable<TData, TValue>({
   return (
     <div
       className={cn(
-        "overflow-hidden rounded-2xl border shadow-lg",
+        "overflow-hidden rounded-2xl border shadow-sm",
         "border-border bg-card",
-        "dark:border-white/[0.08] dark:bg-[hsl(var(--card))]/90 dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.04),0_24px_64px_-32px_rgba(0,0,0,0.75)]"
+        "dark:border-[#78d655]/12 dark:bg-[#1e2a23] dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.03),0_20px_50px_-30px_rgba(0,0,0,0.85)]"
       )}
     >
       <div
         className={cn(
           "flex flex-col gap-3 border-b p-4 sm:flex-row sm:items-center sm:justify-between sm:gap-4",
-          "border-border dark:border-white/[0.06] dark:bg-white/[0.02]"
+          "border-border dark:border-white/[0.07]"
         )}
       >
         <div className="relative max-w-md flex-1">
@@ -122,7 +122,7 @@ export function DashboardDataTable<TData, TValue>({
             onChange={(e) => setGlobalFilter(e.target.value)}
             className={cn(
               "h-10 rounded-xl border pl-9",
-              "bg-background dark:border-white/10 dark:bg-[hsl(var(--card))] dark:placeholder:text-zinc-500",
+              "bg-background dark:border-white/10 dark:bg-[#18211c] dark:text-zinc-100 dark:placeholder:text-zinc-500",
               "focus-visible:ring-[hsl(var(--brand-accent)/0.35)]"
             )}
           />
@@ -144,7 +144,7 @@ export function DashboardDataTable<TData, TValue>({
                   <TableHead
                     key={header.id}
                     className={cn(
-                      "h-12 bg-muted/40 dark:bg-white/[0.03] dark:text-zinc-400"
+                      "h-11 bg-muted/40 text-xs dark:bg-white/[0.02] dark:text-zinc-400"
                     )}
                   >
                     {header.isPlaceholder
@@ -186,7 +186,7 @@ export function DashboardDataTable<TData, TValue>({
                   key={row.id}
                   className={cn(
                     "border-b transition-colors dark:border-white/[0.05]",
-                    "dark:hover:bg-white/[0.04]",
+                    "dark:hover:bg-[#78d655]/[0.05]",
                     i % 2 === 1 && "dark:bg-white/[0.015]"
                   )}
                 >
@@ -211,7 +211,7 @@ export function DashboardDataTable<TData, TValue>({
       <div
         className={cn(
           "flex flex-col gap-3 border-t px-4 py-3 sm:flex-row sm:items-center sm:justify-between",
-          "border-border dark:border-white/[0.06] dark:bg-black/20"
+          "border-border dark:border-white/[0.07]"
         )}
       >
         <p className="text-xs text-muted-foreground dark:text-zinc-500">

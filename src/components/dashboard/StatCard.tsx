@@ -26,7 +26,7 @@ export function StatCard({
           : "bg-white shadow-[0_1px_0_0_hsl(var(--brand-accent)/0.12),0_12px_40px_-24px_hsl(var(--brand-primary)/0.18)]",
         "hover:border-[hsl(var(--brand-accent)/0.4)] hover:shadow-[0_0_0_1px_hsl(var(--brand-accent)/0.12),0_20px_48px_-28px_hsl(var(--brand-accent)/0.22)]",
         /* Dark — uniform (no striping) */
-        "dark:border-white/10 dark:bg-[hsl(var(--card))] dark:shadow-none",
+        "dark:border-[#78d655]/12 dark:bg-[#1e2a23] dark:shadow-none",
         "dark:hover:border-[hsl(var(--brand-accent)/0.3)] dark:hover:shadow-[0_0_28px_-12px_hsl(var(--brand-accent)/0.25)]"
       )}
     >
