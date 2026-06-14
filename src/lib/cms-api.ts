@@ -150,6 +150,43 @@ export async function cmsGetMe(): Promise<CmsAuthUser> {
   return req<CmsAuthUser>("/auth/me");
 }
 
+export type UploadResult = {
+  key: string;
+  /** Browser-loadable absolute URL (served via the CMS file proxy). */
+  url: string;
+  contentType: string;
+};
+
+/**
+ * Upload an image or PDF to object storage (MinIO). Requires a CMS session.
+ * Returns a ready-to-use URL pointing at the public file proxy.
+ */
+export async function cmsUploadFile(file: File): Promise<UploadResult> {
+  const fd = new FormData();
+  fd.append("file", file);
+  const headers: Record<string, string> = {};
+  const t = getCmsToken();
+  if (t) headers.Authorization = `Bearer ${t}`;
+
+  const res = await fetch(`${getBase()}/uploads`, {
+    method: "POST",
+    body: fd, // browser sets multipart boundary; do NOT set Content-Type
+    headers,
+  });
+  if (!res.ok) {
+    if (res.status === 401 && typeof window !== "undefined") {
+      clearCmsSession();
+      if (!window.location.pathname.startsWith("/dashboard/login")) {
+        window.location.replace("/dashboard/login");
+      }
+    }
+    throw new CmsApiError(res.status, await parseError(res));
+  }
+  const data = await safeResponseJson<{ key: string; url: string; contentType: string }>(res);
+  if (!data) throw new CmsApiError(res.status, "Empty upload response");
+  return { key: data.key, url: `${getBase()}${data.url}`, contentType: data.contentType };
+}
+
 export type Category = {
   id: string;
   name: string;

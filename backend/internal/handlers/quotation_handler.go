@@ -152,6 +152,7 @@ func (h *Handlers) GetQuotationPDF(c *gin.Context) {
 		return
 	}
 	filename := fmt.Sprintf("quotation-%s.pdf", strings.ReplaceAll(q.QuoteNumber, "/", "-"))
+	h.archivePDF(c.Request.Context(), fmt.Sprintf("pdfs/quotations/%s.pdf", id), b)
 	c.Header("Content-Disposition", fmt.Sprintf(`attachment; filename="%s"`, filename))
 	c.Data(http.StatusOK, "application/pdf", b)
 }

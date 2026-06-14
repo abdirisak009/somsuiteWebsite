@@ -14,10 +14,13 @@ func RegisterRoutes(r *gin.Engine, h *Handlers, jwtMiddleware gin.HandlerFunc) {
 	r.POST("/public/requests", h.CreatePublicRequest)
 	r.GET("/public/contracts/:token", h.GetPublicContract)
 	r.POST("/public/contracts/:token/sign", h.PostPublicContractSign)
+	// Public object storage (images / PDFs) streamed from MinIO
+	r.GET("/public/files/*key", h.ServeFile)
 
 	protected := r.Group("")
 	protected.Use(jwtMiddleware)
 	protected.GET("/auth/me", h.Me)
+	protected.POST("/uploads", h.Upload)
 
 	protected.GET("/categories", h.ListCategories)
 	protected.POST("/categories", h.CreateCategory)

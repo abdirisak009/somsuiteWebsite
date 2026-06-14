@@ -42,6 +42,7 @@ import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { DashboardDataTable } from "@/components/dashboard/DashboardDataTable";
 import { DataTableColumnHeader } from "@/components/dashboard/DataTableColumnHeader";
+import { ImageUpload } from "@/components/dashboard/ImageUpload";
 
 const ctaClass = cn(
   "rounded-xl font-semibold shadow-md transition-all",
@@ -353,16 +354,17 @@ export default function ProjectsPage() {
                 />
               </div>
               <div className="grid gap-2">
-                <Label htmlFor="p-cover">Cover image URL</Label>
+                <Label htmlFor="p-cover">Cover image</Label>
+                <ImageUpload value={coverImage} onChange={setCoverImage} />
                 <Input
                   id="p-cover"
                   value={coverImage}
                   onChange={(e) => setCoverImage(e.target.value)}
-                  placeholder="https://… (shown on portfolio card)"
+                  placeholder="…or paste an image URL"
                   className="rounded-xl"
                 />
                 <p className="text-xs text-muted-foreground">
-                  Leave empty to use a placeholder image when saving.
+                  Upload to storage or paste a URL. Leave empty to use a placeholder.
                 </p>
               </div>
               <div className="grid gap-2">

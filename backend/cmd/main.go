@@ -14,6 +14,7 @@ import (
 	"somsuite/backend/internal/models"
 	"somsuite/backend/internal/repositories"
 	"somsuite/backend/internal/services"
+	"somsuite/backend/internal/storage"
 
 	"github.com/gin-gonic/gin"
 )
@@ -33,6 +34,23 @@ func main() {
 
 	cmsUserRepo := repositories.NewCmsUserRepository(db)
 	authSvc := services.NewCmsAuthService(cmsUserRepo, cfg.CMSJWTSecret)
+
+	store, err := storage.New(storage.Config{
+		Endpoint:  cfg.Storage.Endpoint,
+		AccessKey: cfg.Storage.AccessKey,
+		SecretKey: cfg.Storage.SecretKey,
+		Bucket:    cfg.Storage.Bucket,
+		UseSSL:    cfg.Storage.UseSSL,
+	})
+	if err != nil {
+		slog.Error("storage", "err", err)
+		os.Exit(1)
+	}
+	if store.Enabled() {
+		slog.Info("object storage enabled", "bucket", cfg.Storage.Bucket, "endpoint", cfg.Storage.Endpoint)
+	} else {
+		slog.Warn("object storage disabled — set STORAGE_ENDPOINT to enable image/PDF uploads")
+	}
 
 	if err := bootstrapCmsAdmin(context.Background(), cmsUserRepo, authSvc, cfg); err != nil {
 		slog.Error("cms bootstrap", "err", err)
@@ -65,7 +83,7 @@ func main() {
 	salarySvc := services.NewSalaryService(salaryRepo, empRepo)
 	quotSvc := services.NewQuotationService(quotRepo)
 
-	h := handlers.New(catSvc, projSvc, reqSvc, empSvc, custSvc, offeredCatalogSvc, contractSvc, salarySvc, quotSvc, cfg.Branding, authSvc, cfg.GeneralInquiriesProjectID)
+	h := handlers.New(catSvc, projSvc, reqSvc, empSvc, custSvc, offeredCatalogSvc, contractSvc, salarySvc, quotSvc, cfg.Branding, authSvc, cfg.GeneralInquiriesProjectID, store)
 	jwtMW := middleware.CMSJWTAuth(authSvc)
 
 	if os.Getenv("GIN_MODE") == "release" {

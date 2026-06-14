@@ -36,6 +36,16 @@ type Config struct {
 	CMSBootstrapPassword string // first-run only; create admin if no cms_users exist
 	// Optional UUID of a CMS project used when POST /public/requests omits projectId (e.g. Contact Us form).
 	GeneralInquiriesProjectID string
+	Storage                   StorageConfig
+}
+
+// StorageConfig holds S3/MinIO object-storage settings. Endpoint empty = disabled.
+type StorageConfig struct {
+	Endpoint  string // host:port without scheme, e.g. "minio:9000"
+	AccessKey string
+	SecretKey string
+	Bucket    string
+	UseSSL    bool
 }
 
 // Load reads .env from disk (if present) and builds Config from environment variables.
@@ -77,6 +87,13 @@ func Load() (*Config, error) {
 		CMSBootstrapEmail:         getEnv("CMS_BOOTSTRAP_EMAIL", ""),
 		CMSBootstrapPassword:      getEnv("CMS_BOOTSTRAP_PASSWORD", ""),
 		GeneralInquiriesProjectID: strings.TrimSpace(getEnv("CMS_GENERAL_INQUIRIES_PROJECT_ID", "")),
+		Storage: StorageConfig{
+			Endpoint:  strings.TrimSpace(getEnv("STORAGE_ENDPOINT", "")),
+			AccessKey: strings.TrimSpace(getEnv("STORAGE_ACCESS_KEY", "")),
+			SecretKey: strings.TrimSpace(getEnv("STORAGE_SECRET_KEY", "")),
+			Bucket:    strings.TrimSpace(getEnv("STORAGE_BUCKET", "somsuite")),
+			UseSSL:    strings.EqualFold(strings.TrimSpace(getEnv("STORAGE_USE_SSL", "false")), "true"),
+		},
 		Branding: Branding{
 			CompanyName:         getEnv("COMPANY_NAME", "Somsuite Technology"),
 			CompanyTagline:      getEnv("COMPANY_TAGLINE", "Innovative technology solutions"),

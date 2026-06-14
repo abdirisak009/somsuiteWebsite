@@ -9,10 +9,31 @@ services:
     environment:
       DATABASE_HOST: host.docker.internal
       GIN_MODE: release
+      # Object storage (MinIO) — internal compose network, no public port needed.
+      STORAGE_ENDPOINT: minio:9000
+      STORAGE_ACCESS_KEY: ${MINIO_ROOT_USER:-somsuite}
+      STORAGE_SECRET_KEY: ${MINIO_ROOT_PASSWORD:-somsuite-storage-secret}
+      STORAGE_BUCKET: ${STORAGE_BUCKET:-somsuite}
+      STORAGE_USE_SSL: "false"
     extra_hosts:
       - "host.docker.internal:host-gateway"
     ports:
       - "${BACKEND_PUBLISH_PORT:-8081}:8081"
+    depends_on:
+      - minio
+    restart: unless-stopped
+
+  # Dedicated S3-compatible object storage for somsuite (images + PDFs).
+  # Not published to the host — the backend reaches it over the compose network
+  # and the browser loads files via /cms-api/public/files/* (backend proxy).
+  minio:
+    image: minio/minio:latest
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-somsuite}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-somsuite-storage-secret}
+    volumes:
+      - somsuite_minio:/data
     restart: unless-stopped
 
   web:
@@ -45,5 +66,5 @@ services:
 #     volumes:
 #       - somsuit_pg:/var/lib/postgresql/data
 
-# volumes:
-#   somsuit_pg:
+volumes:
+  somsuite_minio:

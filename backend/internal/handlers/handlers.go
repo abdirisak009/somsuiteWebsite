@@ -6,6 +6,7 @@ import (
 
 	"somsuite/backend/config"
 	"somsuite/backend/internal/services"
+	"somsuite/backend/internal/storage"
 	"somsuite/backend/pkg/response"
 
 	"github.com/gin-gonic/gin"
@@ -25,6 +26,7 @@ type Handlers struct {
 	branding                  config.Branding
 	auth                      *services.CmsAuthService
 	generalInquiriesProjectID string
+	storage                   *storage.Storage
 }
 
 // New constructs Handlers with all dependencies injected.
@@ -41,6 +43,7 @@ func New(
 	branding config.Branding,
 	auth *services.CmsAuthService,
 	generalInquiriesProjectID string,
+	store *storage.Storage,
 ) *Handlers {
 	return &Handlers{
 		categories:                categories,
@@ -55,6 +58,7 @@ func New(
 		branding:                  branding,
 		auth:                      auth,
 		generalInquiriesProjectID: generalInquiriesProjectID,
+		storage:                   store,
 	}
 }
 

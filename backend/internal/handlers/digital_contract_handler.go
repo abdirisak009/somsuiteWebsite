@@ -138,6 +138,7 @@ func (h *Handlers) GetDigitalContractPDF(c *gin.Context) {
 		safe = "contract"
 	}
 	filename := fmt.Sprintf("contract-%s.pdf", safe)
+	h.archivePDF(c.Request.Context(), fmt.Sprintf("pdfs/contracts/%s.pdf", id), b)
 	c.Header("Content-Disposition", fmt.Sprintf(`attachment; filename="%s"`, filename))
 	c.Data(http.StatusOK, "application/pdf", b)
 }
