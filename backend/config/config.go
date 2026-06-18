@@ -37,6 +37,17 @@ type Config struct {
 	// Optional UUID of a CMS project used when POST /public/requests omits projectId (e.g. Contact Us form).
 	GeneralInquiriesProjectID string
 	Storage                   StorageConfig
+	Mailer                    MailerConfig
+}
+
+// MailerConfig holds SMTP settings for enquiry notifications. Host empty = disabled.
+type MailerConfig struct {
+	Host     string
+	Port     string
+	Username string
+	Password string
+	From     string
+	To       string
 }
 
 // StorageConfig holds S3/MinIO object-storage settings. Endpoint empty = disabled.
@@ -93,6 +104,14 @@ func Load() (*Config, error) {
 			SecretKey: strings.TrimSpace(getEnv("STORAGE_SECRET_KEY", "")),
 			Bucket:    strings.TrimSpace(getEnv("STORAGE_BUCKET", "somsuite")),
 			UseSSL:    strings.EqualFold(strings.TrimSpace(getEnv("STORAGE_USE_SSL", "false")), "true"),
+		},
+		Mailer: MailerConfig{
+			Host:     strings.TrimSpace(getEnv("SMTP_HOST", "")),
+			Port:     strings.TrimSpace(getEnv("SMTP_PORT", "587")),
+			Username: strings.TrimSpace(getEnv("SMTP_USERNAME", "")),
+			Password: getEnv("SMTP_PASSWORD", ""),
+			From:     strings.TrimSpace(getEnv("SMTP_FROM", "")),
+			To:       strings.TrimSpace(getEnv("NOTIFY_EMAIL", "info@somsuite.tech")),
 		},
 		Branding: Branding{
 			CompanyName:         getEnv("COMPANY_NAME", "Somsuite Technology"),

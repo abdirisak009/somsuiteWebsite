@@ -106,6 +106,8 @@ func (h *Handlers) CreatePublicRequest(c *gin.Context) {
 		h.mapServiceError(c, err)
 		return
 	}
+	// Notify the team inbox (best-effort; never blocks or fails the submission).
+	h.notifyNewRequest(body.Name, body.Service, body.Description, body.Email, body.Phone, body.Company)
 	response.JSON(c, http.StatusCreated, item)
 }
 

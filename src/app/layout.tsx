@@ -8,9 +8,9 @@ export const metadata: Metadata = {
   title: "Somsuite Technology",
   description: "Empowering businesses through innovative technology solutions",
   icons: {
-    icon: [{ url: "/fave.png", type: "image/png" }],
-    apple: [{ url: "/fave.png", type: "image/png" }],
-    shortcut: "/fave.png",
+    icon: [{ url: "/fave-icon.jpg", type: "image/jpeg" }],
+    apple: [{ url: "/fave-icon.jpg", type: "image/jpeg" }],
+    shortcut: "/fave-icon.jpg",
   },
 };
 

@@ -12,6 +12,7 @@ import (
 	"somsuite/backend/internal/handlers"
 	"somsuite/backend/internal/middleware"
 	"somsuite/backend/internal/models"
+	"somsuite/backend/internal/mailer"
 	"somsuite/backend/internal/repositories"
 	"somsuite/backend/internal/services"
 	"somsuite/backend/internal/storage"
@@ -52,6 +53,20 @@ func main() {
 		slog.Warn("object storage disabled — set STORAGE_ENDPOINT to enable image/PDF uploads")
 	}
 
+	mail := mailer.New(mailer.Config{
+		Host:     cfg.Mailer.Host,
+		Port:     cfg.Mailer.Port,
+		Username: cfg.Mailer.Username,
+		Password: cfg.Mailer.Password,
+		From:     cfg.Mailer.From,
+		To:       cfg.Mailer.To,
+	})
+	if mail.Enabled() {
+		slog.Info("enquiry email enabled", "to", cfg.Mailer.To, "smtp", cfg.Mailer.Host)
+	} else {
+		slog.Warn("enquiry email disabled — set SMTP_HOST, SMTP_USERNAME, SMTP_PASSWORD, SMTP_FROM to notify the team inbox")
+	}
+
 	if err := bootstrapCmsAdmin(context.Background(), cmsUserRepo, authSvc, cfg); err != nil {
 		slog.Error("cms bootstrap", "err", err)
 		os.Exit(1)
@@ -83,7 +98,7 @@ func main() {
 	salarySvc := services.NewSalaryService(salaryRepo, empRepo)
 	quotSvc := services.NewQuotationService(quotRepo)
 
-	h := handlers.New(catSvc, projSvc, reqSvc, empSvc, custSvc, offeredCatalogSvc, contractSvc, salarySvc, quotSvc, cfg.Branding, authSvc, cfg.GeneralInquiriesProjectID, store)
+	h := handlers.New(catSvc, projSvc, reqSvc, empSvc, custSvc, offeredCatalogSvc, contractSvc, salarySvc, quotSvc, cfg.Branding, authSvc, cfg.GeneralInquiriesProjectID, store, mail)
 	jwtMW := middleware.CMSJWTAuth(authSvc)
 
 	if os.Getenv("GIN_MODE") == "release" {

@@ -5,6 +5,7 @@ import (
 	"net/http"
 
 	"somsuite/backend/config"
+	"somsuite/backend/internal/mailer"
 	"somsuite/backend/internal/services"
 	"somsuite/backend/internal/storage"
 	"somsuite/backend/pkg/response"
@@ -27,6 +28,7 @@ type Handlers struct {
 	auth                      *services.CmsAuthService
 	generalInquiriesProjectID string
 	storage                   *storage.Storage
+	mailer                    *mailer.Mailer
 }
 
 // New constructs Handlers with all dependencies injected.
@@ -44,6 +46,7 @@ func New(
 	auth *services.CmsAuthService,
 	generalInquiriesProjectID string,
 	store *storage.Storage,
+	mail *mailer.Mailer,
 ) *Handlers {
 	return &Handlers{
 		categories:                categories,
@@ -59,6 +62,7 @@ func New(
 		auth:                      auth,
 		generalInquiriesProjectID: generalInquiriesProjectID,
 		storage:                   store,
+		mailer:                    mail,
 	}
 }
 
