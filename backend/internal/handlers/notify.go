@@ -5,6 +5,7 @@ import (
 	"html"
 	"log/slog"
 	"strings"
+	"time"
 )
 
 // notifyNewRequest emails the team inbox with a new Contact / service-request
@@ -21,12 +22,19 @@ func (h *Handlers) notifyNewRequest(name, service, description, email, phone, co
 	subject := fmt.Sprintf("New website enquiry — %s", displayName)
 	body := buildEnquiryEmail(name, service, description, email, phone, company)
 
+	// Retry transient SMTP failures (timeouts, rate limits) so a submission is
+	// not silently lost. Runs in the background; never blocks the HTTP response.
 	go func() {
-		if err := h.mailer.Send(subject, body, strings.TrimSpace(email)); err != nil {
-			slog.Warn("enquiry email failed", "to", h.mailer.NotifyTo(), "err", err)
-		} else {
-			slog.Info("enquiry email sent", "to", h.mailer.NotifyTo(), "from_visitor", email)
+		var err error
+		for attempt := 1; attempt <= 3; attempt++ {
+			if err = h.mailer.Send(subject, body, strings.TrimSpace(email)); err == nil {
+				slog.Info("enquiry email sent", "to", h.mailer.NotifyTo(), "from_visitor", email, "attempt", attempt)
+				return
+			}
+			slog.Warn("enquiry email attempt failed", "attempt", attempt, "to", h.mailer.NotifyTo(), "err", err)
+			time.Sleep(time.Duration(attempt) * 3 * time.Second)
 		}
+		slog.Error("enquiry email gave up after retries", "to", h.mailer.NotifyTo(), "from_visitor", email, "err", err)
 	}()
 }
 
