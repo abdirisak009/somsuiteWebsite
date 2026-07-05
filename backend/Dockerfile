@@ -10,7 +10,10 @@ FROM alpine:3.19
 RUN apk add --no-cache ca-certificates tzdata
 WORKDIR /app
 COPY --from=build /server ./server
-COPY public ./public
+# PDF-branding logo is optional: the server falls back gracefully when absent
+# (findDefaultLogoPath). Set COMPANY_LOGO_PATH (mounted file) or use object
+# storage to supply it. No repo-root COPY here, so the image builds regardless
+# of Docker build context (Dokploy, compose, plain docker).
 EXPOSE 8081
 USER nobody
 ENTRYPOINT ["/app/server"]
