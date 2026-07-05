@@ -160,7 +160,7 @@ export default function AdminDashboard() {
                       <Input
                         value={form.companyName}
                         onChange={(e) => setForm((f) => ({ ...f, companyName: e.target.value }))}
-                        placeholder="Acme Inc."
+                        placeholder="Acme LLC."
                       />
                     </div>
                     <div className="grid gap-2">

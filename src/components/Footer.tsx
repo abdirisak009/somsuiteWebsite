@@ -39,7 +39,7 @@ const Footer = () => {
               className="mb-5 h-12 w-auto max-w-[220px] object-contain object-left sm:h-14"
             />
             <p className="mb-6 max-w-md text-sm leading-relaxed text-white/55 light:text-foreground-muted">
-              Somsuite Technology Solutions Inc empowers businesses with cloud, security,
+              Somsuite Technology Solutions LLC empowers businesses with cloud, security,
               networking, managed IT, and AsuiteERP—strategy through 24/7 support.
             </p>
             <div className="flex flex-wrap gap-2">
@@ -145,7 +145,7 @@ const Footer = () => {
 
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/[0.06] pt-8 sm:flex-row light:border-border">
           <p className="text-center text-xs text-white/40 sm:text-left light:text-foreground-muted">
-            © {currentYear} Somsuite Technology Solutions Inc. All rights reserved.
+            © {currentYear} Somsuite Technology Solutions LLC. All rights reserved.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4 text-xs">
             <Link href="/contact" className="text-white/45 light:text-foreground-muted transition-colors hover:text-[#78d655]">

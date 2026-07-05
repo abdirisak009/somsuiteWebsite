@@ -21,7 +21,7 @@ export function BrandLogo({
     <>
       <Image
         src="/light.png"
-        alt="Somsuite Technology Solutions Inc"
+        alt="Somsuite Technology Solutions LLC"
         width={width}
         height={height}
         className={cn("dark:hidden", className)}
@@ -29,7 +29,7 @@ export function BrandLogo({
       />
       <Image
         src="/logo-light.png"
-        alt="Somsuite Technology Solutions Inc"
+        alt="Somsuite Technology Solutions LLC"
         width={width}
         height={height}
         className={cn("hidden dark:block", className)}

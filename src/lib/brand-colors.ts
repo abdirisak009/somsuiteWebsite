@@ -1,4 +1,4 @@
-/** Somsuite brand — forest dark + vibrant green (Technology Solutions Inc.) */
+/** Somsuite brand — forest dark + vibrant green (Technology Solutions LLC.) */
 export const brand = {
   surface: "#25362c",
   surfaceMuted: "#2e4236",

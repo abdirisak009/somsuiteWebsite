@@ -104,7 +104,7 @@ const About = () => {
             A global technology firm engineering what comes next.
           </h1>
           <p className="mt-8 max-w-2xl text-lg leading-relaxed text-white/65 light:text-foreground-muted md:text-xl">
-            Somsuite Technology Solutions Inc is a multidisciplinary team of
+            Somsuite Technology Solutions LLC is a multidisciplinary team of
             engineers, designers and security experts helping organizations
             modernize, scale and stay secure.
           </p>

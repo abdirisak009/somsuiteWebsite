@@ -137,7 +137,7 @@ export function HomeLanding() {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#78d655] opacity-40" />
               <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#78d655]" />
             </span>
-            <span className="hero-eyebrow">Somsuite Technology Solutions Inc</span>
+            <span className="hero-eyebrow">Somsuite Technology Solutions LLC</span>
           </div>
 
           <h1 className="hero-headline max-w-[18ch] text-[2.15rem] sm:max-w-none sm:text-[2.75rem] lg:text-[3.5rem]">
