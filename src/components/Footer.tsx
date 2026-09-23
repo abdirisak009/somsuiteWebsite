@@ -40,7 +40,7 @@ const Footer = () => {
             />
             <p className="mb-6 max-w-md text-sm leading-relaxed text-white/55 light:text-foreground-muted">
               Somsuite Technology Solutions LLC empowers businesses with cloud, security,
-              networking, managed IT, and AsuiteERP—strategy through 24/7 support.
+              networking, managed IT, and AsuiteERP—strategy through support during published business hours.
             </p>
             <div className="flex flex-wrap gap-2">
               <a
@@ -122,7 +122,9 @@ const Footer = () => {
                     <span className="block text-[10px] font-semibold uppercase tracking-wider text-white/35 light:text-foreground-muted">
                       Office
                     </span>
-                    <span className="text-sm text-white/75 light:text-foreground">Atlanta, GA</span>
+                    <span className="text-sm text-white/75 light:text-foreground">
+                      4847 Memorial Dr, Unit C, GA 30032
+                    </span>
                   </span>
                 </div>
               </li>
@@ -135,7 +137,9 @@ const Footer = () => {
                     <span className="block text-[10px] font-semibold uppercase tracking-wider text-white/35 light:text-foreground-muted">
                       Hours
                     </span>
-                    <span className="text-sm text-white/75 light:text-foreground">Mon–Sat · 9:00–18:00 EST</span>
+                    <span className="text-sm text-white/75 light:text-foreground">
+                      Mon–Fri 8AM–6PM · Sat 9AM–2PM
+                    </span>
                   </span>
                 </div>
               </li>

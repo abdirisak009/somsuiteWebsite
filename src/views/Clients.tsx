@@ -6,57 +6,29 @@ import Link from 'next/link';
 const Clients = () => {
   const testimonials = [
     {
-      name: "Ahmed Hassan",
-      company: "Tech Solutions Ltd",
-      role: "CTO",
-      text: "Somsuite Technology transformed our IT infrastructure. Their expertise and dedication are unmatched.",
-      rating: 5
-    },
-    {
-      name: "Fatima Ali",
-      company: "Global Trading Co",
-      role: "IT Director",
-      text: "Outstanding service and support. They truly understand our business needs and deliver solutions that work.",
-      rating: 5
-    },
-    {
-      name: "Mohamed Osman",
-      company: "Finance Corp",
-      role: "Operations Manager",
-      text: "Professional, reliable, and innovative. Somsuite Technology is our trusted IT partner.",
-      rating: 5
+      name: "Available on request",
+      company: "Named only with the client's permission",
+      role: "Reference",
+      text: "Somsuite does not publish customer quotes, star ratings, or performance figures that have not been substantiated and approved by the client.",
+      rating: 0,
     },
   ];
 
   const caseStudies = [
     {
-      title: "Financial Services Modernization",
-      client: "Major Bank",
-      industry: "Banking & Finance",
-      results: "40% improvement in system performance, 60% reduction in downtime",
+      title: "Project outcomes",
+      client: "Client names are shared only with permission",
+      industry: "Engagements",
+      results: "We do not publish uptime percentages, cost-savings figures, or other performance numbers unless they can be explained and substantiated.",
       icon: TrendingUp
-    },
-    {
-      title: "Cloud Migration Success",
-      client: "Healthcare Provider",
-      industry: "Healthcare",
-      results: "Seamless migration to cloud, 50% cost savings, enhanced security",
-      icon: Award
-    },
-    {
-      title: "Network Infrastructure Overhaul",
-      client: "Manufacturing Company",
-      industry: "Manufacturing",
-      results: "99.9% uptime, improved connectivity, scalable architecture",
-      icon: Users
     },
   ];
 
   const stats = [
-    { label: "Happy Clients", value: "150+", icon: Users },
-    { label: "Success Rate", value: "98%", icon: Award },
-    { label: "Years Experience", value: "10+", icon: TrendingUp },
-    { label: "5-Star Reviews", value: "200+", icon: Star },
+    { label: "Client count", value: "On request", icon: Users },
+    { label: "Performance figures", value: "Documented", icon: Award },
+    { label: "Company", value: "Georgia", icon: TrendingUp },
+    { label: "References", value: "With consent", icon: Star },
   ];
 
   return (
@@ -79,13 +51,13 @@ const Clients = () => {
           <div className="text-center mb-16">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent/10 border border-accent/20 mb-6 animate-fade-in">
               <Award className="w-4 h-4 text-accent" />
-              <span className="text-sm font-medium text-accent">Trusted Worldwide</span>
+              <span className="text-sm font-medium text-accent">Client work</span>
             </div>
             <h1 className="text-5xl md:text-7xl font-bold mb-6 animate-fade-in">
               Our <span className="text-gradient">Clients</span>
             </h1>
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto animate-fade-in" style={{ animationDelay: '0.1s' }}>
-              Trusted by leading organizations across industries. Delivering excellence through partnership.
+              Organizations we work with are named only when they agree. We do not publish unverified counts or results.
             </p>
           </div>
 
@@ -110,7 +82,7 @@ const Clients = () => {
               Client <span className="text-gradient">Testimonials</span>
             </h2>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-              Hear what our clients have to say about working with us
+              What we will and will not publish
             </p>
           </div>
 
@@ -119,12 +91,13 @@ const Clients = () => {
               <Card key={index} className="p-8 hover:shadow-xl transition-all duration-300 hover:-translate-y-2 bg-card/50 backdrop-blur-sm border-glow group">
                 <Quote className="w-10 h-10 text-accent mb-6 group-hover:scale-110 transition-transform" />
                 
-                {/* Star Rating */}
-                <div className="flex gap-1 mb-4">
-                  {[...Array(testimonial.rating)].map((_, i) => (
-                    <Star key={i} className="w-4 h-4 fill-accent text-accent" />
-                  ))}
-                </div>
+                {testimonial.rating > 0 && (
+                  <div className="flex gap-1 mb-4">
+                    {[...Array(testimonial.rating)].map((_, i) => (
+                      <Star key={i} className="w-4 h-4 fill-accent text-accent" />
+                    ))}
+                  </div>
+                )}
 
                 <p className="text-muted-foreground mb-6 italic leading-relaxed">
                   "{testimonial.text}"
@@ -156,7 +129,7 @@ const Clients = () => {
               Success <span className="text-gradient">Stories</span>
             </h2>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-              Real results from real partnerships
+              Outcomes we can stand behind
             </p>
           </div>
 

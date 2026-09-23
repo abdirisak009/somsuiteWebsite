@@ -15,7 +15,7 @@ const AI = () => {
       icon: Bot,
       title: "Chatbots & Virtual Assistants",
       description: "Intelligent conversational AI for customer service and support",
-      features: ["24/7 Availability", "Multi-language Support", "Context-aware Responses", "CRM Integration"]
+      features: ["Always-on assistant", "Multi-language Support", "Context-aware Responses", "CRM Integration"]
     },
     {
       icon: Workflow,

@@ -24,7 +24,7 @@ const industries: Industry[] = [
   {
     icon: Heart,
     name: "Healthcare",
-    description: "EHR, telemedicine and HIPAA-compliant platforms.",
+    description: "Software for healthcare workflows, designed with applicable privacy requirements in mind. This is not a HIPAA certification.",
   },
   {
     icon: GraduationCap,
@@ -44,7 +44,7 @@ const industries: Industry[] = [
   {
     icon: Landmark,
     name: "Government",
-    description: "Citizen services, secure portals and compliance-ready infrastructure.",
+    description: "Citizen-service and portal work. This is not a claim of government approval or FedRAMP authorization.",
   },
   {
     icon: Banknote,
@@ -85,7 +85,7 @@ const Industries = () => {
             <span className="text-sm font-medium text-[#a8ef85] light:text-[#4e9e2f]">Industries</span>
           </div>
           <h1 className="mt-8 max-w-4xl text-5xl font-bold leading-[1.05] tracking-tight md:text-7xl">
-            Deep expertise across regulated and high-growth sectors.
+            Experience supporting regulated and growing sectors.
           </h1>
           <p className="mt-8 max-w-2xl text-lg leading-relaxed text-white/65 light:text-foreground-muted md:text-xl">
             Compliance, performance and outcomes tailored to the realities of

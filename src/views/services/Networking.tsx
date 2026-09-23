@@ -71,7 +71,7 @@ const Networking = () => {
               },
               {
                 title: "Network Monitoring",
-                description: "24/7 monitoring and management to ensure optimal performance and quick issue resolution."
+                description: "Monitoring and management during agreed hours, aimed at performance and timely issue handling."
               },
               {
                 title: "Network Optimization",

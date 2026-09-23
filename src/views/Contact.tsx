@@ -38,7 +38,7 @@ const Contact = () => {
       toast({
         title: "Message sent",
         description:
-          "Thank you for contacting us. We'll get back to you within 24 hours.",
+          "Thank you for contacting us. We reply during published business hours.",
       });
       setFormData({
         name: "",
@@ -97,8 +97,8 @@ const Contact = () => {
     {
       icon: MapPin,
       title: "Visit Us",
-      content: "Atlanta, GA",
-      description: "Come say hello at our office",
+      content: "4847 Memorial Dr, Unit C, GA 30032",
+      description: "Business mailing address",
       action: "#",
     },
     {
@@ -164,18 +164,9 @@ const Contact = () => {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
           <div className="lg:col-span-2">
             <Card className="p-8 border-glow bg-card tech-pattern">
-              <h2 className="text-2xl font-bold mb-2 circuit-lines">
+              <h2 className="text-2xl font-bold mb-6 circuit-lines">
                 Send Us a Message
               </h2>
-              <p className="text-sm text-foreground-muted mb-6">
-                Submissions are saved in the CMS Requests list. Your server must
-                set{" "}
-                <code className="rounded bg-muted px-1 py-0.5 text-xs">
-                  CMS_GENERAL_INQUIRIES_PROJECT_ID
-                </code>{" "}
-                to a project UUID (e.g. &quot;General inquiries&quot;) so this
-                form can route without picking a product.
-              </p>
 
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -299,7 +290,7 @@ const Contact = () => {
                   <div>
                     <div className="font-medium">Initial Response</div>
                     <div className="text-sm text-foreground-muted">
-                      Within 4 hours
+                      During published business hours
                     </div>
                   </div>
                 </div>
@@ -308,7 +299,7 @@ const Contact = () => {
                   <div>
                     <div className="font-medium">Detailed Proposal</div>
                     <div className="text-sm text-foreground-muted">
-                      Within 24 hours
+                      Timing confirmed in writing
                     </div>
                   </div>
                 </div>
@@ -317,7 +308,7 @@ const Contact = () => {
                   <div>
                     <div className="font-medium">Project Kickoff</div>
                     <div className="text-sm text-foreground-muted">
-                      Within 1 week
+                      Set in the agreement
                     </div>
                   </div>
                 </div>

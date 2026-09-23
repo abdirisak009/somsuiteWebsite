@@ -44,8 +44,8 @@ const services = [
     },
     {
       icon: Eye,
-      title: "SOC Monitoring",
-      description: "24/7 Security Operations Center with threat hunting and incident response.",
+      title: "Security Monitoring",
+      description: "Threat monitoring and incident response, with hours and scope defined in the engagement.",
       features: ["SIEM/SOAR engineering", "MDR & XDR", "Tabletop & IR playbooks"]
     },
     {
@@ -64,7 +64,7 @@ const services = [
       icon: Server,
       title: "Managed IT Services",
       description: "Proactive operations and support for distributed organizations.",
-      features: ["24/7 helpdesk", "Endpoint management", "Identity & access"]
+      features: ["Helpdesk support", "Endpoint management", "Identity & access"]
     },
     {
       icon: Network,
@@ -223,8 +223,8 @@ const services = [
                     <CheckCircle className="w-5 h-5 text-accent" />
                   </div>
                   <div>
-                    <h3 className="font-semibold mb-2">24/7 Support</h3>
-                    <p className="text-foreground-muted">We provide ongoing support and maintenance to ensure your solutions continue to perform optimally.</p>
+                    <h3 className="font-semibold mb-2">Ongoing support</h3>
+                    <p className="text-foreground-muted">Support and maintenance during the hours published on the contact page, or the window written into your agreement.</p>
                   </div>
                 </div>
               </div>

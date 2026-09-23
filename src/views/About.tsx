@@ -38,34 +38,9 @@ const values = [
 
 const leaders = [
   {
-    initial: "A",
-    name: "Hassen Ali",
-    role: "Chief Executive Officer",
-    bio: "20+ years across enterprise software and digital transformation.",
+    title: "How we describe the team",
+    bio: "Named leadership profiles are published only when the person, role, and any certification are confirmed. Somsuite does not use stock photos or placeholder executives on this page.",
   },
-  {
-    initial: "M",
-    name: "M. Hassan",
-    role: "Chief Technology Officer",
-    bio: "Former cloud architect at hyperscale fintech and healthcare platforms.",
-  },
-  {
-    initial: "C",
-    name: "L. Chen",
-    role: "Chief Security Officer",
-    bio: "OSCP, CISSP. Built SOC programs for Fortune 500 institutions.",
-  },
-];
-
-const certifications = [
-  "ISO 27001",
-  "SOC 2 Type II",
-  "GDPR Ready",
-  "PCI DSS",
-  "AWS Partner",
-  "Microsoft Azure",
-  "Cloudflare",
-  "Google Cloud",
 ];
 
 const SectionLabel = ({ children }: { children: React.ReactNode }) => (
@@ -101,7 +76,7 @@ const About = () => {
             <span className="text-sm font-medium text-[#a8ef85] light:text-[#4e9e2f]">About Somsuite</span>
           </div>
           <h1 className="mt-8 max-w-4xl text-5xl font-bold leading-[1.05] tracking-tight md:text-7xl">
-            A global technology firm engineering what comes next.
+            A technology firm engineering practical, secure systems.
           </h1>
           <p className="mt-8 max-w-2xl text-lg leading-relaxed text-white/65 light:text-foreground-muted md:text-xl">
             Somsuite Technology Solutions LLC is a multidisciplinary team of
@@ -118,7 +93,7 @@ const About = () => {
             <div>
               <SectionLabel>Our Story</SectionLabel>
               <h2 className="text-3xl font-bold leading-tight md:text-4xl">
-                From a focused engineering studio to a global technology partner.
+                From a focused engineering studio to a technology partner.
               </h2>
               <div className="mt-8 space-y-6 text-base leading-relaxed text-white/65 light:text-foreground-muted">
                 <p>
@@ -127,9 +102,11 @@ const About = () => {
                   the bloat of traditional consultancies.
                 </p>
                 <p>
-                  Today we operate across three continents, delivering platforms
-                  in regulated industries from healthcare to government to
-                  finance, while running a 24/7 Security Operations Center.
+                  Somsuite Technology Solutions LLC is based in Georgia. Where a
+                  project involves healthcare, government, or finance, we
+                  describe that as experience supporting those environments.
+                  We do not claim a staffed 24/7 Security Operations Center.
+                  Monitoring and support hours are defined in each engagement.
                 </p>
                 <p>
                   We are SaaS builders, cloud architects, AI engineers and
@@ -205,21 +182,15 @@ const About = () => {
         <div className="mx-auto max-w-7xl px-4 py-28 sm:px-6 lg:px-8">
           <SectionLabel>Leadership</SectionLabel>
           <h2 className="text-3xl font-bold tracking-tight md:text-4xl">
-            Built by senior operators
+            Leadership
           </h2>
-          <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-3">
+          <div className="mt-14 max-w-3xl">
             {leaders.map((leader) => (
               <Card
-                key={leader.name}
-                className="border-white/5 bg-white/[0.03] p-7 transition-all duration-300 hover:border-[#78d655]/30 hover:bg-white/[0.05] light:border-border light:bg-card light:hover:bg-background-secondary"
+                key={leader.title}
+                className="border-white/5 bg-white/[0.03] p-7 light:border-border light:bg-card"
               >
-                <div className="flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-[#78d655] to-[#65c247] text-xl font-bold text-[#25362c]">
-                  {leader.initial}
-                </div>
-                <h3 className="mt-6 text-lg font-bold">{leader.name}</h3>
-                <p className="mt-1 text-sm font-semibold text-[#a8ef85] light:text-[#4e9e2f]">
-                  {leader.role}
-                </p>
+                <h3 className="text-lg font-bold">{leader.title}</h3>
                 <p className="mt-4 text-sm leading-relaxed text-white/65 light:text-foreground-muted">
                   {leader.bio}
                 </p>
@@ -234,17 +205,31 @@ const About = () => {
         <div className="mx-auto max-w-7xl px-4 py-28 sm:px-6 lg:px-8">
           <SectionLabel>Trust</SectionLabel>
           <h2 className="text-3xl font-bold tracking-tight md:text-4xl">
-            Certifications &amp; partnerships
+            Security &amp; compliance
           </h2>
-          <div className="mt-14 grid grid-cols-2 gap-4 sm:grid-cols-4">
-            {certifications.map((cert) => (
-              <div
-                key={cert}
-                className="flex items-center justify-center rounded-xl border border-white/5 bg-white/[0.03] px-4 py-5 text-center text-sm font-semibold text-white/85 transition-colors hover:border-[#78d655]/30 hover:text-white light:border-border light:bg-card light:text-foreground light:hover:bg-background-secondary"
-              >
-                {cert}
-              </div>
-            ))}
+          <div className="mt-14 grid grid-cols-1 gap-6 lg:grid-cols-2">
+            <Card className="border-white/5 bg-white/[0.03] p-7 light:border-border light:bg-card">
+              <h3 className="text-lg font-bold">Security &amp; compliance practices</h3>
+              <p className="mt-4 text-sm leading-relaxed text-white/65 light:text-foreground-muted">
+                Somsuite Technology Solutions LLC is committed to maintaining
+                professional information-security, privacy, and quality-management
+                practices. Internal practices are being developed with recognized
+                industry standards in mind, including ISO/IEC 27001 principles.
+                Somsuite does not currently represent itself as ISO/IEC 27001 or
+                SOC 2 Type II certified or attested, and will not do so unless an
+                independent assessment or certification process has been completed.
+              </p>
+            </Card>
+            <Card className="border-white/5 bg-white/[0.03] p-7 light:border-border light:bg-card">
+              <h3 className="text-lg font-bold">Compliance support</h3>
+              <p className="mt-4 text-sm leading-relaxed text-white/65 light:text-foreground-muted">
+                We provide technology and security services designed to help
+                clients address applicable requirements such as GDPR, HIPAA, and
+                PCI DSS, where those requirements apply to the client&apos;s
+                environment and scope. That support is not a company certification,
+                and it is not a statement that every system or person is certified.
+              </p>
+            </Card>
           </div>
         </div>
       </section>

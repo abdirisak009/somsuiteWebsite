@@ -58,8 +58,8 @@ const ManagedServices = () => {
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {[
               {
-                title: "24/7 Monitoring",
-                description: "Round-the-clock system monitoring to identify and resolve issues before they impact your business."
+                title: "System monitoring",
+                description: "Monitoring to identify issues before they affect the business. Hours and response expectations are set in the service agreement."
               },
               {
                 title: "Help Desk Support",
@@ -122,8 +122,8 @@ const ManagedServices = () => {
                     desc: "Proactive monitoring prevents issues before they cause problems"
                   },
                   {
-                    title: "Expert Team",
-                    desc: "Access to certified professionals without hiring costs"
+                    title: "Experienced team",
+                    desc: "Access to professionals assigned to the service. We name a certification only when it is current and held by someone doing that work."
                   },
                   {
                     title: "Focus on Business",
@@ -134,8 +134,8 @@ const ManagedServices = () => {
                     desc: "Services grow with your business needs"
                   },
                   {
-                    title: "Peace of Mind",
-                    desc: "Know your systems are monitored and maintained 24/7"
+                    title: "Clear coverage",
+                    desc: "Monitoring and maintenance during the hours agreed in your service agreement"
                   }
                 ].map((benefit, i) => (
                   <div key={i}>
@@ -152,27 +152,30 @@ const ManagedServices = () => {
             </div>
 
             <Card className="p-10 bg-gradient-to-br from-accent/5 to-accent/10 border-accent/20">
-              <h3 className="text-2xl font-bold mb-8">Service Level Agreement</h3>
+              <h3 className="text-2xl font-bold mb-4">Service commitments</h3>
+              <p className="text-foreground-muted mb-8 leading-relaxed">
+                Response time, uptime, monitoring hours, and support limits are defined in a written agreement for the systems Somsuite manages. They are not published here as a guarantee.
+              </p>
               <div className="space-y-6">
-                <div className="flex items-center justify-between pb-4 border-b border-border">
-                  <span className="text-foreground-muted">Response Time</span>
-                  <span className="font-bold text-accent">&lt; 1 Hour</span>
+                <div className="flex items-center justify-between pb-4 border-b border-border gap-4">
+                  <span className="text-foreground-muted">Response time</span>
+                  <span className="font-bold text-accent text-right">Defined in writing</span>
                 </div>
-                <div className="flex items-center justify-between pb-4 border-b border-border">
-                  <span className="text-foreground-muted">Uptime Guarantee</span>
-                  <span className="font-bold text-accent">99.9%</span>
+                <div className="flex items-center justify-between pb-4 border-b border-border gap-4">
+                  <span className="text-foreground-muted">Uptime</span>
+                  <span className="font-bold text-accent text-right">Set in the agreement</span>
                 </div>
-                <div className="flex items-center justify-between pb-4 border-b border-border">
+                <div className="flex items-center justify-between pb-4 border-b border-border gap-4">
                   <span className="text-foreground-muted">Monitoring</span>
-                  <span className="font-bold text-accent">24/7</span>
+                  <span className="font-bold text-accent text-right">Agreed hours</span>
                 </div>
-                <div className="flex items-center justify-between pb-4 border-b border-border">
+                <div className="flex items-center justify-between pb-4 border-b border-border gap-4">
                   <span className="text-foreground-muted">Support</span>
-                  <span className="font-bold text-accent">Unlimited</span>
+                  <span className="font-bold text-accent text-right">Scoped to the engagement</span>
                 </div>
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between gap-4">
                   <span className="text-foreground-muted">Reporting</span>
-                  <span className="font-bold text-accent">Monthly</span>
+                  <span className="font-bold text-accent text-right">As agreed</span>
                 </div>
               </div>
             </Card>
@@ -209,7 +212,7 @@ const ManagedServices = () => {
                 name: "Professional",
                 price: "Contact us",
                 features: [
-                  "24/7 monitoring",
+                  "Monitoring during agreed hours",
                   "Priority support",
                   "Advanced security",
                   "Weekly reporting",

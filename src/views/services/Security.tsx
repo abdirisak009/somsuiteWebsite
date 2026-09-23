@@ -40,7 +40,7 @@ const Security = () => {
               Security <span className="text-accent">Services</span>
             </h2>
             <p className="text-xl text-foreground-muted max-w-3xl mx-auto">
-              Multi-layered protection for complete peace of mind
+              Multi-layered protection that helps reduce risk. Outcomes depend on scope, and no service prevents every incident.
             </p>
           </div>
 
@@ -59,12 +59,12 @@ const Security = () => {
               {
                 icon: Eye,
                 title: "Security Monitoring",
-                description: "24/7 threat monitoring and security operations center (SOC) services to detect and respond to security incidents in real-time."
+                description: "Threat monitoring and incident support. Coverage hours, tooling, and response scope are defined in the engagement. This is not a claim of a continuously staffed 24/7 security operations center."
               },
               {
                 icon: AlertTriangle,
                 title: "Vulnerability Management",
-                description: "Regular security assessments, penetration testing, and vulnerability scanning to identify and fix security weaknesses."
+                description: "Security assessments, penetration testing, and vulnerability scanning within a written scope. A test does not guarantee that every weakness will be found."
               }
             ].map((service, i) => (
               <Card key={i} className="p-8 hover:border-accent transition-all hover:shadow-xl group">
@@ -90,7 +90,7 @@ const Security = () => {
               },
               {
                 title: "Data Encryption",
-                description: "End-to-end encryption for data at rest and in transit to ensure confidentiality."
+                description: "End-to-end encryption for data at rest and in transit to help protect confidentiality."
               },
               {
                 title: "Access Management",
@@ -106,7 +106,7 @@ const Security = () => {
               },
               {
                 title: "Compliance Support",
-                description: "Help meet regulatory requirements like GDPR, HIPAA, and PCI DSS."
+                description: "Technology and security services designed to help clients address applicable requirements such as GDPR, HIPAA, and PCI DSS, where those requirements apply to the client's environment and scope. This is support, not a certification."
               }
             ].map((solution, i) => (
               <Card key={i} className="p-8 hover:border-accent transition-all hover:shadow-xl">
@@ -130,7 +130,7 @@ const Security = () => {
                 {[
                   {
                     title: "Prevention",
-                    desc: "Proactive measures to prevent security breaches before they occur"
+                    desc: "Measures that help reduce the chance of a security incident"
                   },
                   {
                     title: "Detection",
@@ -166,7 +166,7 @@ const Security = () => {
                 <div>
                   <h4 className="font-bold text-lg mb-2">Protect Your Reputation</h4>
                   <p className="text-foreground-muted">
-                    Data breaches damage customer trust and brand reputation. Prevent incidents before they harm your business.
+                    Data breaches can damage customer trust. Security work is meant to help reduce that risk. It does not guarantee that every incident will be prevented.
                   </p>
                 </div>
                 <div>
@@ -184,7 +184,7 @@ const Security = () => {
                 <div>
                   <h4 className="font-bold text-lg mb-2">Business Continuity</h4>
                   <p className="text-foreground-muted">
-                    Strong security ensures your business can operate without disruption from cyber threats.
+                    Security practices help reduce disruption from cyber threats. They do not guarantee uninterrupted operations.
                   </p>
                 </div>
               </div>

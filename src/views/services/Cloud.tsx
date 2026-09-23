@@ -120,11 +120,11 @@ const CloudComputing = () => {
                   },
                   {
                     title: "Reliability",
-                    desc: "99.9% uptime with automatic backups and disaster recovery"
+                    desc: "Backups and disaster-recovery options. Any uptime target is defined in the hosting agreement, not published here as a guarantee."
                   },
                   {
                     title: "Security",
-                    desc: "Enterprise-grade security and compliance"
+                    desc: "Security controls and compliance support appropriate to the client's environment"
                   },
                   {
                     title: "Innovation",

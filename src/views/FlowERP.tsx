@@ -151,9 +151,9 @@ const AsuitERP = () => {
 
   const stats = [
     { number: '14+', label: 'Integrated Modules', icon: Package },
-    { number: '99.9%', label: 'Uptime Guarantee', icon: Shield },
-    { number: '24/7', label: 'Support Available', icon: Users },
-    { number: '100+', label: 'Happy Clients', icon: Star }
+    { number: 'Written', label: 'Uptime terms', icon: Shield },
+    { number: 'Scoped', label: 'Support window', icon: Users },
+    { number: 'Agreed', label: 'Client references', icon: Star }
   ];
 
   const benefits = [

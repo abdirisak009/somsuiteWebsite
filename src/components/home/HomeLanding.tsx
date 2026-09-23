@@ -81,7 +81,7 @@ const pillars = [
   {
     icon: Headphones,
     title: "Managed Operations",
-    body: "24/7 monitoring, patching, and support—secure, compliant, and always on when your business needs it.",
+    body: "Monitoring, patching, and support during the hours agreed in your engagement—not a claim of round-the-clock staffed coverage.",
   },
 ];
 
@@ -106,7 +106,7 @@ const steps = [
 const services = [
   { icon: Network, title: "Corporate Networking", description: "Robust infrastructure for seamless connectivity.", link: "/services/networking" },
   { icon: Cloud, title: "Cloud Computing", description: "Secure, scalable migration and optimization.", link: "/services/cloud" },
-  { icon: Wrench, title: "Managed Services", description: "24/7 IT management and proactive support.", link: "/services/managed" },
+  { icon: Wrench, title: "Managed Services", description: "IT management and proactive support during agreed hours.", link: "/services/managed" },
   { icon: Shield, title: "IT Security", description: "Advanced protection and compliance.", link: "/services/security" },
 ];
 
@@ -148,7 +148,7 @@ export function HomeLanding() {
           <p className="hero-lead mt-6 max-w-[34ch] sm:max-w-md">
             Cloud, cybersecurity, and{" "}
             <span className="font-medium text-[#a8ef85] light:text-[#4e9e2f]">AsuiteERP</span>—one partner delivering strategy,
-            implementation, and 24/7 care.
+            implementation, and ongoing care.
           </p>
 
           <div className="mt-10 flex w-full max-w-sm flex-col gap-3 sm:max-w-none sm:flex-row sm:justify-center">
@@ -182,7 +182,7 @@ export function HomeLanding() {
 
           <div className="mt-12 grid w-full grid-cols-3 gap-px overflow-hidden rounded-2xl border border-[#78d655]/12 bg-[#78d655]/10 p-px">
             {[
-              { value: "24/7", label: "Support" },
+              { value: "Mon–Fri", label: "Support hours" },
               { value: "14+", label: "ERP modules" },
               { value: "1", label: "Trusted partner" },
             ].map((s) => (
@@ -349,7 +349,7 @@ export function HomeLanding() {
           aria-hidden
         />
         <div className="relative mx-auto max-w-container-max px-margin-mobile text-center">
-          <p className="hero-eyebrow mb-3">Proven impact</p>
+          <p className="hero-eyebrow mb-3">How we work</p>
           <h2 className="hero-headline mx-auto max-w-xl text-3xl sm:text-4xl">
             Trusted by{" "}
             <span className="hero-headline-accent !inline bg-gradient-to-r from-[#a8ef85] to-[#78d655] light:from-[#4e9e2f] light:to-[#3f8f24] bg-clip-text !text-transparent">
@@ -359,9 +359,9 @@ export function HomeLanding() {
 
           <div className="mx-auto mt-10 grid max-w-4xl grid-cols-1 gap-px overflow-hidden rounded-2xl border border-[#78d655]/15 bg-[#78d655]/10 p-px sm:grid-cols-3">
             {[
-              { value: "50+", label: "Projects delivered", hint: "Across cloud, ERP & security" },
-              { value: "24/7", label: "Always-on support", hint: "Monitoring & rapid response" },
-              { value: "100%", label: "Client commitment", hint: "Strategy through long-term care" },
+              { value: "Scoped", label: "Every engagement", hint: "Coverage and response defined in writing" },
+              { value: "Mon–Fri", label: "Published hours", hint: "Saturday hours are listed on Contact" },
+              { value: "Support", label: "Compliance help", hint: "For the client's environment and scope" },
             ].map((stat) => (
               <div
                 key={stat.label}
