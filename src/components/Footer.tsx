@@ -99,16 +99,10 @@ const Footer = () => {
                       Phone
                     </span>
                     <a
-                      href="tel:+16784961792"
+                      href="tel:+16782137570"
                       className="block text-sm text-white/75 light:text-foreground transition-colors hover:text-[#a8ef85]"
                     >
-                      +1 (678) 496-1792
-                    </a>
-                    <a
-                      href="tel:+14049386586"
-                      className="block text-sm text-white/75 light:text-foreground transition-colors hover:text-[#a8ef85]"
-                    >
-                      +1 (404) 938-6586
+                      +1 (678) 213-7570
                     </a>
                   </span>
                 </div>
@@ -123,7 +117,7 @@ const Footer = () => {
                       Office
                     </span>
                     <span className="text-sm text-white/75 light:text-foreground">
-                      4847 Memorial Dr, Unit C, GA 30032
+                      3711 N Decatur Rd, Suite 107, Unit 1, Decatur, GA 30032
                     </span>
                   </span>
                 </div>

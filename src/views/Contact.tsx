@@ -83,22 +83,15 @@ const Contact = () => {
     {
       icon: Phone,
       title: "Call Us",
-      content: "+1 (678) 496-1792",
-      description: "Primary business line",
-      action: "tel:+16784961792",
-    },
-    {
-      icon: Phone,
-      title: "Alternative Line",
-      content: "+1 (404) 938-6586",
-      description: "Secondary contact number",
-      action: "tel:+14049386586",
+      content: "+1 (678) 213-7570",
+      description: "Office phone",
+      action: "tel:+16782137570",
     },
     {
       icon: MapPin,
       title: "Visit Us",
-      content: "4847 Memorial Dr, Unit C, GA 30032",
-      description: "Business mailing address",
+      content: "3711 N Decatur Rd, Suite 107, Unit 1, Decatur, GA 30032",
+      description: "Office location",
       action: "#",
     },
     {
@@ -367,7 +360,7 @@ const Contact = () => {
               </a>
             </Button>
             <Button variant="glass" size="lg" asChild>
-              <a href="tel:+16784961792">
+              <a href="tel:+16782137570">
                 <Phone className="mr-2 w-5 h-5" />
                 Call Now
               </a>
