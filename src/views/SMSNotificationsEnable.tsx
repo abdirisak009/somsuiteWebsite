@@ -3,30 +3,16 @@
 import { FileText, ExternalLink, MessageSquare, CheckCircle, Phone, AlertCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
+import { usePageContent } from '@/components/SiteContentProvider';
+import smsNotificationsEnableContent from '@/content/pages/sms-notifications-enable';
+
+const keyPointIcons = [CheckCircle, MessageSquare, Phone, AlertCircle];
 
 const SMSNotificationsEnable = () => {
-  const keyPoints = [
-    {
-      icon: CheckCircle,
-      title: 'Opt-In Only',
-      description: 'SMS notifications are completely voluntary. You choose whether to receive order alerts.',
-    },
-    {
-      icon: MessageSquare,
-      title: 'Transactional Alerts',
-      description: 'Messages are system-generated order notifications only—no marketing or promotional content.',
-    },
-    {
-      icon: Phone,
-      title: 'Easy Opt-Out',
-      description: 'Disable notifications anytime from ERP settings or by replying STOP to any message.',
-    },
-    {
-      icon: AlertCircle,
-      title: 'Standard Rates Apply',
-      description: 'Message and data rates may apply based on your mobile carrier plan.',
-    },
-  ];
+  const c = usePageContent("sms-notifications-enable", smsNotificationsEnableContent);
+  const documentationUrl = c.hero.documentationUrl || smsNotificationsEnableContent.hero.documentationUrl;
+  const pdfUrl = c.cta.pdfUrl || smsNotificationsEnableContent.cta.pdfUrl;
+  const contactHref = c.cta.contactHref || smsNotificationsEnableContent.cta.contactHref;
 
   return (
     <div className="marketing-page">
@@ -38,25 +24,24 @@ const SMSNotificationsEnable = () => {
           <div className="max-w-4xl mx-auto text-center">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent/10 border border-accent/20 text-accent mb-6">
               <MessageSquare className="w-4 h-4" />
-              <span className="text-sm font-medium">Documentation</span>
+              <span className="text-sm font-medium">{c.hero.badgeLabel}</span>
             </div>
             
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
-              SMS Notifications for ERP Users
+              {c.hero.title}
             </h1>
             
             <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-8">
-              Enable SMS notifications to receive instant alerts when new customer orders are created in Asuit ERP. 
-              Stay informed and respond to orders faster.
+              {c.hero.subtitle}
             </p>
 
             <Button
               size="lg"
               className="gap-2"
-              onClick={() => window.open('/SMS-Notifications.pdf', '_blank')}
+              onClick={() => window.open(documentationUrl, '_blank')}
             >
               <FileText className="w-5 h-5" />
-              View Full Documentation
+              {c.hero.documentationButtonLabel}
               <ExternalLink className="w-4 h-4" />
             </Button>
           </div>
@@ -68,37 +53,22 @@ const SMSNotificationsEnable = () => {
         <div className="container mx-auto px-4">
           <div className="max-w-3xl mx-auto">
             <h2 className="text-2xl md:text-3xl font-bold text-center mb-8">
-              About SMS Notifications
+              {c.about.title}
             </h2>
             
             <Card className="bg-card/50 border-card-border">
               <CardContent className="p-6 md:p-8">
                 <p className="text-muted-foreground mb-6">
-                  This service sends SMS notifications to registered ERP users (store owners or authorized staff) 
-                  when new customer orders are created in the system.
+                  {c.about.introText}
                 </p>
                 
                 <ul className="space-y-3">
-                  <li className="flex items-start gap-3">
-                    <CheckCircle className="w-5 h-5 text-accent flex-shrink-0 mt-0.5" />
-                    <span className="text-muted-foreground">SMS notifications are opt-in only</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <CheckCircle className="w-5 h-5 text-accent flex-shrink-0 mt-0.5" />
-                    <span className="text-muted-foreground">Messages are transactional and system-generated (order alerts only)</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <CheckCircle className="w-5 h-5 text-accent flex-shrink-0 mt-0.5" />
-                    <span className="text-muted-foreground">Users can disable SMS notifications at any time from within the ERP settings or by replying STOP</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <CheckCircle className="w-5 h-5 text-accent flex-shrink-0 mt-0.5" />
-                    <span className="text-muted-foreground">Message frequency depends on order volume</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <CheckCircle className="w-5 h-5 text-accent flex-shrink-0 mt-0.5" />
-                    <span className="text-muted-foreground">Message and data rates may apply</span>
-                  </li>
+                  {c.about.points.map((point, index) => (
+                    <li key={index} className="flex items-start gap-3">
+                      <CheckCircle className="w-5 h-5 text-accent flex-shrink-0 mt-0.5" />
+                      <span className="text-muted-foreground">{point}</span>
+                    </li>
+                  ))}
                 </ul>
               </CardContent>
             </Card>
@@ -111,21 +81,24 @@ const SMSNotificationsEnable = () => {
         <div className="container mx-auto px-4">
           <div className="max-w-5xl mx-auto">
             <h2 className="text-2xl md:text-3xl font-bold text-center mb-12">
-              Key Features
+              {c.keyFeatures.title}
             </h2>
             
             <div className="grid md:grid-cols-2 gap-6">
-              {keyPoints.map((point, index) => (
+              {c.keyFeatures.items.map((point, index) => {
+                const PointIcon = keyPointIcons[index % keyPointIcons.length];
+                return (
                 <Card key={index} className="bg-card/50 border-card-border hover:border-accent/30 transition-colors">
                   <CardContent className="p-6">
                     <div className="w-12 h-12 rounded-lg bg-accent/10 flex items-center justify-center mb-4">
-                      <point.icon className="w-6 h-6 text-accent" />
+                      <PointIcon className="w-6 h-6 text-accent" />
                     </div>
                     <h3 className="text-lg font-semibold mb-2">{point.title}</h3>
                     <p className="text-muted-foreground text-sm">{point.description}</p>
                   </CardContent>
                 </Card>
-              ))}
+                );
+              })}
             </div>
           </div>
         </div>
@@ -136,32 +109,22 @@ const SMSNotificationsEnable = () => {
         <div className="container mx-auto px-4">
           <div className="max-w-3xl mx-auto">
             <h2 className="text-2xl md:text-3xl font-bold text-center mb-8">
-              Consent & Agreement
+              {c.consent.title}
             </h2>
             
             <Card className="bg-card/50 border-card-border">
               <CardContent className="p-6 md:p-8">
                 <p className="text-muted-foreground mb-4">
-                  By enabling SMS notifications, you acknowledge that:
+                  {c.consent.introText}
                 </p>
                 
                 <ul className="space-y-3 mb-6">
-                  <li className="flex items-start gap-3">
-                    <div className="w-2 h-2 rounded-full bg-accent flex-shrink-0 mt-2" />
-                    <span className="text-muted-foreground">You are opting in to receive SMS notifications for order alerts</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <div className="w-2 h-2 rounded-full bg-accent flex-shrink-0 mt-2" />
-                    <span className="text-muted-foreground">You can opt out at any time from ERP settings or by replying STOP</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <div className="w-2 h-2 rounded-full bg-accent flex-shrink-0 mt-2" />
-                    <span className="text-muted-foreground">Message and data rates may apply</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <div className="w-2 h-2 rounded-full bg-accent flex-shrink-0 mt-2" />
-                    <span className="text-muted-foreground">Message frequency depends on order volume</span>
-                  </li>
+                  {c.consent.points.map((point, index) => (
+                    <li key={index} className="flex items-start gap-3">
+                      <div className="w-2 h-2 rounded-full bg-accent flex-shrink-0 mt-2" />
+                      <span className="text-muted-foreground">{point}</span>
+                    </li>
+                  ))}
                 </ul>
               </CardContent>
             </Card>
@@ -174,34 +137,34 @@ const SMSNotificationsEnable = () => {
         <div className="container mx-auto px-4">
           <div className="max-w-2xl mx-auto text-center">
             <h2 className="text-2xl md:text-3xl font-bold mb-4">
-              Ready to Get Started?
+              {c.cta.title}
             </h2>
             <p className="text-muted-foreground mb-8">
-              Download our complete guide to learn how to enable SMS notifications in your Asuit ERP account.
+              {c.cta.description}
             </p>
             
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button
                 size="lg"
                 className="gap-2"
-                onClick={() => window.open('/SMS-Notifications.pdf', '_blank')}
+                onClick={() => window.open(pdfUrl, '_blank')}
               >
                 <FileText className="w-5 h-5" />
-                Download PDF Guide
+                {c.cta.pdfButtonLabel}
                 <ExternalLink className="w-4 h-4" />
               </Button>
               
               <Button
                 variant="outline"
                 size="lg"
-                onClick={() => window.location.href = '/contact'}
+                onClick={() => window.location.href = contactHref}
               >
-                Contact Support
+                {c.cta.contactButtonLabel}
               </Button>
             </div>
             
             <p className="text-xs text-muted-foreground mt-8">
-              © 2024 Asuit ERP. All rights reserved.
+              {c.cta.copyrightText}
             </p>
           </div>
         </div>

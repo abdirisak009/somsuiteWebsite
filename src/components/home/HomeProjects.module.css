@@ -1,0 +1,136 @@
+.section {
+  --green: #78d655;
+  --ink: #eef3ee;
+  --ink-soft: rgb(238 243 238 / 0.7);
+  --rule: rgb(238 243 238 / 0.14);
+
+  color: var(--ink);
+  border-top: 1px solid var(--rule);
+}
+
+:global(html.light) .section {
+  --green: #3f8f24;
+  --ink: #1f2e25;
+  --ink-soft: #40564a;
+  --rule: rgb(31 46 37 / 0.12);
+}
+
+.inner {
+  margin: 0 auto;
+  max-width: 80rem;
+  padding: 5rem 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .inner {
+    padding: 6.5rem 2rem;
+  }
+}
+
+.header {
+  display: grid;
+  gap: 1.5rem;
+  margin-bottom: 3.5rem;
+}
+
+@media (min-width: 1024px) {
+  .header {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    align-items: end;
+    gap: 4rem;
+    margin-bottom: 4rem;
+  }
+}
+
+.eyebrow {
+  margin-bottom: 1.25rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--green);
+}
+
+.title {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: clamp(2.4rem, 5.6vw, 4.25rem);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.titleAccent {
+  color: var(--green);
+}
+
+.subtitle {
+  max-width: 30rem;
+  font-size: clamp(1.0625rem, 1.6vw, 1.2rem);
+  line-height: 1.6;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+
+/* Explore button: a full-width bar under the list, leading to /projects. */
+.explore {
+  margin-top: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-radius: 1rem;
+  background: var(--green);
+  padding: 1.35rem 1.75rem;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: clamp(1.25rem, 2.6vw, 1.75rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: #1f2e25;
+  transition: background-color 0.2s;
+}
+
+:global(html.light) .explore {
+  background: #1f2e25;
+  color: #eef3ee;
+}
+
+.explore:hover {
+  background: #c9f2b5;
+}
+
+:global(html.light) .explore:hover {
+  background: #25362c;
+}
+
+.explore:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+
+.exploreCount {
+  margin-left: 0.75rem;
+  display: inline-block;
+  min-width: 2.2em;
+  border-radius: 999px;
+  border: 1.5px solid currentColor;
+  padding: 0.05em 0.5em;
+  text-align: center;
+  font-size: 0.7em;
+  vertical-align: 0.15em;
+}
+
+.exploreArrow {
+  width: 1.75rem;
+  height: 1.75rem;
+  flex-shrink: 0;
+  transition: transform 0.25s;
+}
+
+.explore:hover .exploreArrow {
+  transform: translateX(4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .exploreArrow {
+    transition: none;
+  }
+}

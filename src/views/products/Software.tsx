@@ -1,62 +1,21 @@
+"use client";
+
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Package, Shield, Cloud, Code, CheckCircle, Award, TrendingUp } from 'lucide-react';
 import Link from 'next/link';
+import { usePageContent } from '@/components/SiteContentProvider';
+import productsSoftwareContent from '@/content/pages/products-software';
+
+const categoryIcons = [Package, Shield, Cloud, Code];
+const benefitIcons = [Award, Shield, TrendingUp];
 
 const Software = () => {
-  const categories = [
-    {
-      icon: Package,
-      title: "Microsoft Licensing",
-      description: "Complete Microsoft software solutions including Windows, Office 365, and Server licenses",
-      licenses: ["Windows Server", "Microsoft 365", "SQL Server", "Visual Studio", "Azure Credits"]
-    },
-    {
-      icon: Shield,
-      title: "Security Software",
-      description: "Enterprise-grade security solutions to protect your business",
-      licenses: ["Antivirus Solutions", "Endpoint Protection", "Email Security", "Backup Software", "VPN Licenses"]
-    },
-    {
-      icon: Cloud,
-      title: "Cloud Subscriptions",
-      description: "Cloud platform subscriptions and SaaS solutions",
-      licenses: ["Microsoft Azure", "AWS Credits", "Google Cloud", "Salesforce", "Adobe Creative Cloud"]
-    },
-    {
-      icon: Code,
-      title: "Development Tools",
-      description: "Professional development and design software licenses",
-      licenses: ["JetBrains Suite", "Adobe Creative Suite", "AutoCAD", "SolidWorks", "Development IDEs"]
-    },
-  ];
+  const c = usePageContent('products-software', productsSoftwareContent);
 
-  const benefits = [
-    {
-      icon: Award,
-      title: "Genuine Licenses",
-      description: "100% authentic software licenses from authorized distributors"
-    },
-    {
-      icon: Shield,
-      title: "Compliance Assured",
-      description: "Stay compliant with proper licensing and documentation"
-    },
-    {
-      icon: TrendingUp,
-      title: "Volume Discounts",
-      description: "Special pricing for bulk and enterprise licensing"
-    },
-  ];
-
-  const popularProducts = [
-    { name: "Microsoft 365 Business", type: "Per User/Month" },
-    { name: "Windows Server 2022", type: "Perpetual License" },
-    { name: "Adobe Creative Cloud", type: "Team License" },
-    { name: "AutoCAD", type: "Annual Subscription" },
-    { name: "SQL Server Standard", type: "Core-based License" },
-    { name: "VMware vSphere", type: "Per CPU License" },
-  ];
+  const categories = c.categories.items.map((item, i) => ({ ...item, icon: categoryIcons[i % categoryIcons.length] }));
+  const popularProducts = c.popularProducts.items;
+  const benefits = c.benefits.items.map((item, i) => ({ ...item, icon: benefitIcons[i % benefitIcons.length] }));
 
   return (
     <div className="marketing-page">
@@ -76,17 +35,17 @@ const Software = () => {
           <div className="text-center mb-12">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent/10 border border-accent/20 mb-6 animate-fade-in">
               <Package className="w-4 h-4 text-accent" />
-              <span className="text-sm font-medium text-accent">Authorized Distributor</span>
+              <span className="text-sm font-medium text-accent">{c.hero.badge}</span>
             </div>
             <h1 className="text-5xl md:text-7xl font-bold mb-6 animate-fade-in">
-              Software <span className="text-gradient">Licensing</span>
+              {c.hero.titleStart} <span className="text-gradient">{c.hero.titleHighlight}</span>
             </h1>
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto mb-8 animate-fade-in" style={{ animationDelay: '0.1s' }}>
-              Genuine software licenses from leading vendors. Ensure compliance and maximize productivity.
+              {c.hero.subtitle}
             </p>
-            <Link href="/contact">
+            <Link href={c.hero.ctaHref}>
               <Button variant="hero" size="lg" className="animate-fade-in" style={{ animationDelay: '0.2s' }}>
-                Get Licensing Quote
+                {c.hero.ctaLabel}
               </Button>
             </Link>
           </div>
@@ -98,10 +57,10 @@ const Software = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-bold mb-4">
-              License <span className="text-gradient">Categories</span>
+              {c.categories.titleStart} <span className="text-gradient">{c.categories.titleHighlight}</span>
             </h2>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-              Comprehensive software licensing for all business needs
+              {c.categories.subtitle}
             </p>
           </div>
 
@@ -132,10 +91,10 @@ const Software = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-bold mb-4">
-              Popular <span className="text-gradient">Products</span>
+              {c.popularProducts.titleStart} <span className="text-gradient">{c.popularProducts.titleHighlight}</span>
             </h2>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-              Most requested software licenses by our clients
+              {c.popularProducts.subtitle}
             </p>
           </div>
 
@@ -155,7 +114,7 @@ const Software = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-bold mb-4">
-              Why License <span className="text-gradient">With Us?</span>
+              {c.benefits.titleStart} <span className="text-gradient">{c.benefits.titleHighlight}</span>
             </h2>
           </div>
 
@@ -180,14 +139,14 @@ const Software = () => {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
           <Package className="w-16 h-16 text-accent mx-auto mb-6 animate-float" />
           <h2 className="text-4xl md:text-5xl font-bold mb-6">
-            Need Software <span className="text-gradient">Licenses?</span>
+            {c.cta.titleStart} <span className="text-gradient">{c.cta.titleHighlight}</span>
           </h2>
           <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
-            Contact us for competitive pricing and licensing consultation
+            {c.cta.description}
           </p>
-          <Link href="/contact">
+          <Link href={c.cta.buttonHref}>
             <Button variant="hero" size="lg">
-              Request Quote
+              {c.cta.buttonLabel}
             </Button>
           </Link>
         </div>

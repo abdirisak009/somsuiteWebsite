@@ -1,0 +1,227 @@
+/*
+ * "How we work with you" — timeline. Sits on the page background in both themes.
+ * Horizontal from 768px; vertical (track on the left) on phones.
+ */
+
+.section {
+  --lime: #78d655;
+  --green: #78d655;
+  --ink: #eef3ee;
+  --ink-soft: rgb(238 243 238 / 0.7);
+  --ink-faint: rgb(238 243 238 / 0.45);
+  --rule: rgb(238 243 238 / 0.14);
+  --dot-bg: #25362c;
+  --fill-ms: 1400ms;
+
+  position: relative;
+  color: var(--ink);
+}
+
+:global(html.light) .section {
+  --green: #3f8f24;
+  --ink: #1f2e25;
+  --ink-soft: #40564a;
+  --ink-faint: #8a9a8f;
+  --rule: rgb(31 46 37 / 0.14);
+  --dot-bg: hsl(var(--background));
+}
+
+.inner {
+  margin: 0 auto;
+  max-width: 80rem;
+  padding: 5rem 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .inner {
+    padding: 6.5rem 2rem;
+  }
+}
+
+.header {
+  display: grid;
+  gap: 1.5rem;
+  margin-bottom: 4rem;
+}
+
+@media (min-width: 1024px) {
+  .header {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    align-items: end;
+    gap: 4rem;
+    margin-bottom: 5rem;
+  }
+}
+
+.eyebrow {
+  margin-bottom: 1.25rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--green);
+}
+
+.title {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: clamp(2.4rem, 5.6vw, 4.25rem);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.titleAccent {
+  color: var(--green);
+}
+
+.subtitle {
+  max-width: 30rem;
+  font-size: clamp(1.0625rem, 1.6vw, 1.2rem);
+  line-height: 1.6;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+
+/* ——— Timeline ——— */
+
+.timeline {
+  position: relative;
+  display: grid;
+  gap: 2.75rem;
+  padding-left: 2.75rem;
+}
+
+@media (min-width: 768px) {
+  .timeline {
+    grid-template-columns: repeat(var(--steps), minmax(0, 1fr));
+    gap: 2.5rem;
+    padding-left: 0;
+  }
+}
+
+/* Track: vertical on phones, horizontal through the dots from 768px. */
+.track {
+  position: absolute;
+  left: 0.5rem;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  width: 2px;
+  background: var(--rule);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.trackFill {
+  position: absolute;
+  inset: 0;
+  background: var(--green);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform var(--fill-ms) cubic-bezier(0.45, 0, 0.2, 1);
+}
+
+@media (min-width: 768px) {
+  .track {
+    left: 0.5rem;
+    right: 0;
+    top: 0.5rem;
+    bottom: auto;
+    width: auto;
+    height: 2px;
+  }
+  .trackFill {
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+}
+
+.inView .trackFill {
+  transform: none;
+}
+
+.step {
+  position: relative;
+}
+
+.marker {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.dot {
+  position: absolute;
+  left: -2.75rem;
+  top: 0;
+  width: 1.125rem;
+  height: 1.125rem;
+  border-radius: 50%;
+  border: 2px solid var(--rule);
+  background: var(--dot-bg);
+  transition:
+    border-color 0.3s,
+    background-color 0.3s,
+    box-shadow 0.3s;
+  /* Light each dot as the fill reaches it. */
+  transition-delay: calc(var(--fill-ms) * var(--i) / var(--steps));
+}
+
+@media (min-width: 768px) {
+  .dot {
+    position: relative;
+    left: 0;
+  }
+}
+
+.inView .dot {
+  border-color: var(--green);
+  background: var(--green);
+  box-shadow: 0 0 0 6px rgb(120 214 85 / 0.16);
+}
+
+.number {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: clamp(3.5rem, 7vw, 5.5rem);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--rule);
+  transition:
+    color 0.5s,
+    -webkit-text-stroke-color 0.5s;
+  transition-delay: calc(var(--fill-ms) * var(--i) / var(--steps));
+}
+
+.inView .number {
+  color: var(--ink);
+  -webkit-text-stroke-color: transparent;
+}
+
+.stepTitle {
+  margin-top: 1.5rem;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+.stepBody {
+  margin-top: 0.75rem;
+  max-width: 24rem;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section {
+    --fill-ms: 0ms;
+  }
+  .trackFill,
+  .dot,
+  .number {
+    transition: none;
+  }
+}

@@ -8,6 +8,8 @@ import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { cn } from "@/lib/utils";
 import { BrandLogo } from "@/components/BrandLogo";
+import { usePageContent } from "@/components/SiteContentProvider";
+import headerContent, { type HeaderContent } from "@/content/pages/header";
 import {
   Menu,
   X,
@@ -59,24 +61,37 @@ type NavDropdown = {
 
 type NavEntry = NavLink | NavDropdown;
 
-const navEntries: NavEntry[] = [
-  { type: "link", label: "Home", href: "/", icon: Home, exact: true },
-  { type: "link", label: "About", href: "/about", icon: Building2 },
-  { type: "link", label: "Services", href: "/services", icon: LayoutGrid },
-  { type: "link", label: "Solutions", href: "/products", icon: Boxes },
-  {
-    type: "dropdown",
-    label: "Company",
-    icon: Building2,
-    activePrefixes: ["/industries", "/projects", "/blog"],
-    children: [
-      { label: "Industries", href: "/industries", icon: Factory, description: "Sectors we serve" },
-      { label: "Portfolio", href: "/projects", icon: FolderKanban, description: "Platforms we've shipped" },
-      { label: "Blog", href: "/blog", icon: Newspaper, description: "Insights & news" },
-    ],
-  },
-  { type: "link", label: "Contact us", href: "/contact", icon: Mail },
-];
+const primaryLinkIcons: LucideIcon[] = [Home, Building2, LayoutGrid, Boxes];
+const companyMenuIcon: LucideIcon = Building2;
+const companyItemIcons: LucideIcon[] = [Factory, FolderKanban, Newspaper];
+const trailingLinkIcons: LucideIcon[] = [Mail];
+
+function buildNavEntries(c: HeaderContent): NavEntry[] {
+  const toLink = (icons: LucideIcon[]) => (link: { label: string; href: string }, i: number): NavLink => ({
+    type: "link",
+    label: link.label,
+    href: link.href,
+    icon: icons[i % icons.length],
+    exact: link.href === "/",
+  });
+  const children: NavChild[] = c.companyMenu.items.map((item, i) => ({
+    label: item.label,
+    href: item.href,
+    description: item.description,
+    icon: companyItemIcons[i % companyItemIcons.length],
+  }));
+  return [
+    ...c.primaryLinks.map(toLink(primaryLinkIcons)),
+    {
+      type: "dropdown",
+      label: c.companyMenu.label,
+      icon: companyMenuIcon,
+      activePrefixes: children.map((child) => child.href),
+      children,
+    },
+    ...c.trailingLinks.map(toLink(trailingLinkIcons)),
+  ];
+}
 
 function isLinkActive(pathname: string, href: string, exact?: boolean) {
   if (exact) return pathname === href;
@@ -93,6 +108,8 @@ const Navigation = () => {
   const [mobileExpanded, setMobileExpanded] = useState<Record<string, boolean>>({});
   const headerRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
+  const c = usePageContent("header", headerContent);
+  const navEntries = buildNavEntries(c);
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 16);
@@ -157,10 +174,14 @@ const Navigation = () => {
             >
               {/* Logo */}
               <Link
-                href="/"
+                href={c.logoLinkHref || "/"}
+                aria-label={c.logoLinkLabel}
                 className="group flex shrink-0 items-center rounded-lg p-0.5 transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#78d655]/40"
               >
                 <BrandLogo
+                  lightSrc={c.logoImage}
+                  darkSrc={c.logoDarkImage}
+                  alt={c.logoAlt}
                   width={200}
                   height={64}
                   className={cn(
@@ -275,9 +296,9 @@ const Navigation = () => {
                   size="sm"
                   className="font-nav h-9 rounded-full bg-[#78d655] px-4 text-[13px] font-semibold tracking-[-0.02em] text-[#25362c] shadow-[0_4px_24px_rgba(120,214,85,0.45)] hover:bg-[#65c247]"
                 >
-                  <Link href="/contact" className="inline-flex items-center gap-1.5">
+                  <Link href={c.ctaButton.href} className="inline-flex items-center gap-1.5">
                     <Sparkles className="h-3.5 w-3.5" />
-                    Get Started
+                    {c.ctaButton.label}
                   </Link>
                 </Button>
                 <ThemeToggle />
@@ -421,9 +442,9 @@ const Navigation = () => {
                   asChild
                   className="font-nav mt-2 w-full rounded-xl bg-[#78d655] text-[14px] font-semibold text-[#25362c] hover:bg-[#65c247]"
                 >
-                  <Link href="/contact" onClick={() => setIsOpen(false)} className="inline-flex items-center justify-center gap-1.5">
+                  <Link href={c.ctaButton.href} onClick={() => setIsOpen(false)} className="inline-flex items-center justify-center gap-1.5">
                     <Sparkles className="h-4 w-4" />
-                    Get Started
+                    {c.ctaButton.label}
                   </Link>
                 </Button>
               </div>

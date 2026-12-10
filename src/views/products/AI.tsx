@@ -1,76 +1,21 @@
+"use client";
+
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Brain, Bot, Sparkles, Workflow, TrendingUp, Zap, CheckCircle, Rocket } from 'lucide-react';
 import Link from 'next/link';
+import { usePageContent } from '@/components/SiteContentProvider';
+import productsAiContent from '@/content/pages/products-ai';
+
+const solutionIcons = [Brain, Bot, Workflow, Sparkles];
+const benefitIcons = [TrendingUp, Zap, Rocket];
 
 const AI = () => {
-  const solutions = [
-    {
-      icon: Brain,
-      title: "AI Analytics & Insights",
-      description: "Transform data into actionable insights using advanced AI algorithms",
-      features: ["Predictive Analytics", "Pattern Recognition", "Real-time Insights", "Custom ML Models"]
-    },
-    {
-      icon: Bot,
-      title: "Chatbots & Virtual Assistants",
-      description: "Intelligent conversational AI for customer service and support",
-      features: ["Always-on assistant", "Multi-language Support", "Context-aware Responses", "CRM Integration"]
-    },
-    {
-      icon: Workflow,
-      title: "Process Automation",
-      description: "Automate repetitive tasks and streamline business workflows",
-      features: ["RPA Solutions", "Document Processing", "Email Automation", "Workflow Optimization"]
-    },
-    {
-      icon: Sparkles,
-      title: "Computer Vision",
-      description: "Image and video analysis for quality control and monitoring",
-      features: ["Object Detection", "Facial Recognition", "OCR Technology", "Quality Inspection"]
-    },
-  ];
+  const c = usePageContent('products-ai', productsAiContent);
 
-  const benefits = [
-    {
-      icon: TrendingUp,
-      title: "Increased Efficiency",
-      description: "Automate tasks and reduce operational costs by up to 60%"
-    },
-    {
-      icon: Zap,
-      title: "Faster Decisions",
-      description: "Real-time AI insights for quick and informed decision making"
-    },
-    {
-      icon: Rocket,
-      title: "Competitive Edge",
-      description: "Stay ahead with cutting-edge AI technology"
-    },
-  ];
-
-  const useCases = [
-    {
-      industry: "Healthcare",
-      application: "Patient diagnosis assistance and medical image analysis",
-      impact: "40% faster diagnosis"
-    },
-    {
-      industry: "Finance",
-      application: "Fraud detection and risk assessment automation",
-      impact: "99% accuracy rate"
-    },
-    {
-      industry: "Retail",
-      application: "Customer behavior prediction and inventory optimization",
-      impact: "30% sales increase"
-    },
-    {
-      industry: "Manufacturing",
-      application: "Quality control and predictive maintenance",
-      impact: "50% less downtime"
-    },
-  ];
+  const solutions = c.solutions.items.map((item, i) => ({ ...item, icon: solutionIcons[i % solutionIcons.length] }));
+  const useCases = c.useCases.items;
+  const benefits = c.benefits.items.map((item, i) => ({ ...item, icon: benefitIcons[i % benefitIcons.length] }));
 
   return (
     <div className="marketing-page">
@@ -90,17 +35,17 @@ const AI = () => {
           <div className="text-center mb-12">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent/10 border border-accent/20 mb-6 animate-fade-in">
               <Brain className="w-4 h-4 text-accent" />
-              <span className="text-sm font-medium text-accent">Intelligent Solutions</span>
+              <span className="text-sm font-medium text-accent">{c.hero.badge}</span>
             </div>
             <h1 className="text-5xl md:text-7xl font-bold mb-6 animate-fade-in">
-              AI & Automation <span className="text-gradient">Tools</span>
+              {c.hero.titleStart} <span className="text-gradient">{c.hero.titleHighlight}</span>
             </h1>
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto mb-8 animate-fade-in" style={{ animationDelay: '0.1s' }}>
-              Harness the power of artificial intelligence and automation to transform your business operations.
+              {c.hero.subtitle}
             </p>
-            <Link href="/contact">
+            <Link href={c.hero.ctaHref}>
               <Button variant="hero" size="lg" className="animate-fade-in" style={{ animationDelay: '0.2s' }}>
-                Explore AI Solutions
+                {c.hero.ctaLabel}
               </Button>
             </Link>
           </div>
@@ -112,10 +57,10 @@ const AI = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-bold mb-4">
-              AI <span className="text-gradient">Solutions</span>
+              {c.solutions.titleStart} <span className="text-gradient">{c.solutions.titleHighlight}</span>
             </h2>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-              Advanced AI tools tailored to your business needs
+              {c.solutions.subtitle}
             </p>
           </div>
 
@@ -146,10 +91,10 @@ const AI = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-bold mb-4">
-              Industry <span className="text-gradient">Applications</span>
+              {c.useCases.titleStart} <span className="text-gradient">{c.useCases.titleHighlight}</span>
             </h2>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-              Real-world AI implementations across sectors
+              {c.useCases.subtitle}
             </p>
           </div>
 
@@ -174,7 +119,7 @@ const AI = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-bold mb-4">
-              Why Choose <span className="text-gradient">AI?</span>
+              {c.benefits.titleStart} <span className="text-gradient">{c.benefits.titleHighlight}</span>
             </h2>
           </div>
 
@@ -199,14 +144,14 @@ const AI = () => {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
           <Brain className="w-16 h-16 text-accent mx-auto mb-6 animate-float" />
           <h2 className="text-4xl md:text-5xl font-bold mb-6">
-            Ready to Embrace <span className="text-gradient">AI?</span>
+            {c.cta.titleStart} <span className="text-gradient">{c.cta.titleHighlight}</span>
           </h2>
           <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
-            Let's discuss how AI can revolutionize your business
+            {c.cta.description}
           </p>
-          <Link href="/contact">
+          <Link href={c.cta.buttonHref}>
             <Button variant="hero" size="lg">
-              Schedule AI Consultation
+              {c.cta.buttonLabel}
             </Button>
           </Link>
         </div>

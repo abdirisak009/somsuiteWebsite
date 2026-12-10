@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
+  Globe,
   ArrowLeft,
   Briefcase,
   Building2,
@@ -24,6 +25,7 @@ import { Button } from "@/components/ui/button";
 
 const nav = [
   { href: "/dashboard", label: "Overview", icon: LayoutDashboard },
+  { href: "/dashboard/content", label: "Website content", icon: Globe },
   { href: "/dashboard/categories", label: "Categories", icon: Tags },
   { href: "/dashboard/projects", label: "Projects", icon: Layers3 },
   { href: "/dashboard/services", label: "Services", icon: Briefcase },

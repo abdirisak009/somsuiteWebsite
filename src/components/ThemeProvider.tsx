@@ -24,8 +24,8 @@ const ThemeProviderContext = createContext<ThemeProviderState>(initialState)
 
 export function ThemeProvider({
   children,
-  defaultTheme = 'dark',
-  storageKey = 'moral-tech-theme',
+  defaultTheme = 'light',
+  storageKey = 'somsuite-theme',
   ...props
 }: ThemeProviderProps) {
   // SSR / first paint: no localStorage — hydrate stored preference on client only.

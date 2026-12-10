@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { BrandLogo } from "@/components/BrandLogo";
+import Image from "next/image";
 import {
   Mail,
   Phone,
@@ -9,58 +9,66 @@ import {
   Linkedin,
   ArrowRight,
   Clock,
+  type LucideIcon,
 } from "lucide-react";
-const quickLinks = [
-  { label: "Home", href: "/" },
-  { label: "About Us", href: "/about" },
-  { label: "Services", href: "/services" },
-  { label: "Projects", href: "/projects" },
-  { label: "Contact", href: "/contact" },
-  { label: "AsuiteERP", href: "/products/flowerp" },
-];
+import { Fragment } from "react";
+import { usePageContent } from "@/components/SiteContentProvider";
+import footerContent from "@/content/pages/footer";
+
+const socialIcons: LucideIcon[] = [Linkedin];
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
+  const c = usePageContent("footer", footerContent);
+  const logoSrc = c.brand.logoImage || footerContent.brand.logoImage;
 
   return (
-    <footer className="site-footer relative border-t border-[#78d655]/15 bg-[#1a2820] light:border-border light:bg-background-secondary">
+    <footer className="site-footer site-footer--dark relative overflow-hidden">
       <div
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#78d655]/50 to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-[#78d655]/25"
         aria-hidden
       />
 
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
+      <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-10">
           {/* Brand */}
           <div className="lg:col-span-5">
-            <BrandLogo
+            <Image
+              src={logoSrc}
+              alt={c.brand.logoAlt}
+              unoptimized={/^(https?:|data:)/.test(logoSrc)}
               width={220}
-              height={64}
+              height={61}
               className="mb-5 h-12 w-auto max-w-[220px] object-contain object-left sm:h-14"
             />
-            <p className="mb-6 max-w-md text-sm leading-relaxed text-white/55 light:text-foreground-muted">
-              Somsuite Technology Solutions LLC empowers businesses with cloud, security,
-              networking, managed IT, and AsuiteERP—strategy through support during published business hours.
+            <p className="mb-6 max-w-md text-sm leading-relaxed text-white/70">
+              {c.brand.description}
             </p>
             <div className="flex flex-wrap gap-2">
-              <a
-                href="https://www.linkedin.com/company/somsuite-technology"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="footer-social-btn"
-                aria-label="LinkedIn"
-              >
-                <Linkedin className="h-4 w-4" />
-              </a>
+              {c.socialLinks.map((social, i) => {
+                const Icon = socialIcons[i % socialIcons.length];
+                return (
+                  <a
+                    key={`${social.url}-${i}`}
+                    href={social.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="footer-social-btn"
+                    aria-label={social.label}
+                  >
+                    <Icon className="h-4 w-4" />
+                  </a>
+                );
+              })}
             </div>
           </div>
 
           {/* Quick links */}
           <div className="lg:col-span-3">
-            <h3 className="footer-heading">Quick Links</h3>
+            <h3 className="footer-heading">{c.quickLinksHeading}</h3>
             <ul className="space-y-2.5">
-              {quickLinks.map((link) => (
-                <li key={link.href}>
+              {c.quickLinks.map((link, i) => (
+                <li key={`${link.href}-${i}`}>
                   <Link href={link.href} className="footer-link group inline-flex items-center gap-1.5">
                     <span>{link.label}</span>
                     <ArrowRight className="h-3 w-3 opacity-0 transition-all group-hover:translate-x-0.5 group-hover:opacity-100" />
@@ -72,19 +80,19 @@ const Footer = () => {
 
           {/* Contact */}
           <div className="lg:col-span-4">
-            <h3 className="footer-heading">Contact</h3>
+            <h3 className="footer-heading">{c.contact.heading}</h3>
             <ul className="space-y-4">
               <li>
-                <a href="mailto:info@somsuite.tech" className="footer-contact-row group">
+                <a href={`mailto:${c.contact.email}`} className="footer-contact-row group">
                   <span className="footer-contact-icon">
-                    <Mail className="h-4 w-4 text-[#78d655]" />
+                    <Mail className="h-4 w-4" />
                   </span>
                   <span>
-                    <span className="block text-[10px] font-semibold uppercase tracking-wider text-white/35 light:text-foreground-muted">
-                      Email
+                    <span className="block text-[10px] font-semibold uppercase tracking-wider text-white/45">
+                      {c.contact.emailLabel}
                     </span>
-                    <span className="text-sm text-white/75 light:text-foreground transition-colors group-hover:text-[#a8ef85]">
-                      info@somsuite.tech
+                    <span className="text-sm text-white/80 transition-colors group-hover:text-white">
+                      {c.contact.email}
                     </span>
                   </span>
                 </a>
@@ -92,17 +100,17 @@ const Footer = () => {
               <li>
                 <div className="footer-contact-row">
                   <span className="footer-contact-icon">
-                    <Phone className="h-4 w-4 text-[#78d655]" />
+                    <Phone className="h-4 w-4" />
                   </span>
                   <span>
-                    <span className="block text-[10px] font-semibold uppercase tracking-wider text-white/35 light:text-foreground-muted">
-                      Phone
+                    <span className="block text-[10px] font-semibold uppercase tracking-wider text-white/45">
+                      {c.contact.phoneLabel}
                     </span>
                     <a
-                      href="tel:+16782137570"
-                      className="block text-sm text-white/75 light:text-foreground transition-colors hover:text-[#a8ef85]"
+                      href={c.contact.phoneHref}
+                      className="block text-sm text-white/80 transition-colors hover:text-white"
                     >
-                      +1 (678) 213-7570
+                      {c.contact.phone}
                     </a>
                   </span>
                 </div>
@@ -110,14 +118,14 @@ const Footer = () => {
               <li>
                 <div className="footer-contact-row">
                   <span className="footer-contact-icon">
-                    <MapPin className="h-4 w-4 text-[#78d655]" />
+                    <MapPin className="h-4 w-4" />
                   </span>
                   <span>
-                    <span className="block text-[10px] font-semibold uppercase tracking-wider text-white/35 light:text-foreground-muted">
-                      Office
+                    <span className="block text-[10px] font-semibold uppercase tracking-wider text-white/45">
+                      {c.contact.officeLabel}
                     </span>
-                    <span className="text-sm text-white/75 light:text-foreground">
-                      3711 N Decatur Rd, Suite 107, Unit 1, Decatur, GA 30032
+                    <span className="text-sm text-white/80">
+                      {c.contact.officeAddress}
                     </span>
                   </span>
                 </div>
@@ -125,14 +133,14 @@ const Footer = () => {
               <li>
                 <div className="footer-contact-row">
                   <span className="footer-contact-icon">
-                    <Clock className="h-4 w-4 text-[#78d655]" />
+                    <Clock className="h-4 w-4" />
                   </span>
                   <span>
-                    <span className="block text-[10px] font-semibold uppercase tracking-wider text-white/35 light:text-foreground-muted">
-                      Hours
+                    <span className="block text-[10px] font-semibold uppercase tracking-wider text-white/45">
+                      {c.contact.hoursLabel}
                     </span>
-                    <span className="text-sm text-white/75 light:text-foreground">
-                      Mon–Fri 8AM–6PM · Sat 9AM–2PM
+                    <span className="text-sm text-white/80">
+                      {c.contact.hours}
                     </span>
                   </span>
                 </div>
@@ -141,20 +149,23 @@ const Footer = () => {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/[0.06] pt-8 sm:flex-row light:border-border">
-          <p className="text-center text-xs text-white/40 sm:text-left light:text-foreground-muted">
-            © {currentYear} Somsuite Technology Solutions LLC. All rights reserved.
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 sm:flex-row">
+          <p className="text-center text-xs text-white/45 sm:text-left">
+            © {currentYear} {c.copyrightText}
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4 text-xs">
-            <Link href="/contact" className="text-white/45 light:text-foreground-muted transition-colors hover:text-[#78d655]">
-              Get in touch
-            </Link>
-            <span className="text-white/20 light:text-foreground-muted" aria-hidden>
-              ·
-            </span>
-            <Link href="/request" className="text-white/45 light:text-foreground-muted transition-colors hover:text-[#78d655]">
-              Request service
-            </Link>
+            {c.bottomLinks.map((link, i) => (
+              <Fragment key={`${link.href}-${i}`}>
+                {i > 0 ? (
+                  <span className="text-white/20" aria-hidden>
+                    ·
+                  </span>
+                ) : null}
+                <Link href={link.href} className="text-white/55 transition-colors hover:text-white">
+                  {link.label}
+                </Link>
+              </Fragment>
+            ))}
           </div>
         </div>
       </div>

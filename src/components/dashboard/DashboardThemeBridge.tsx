@@ -32,7 +32,7 @@ export function DashboardThemeBridge() {
 
     if (sessionStorage.getItem(ACTIVE_KEY)) {
       try {
-        const stored = localStorage.getItem("moral-tech-theme");
+        const stored = localStorage.getItem("somsuite-theme");
         if (stored === "light" || stored === "dark" || stored === "system") {
           apply(stored);
         }

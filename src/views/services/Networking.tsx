@@ -1,9 +1,15 @@
+"use client";
+
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { Network, Server, Shield, Zap, CheckCircle, ArrowRight } from 'lucide-react';
+import { usePageContent } from '@/components/SiteContentProvider';
+import servicesNetworkingContent from '@/content/pages/services-networking';
 
 const Networking = () => {
+  const c = usePageContent("services-networking", servicesNetworkingContent);
+
   return (
     <div className="marketing-page">
       {/* Hero Section */}
@@ -11,24 +17,24 @@ const Networking = () => {
         <div className="absolute inset-0 opacity-10">
           <div className="tech-pattern absolute inset-0" />
         </div>
-        
+
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div>
               <h1 className="text-5xl md:text-6xl font-bold text-white light:text-foreground mb-6">
-                Corporate <span className="text-accent">Networking</span>
+                {c.hero.titleStart} <span className="text-accent">{c.hero.titleHighlight}</span>
               </h1>
               <p className="text-xl text-white/80 light:text-foreground-muted mb-8 leading-relaxed">
-                Enterprise-grade networking infrastructure designed for reliability, performance, and scalability. Build a foundation that supports your business growth.
+                {c.hero.subtitle}
               </p>
-              <Button 
-                variant="default" 
-                size="lg" 
-                asChild 
+              <Button
+                variant="default"
+                size="lg"
+                asChild
                 className="bg-accent hover:bg-accent-hover text-primary font-semibold px-10"
               >
-                <Link href="/contact">
-                  Get Started <ArrowRight className="ml-2" />
+                <Link href={c.hero.ctaHref}>
+                  {c.hero.ctaLabel} <ArrowRight className="ml-2" />
                 </Link>
               </Button>
             </div>
@@ -48,40 +54,15 @@ const Networking = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-4xl font-bold mb-4">
-              Networking <span className="text-accent">Services</span>
+              {c.services.titleStart} <span className="text-accent">{c.services.titleHighlight}</span>
             </h2>
             <p className="text-xl text-foreground-muted max-w-3xl mx-auto">
-              Comprehensive solutions for all your networking needs
+              {c.services.subtitle}
             </p>
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {[
-              {
-                title: "Network Design & Planning",
-                description: "Custom network architecture designed specifically for your business requirements and future growth."
-              },
-              {
-                title: "Network Implementation",
-                description: "Professional installation and configuration of routers, switches, and other network equipment."
-              },
-              {
-                title: "Network Security",
-                description: "Multi-layered security solutions including firewalls, VPNs, and intrusion detection systems."
-              },
-              {
-                title: "Network Monitoring",
-                description: "Monitoring and management during agreed hours, aimed at performance and timely issue handling."
-              },
-              {
-                title: "Network Optimization",
-                description: "Performance tuning and optimization to maximize speed, reliability, and efficiency."
-              },
-              {
-                title: "Network Support",
-                description: "Ongoing support and maintenance to keep your network running smoothly."
-              }
-            ].map((service, i) => (
+            {c.services.items.map((service, i) => (
               <Card key={i} className="p-8 hover:border-accent transition-all hover:shadow-xl">
                 <h3 className="text-xl font-bold mb-4">{service.title}</h3>
                 <p className="text-foreground-muted leading-relaxed">{service.description}</p>
@@ -97,17 +78,10 @@ const Networking = () => {
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <div>
               <h2 className="text-4xl font-bold mb-8">
-                Why Choose Our <span className="text-accent">Networking Services</span>
+                {c.whyChooseUs.titleStart} <span className="text-accent">{c.whyChooseUs.titleHighlight}</span>
               </h2>
               <div className="space-y-6">
-                {[
-                  "Certified network engineers with years of experience",
-                  "Partnerships with leading equipment manufacturers",
-                  "Scalable solutions that grow with your business",
-                  "Proactive monitoring and maintenance",
-                  "Fast response times and expert support",
-                  "Cost-effective solutions with maximum ROI"
-                ].map((benefit, i) => (
+                {c.whyChooseUs.items.map((benefit, i) => (
                   <div key={i} className="flex items-start space-x-4">
                     <CheckCircle className="w-6 h-6 text-accent flex-shrink-0 mt-1" />
                     <span className="text-foreground-muted text-lg">{benefit}</span>
@@ -117,24 +91,14 @@ const Networking = () => {
             </div>
 
             <Card className="p-10 bg-gradient-to-br from-accent/5 to-accent/10 border-accent/20">
-              <h3 className="text-2xl font-bold mb-6">Our Approach</h3>
+              <h3 className="text-2xl font-bold mb-6">{c.approach.title}</h3>
               <div className="space-y-6">
-                <div>
-                  <h4 className="font-bold text-lg mb-2">1. Assessment</h4>
-                  <p className="text-foreground-muted">We analyze your current infrastructure and business requirements.</p>
-                </div>
-                <div>
-                  <h4 className="font-bold text-lg mb-2">2. Design</h4>
-                  <p className="text-foreground-muted">Create a customized network solution tailored to your needs.</p>
-                </div>
-                <div>
-                  <h4 className="font-bold text-lg mb-2">3. Implementation</h4>
-                  <p className="text-foreground-muted">Professional deployment with minimal disruption to operations.</p>
-                </div>
-                <div>
-                  <h4 className="font-bold text-lg mb-2">4. Support</h4>
-                  <p className="text-foreground-muted">Ongoing management and optimization for peak performance.</p>
-                </div>
+                {c.approach.steps.map((step, i) => (
+                  <div key={i}>
+                    <h4 className="font-bold text-lg mb-2">{i + 1}. {step.title}</h4>
+                    <p className="text-foreground-muted">{step.description}</p>
+                  </div>
+                ))}
               </div>
             </Card>
           </div>
@@ -145,19 +109,19 @@ const Networking = () => {
       <section className="marketing-cta">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-4xl font-bold text-white mb-6">
-            Ready to Upgrade Your Network?
+            {c.cta.title}
           </h2>
           <p className="text-xl text-white/80 mb-8">
-            Let our experts design a network solution perfect for your business
+            {c.cta.subtitle}
           </p>
-          <Button 
-            variant="default" 
-            size="lg" 
-            asChild 
+          <Button
+            variant="default"
+            size="lg"
+            asChild
             className="bg-accent hover:bg-accent-hover text-primary font-semibold px-10"
           >
-            <Link href="/contact">
-              Schedule Consultation <ArrowRight className="ml-2" />
+            <Link href={c.cta.buttonHref}>
+              {c.cta.buttonLabel} <ArrowRight className="ml-2" />
             </Link>
           </Button>
         </div>

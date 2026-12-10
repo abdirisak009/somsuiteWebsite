@@ -1,47 +1,25 @@
+"use client";
+
 import { Card } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Search, Calendar, User } from 'lucide-react';
+import { usePageContent } from '@/components/SiteContentProvider';
+import blogContent from '@/content/pages/blog';
 
 const Blog = () => {
-  const categories = ["All", "Networking", "Cloud", "Security", "Innovation"];
-  
-  const articles = [
-    {
-      title: "The Future of Cloud Computing in Enterprise",
-      excerpt: "Explore the latest trends in cloud computing and how they're transforming business operations.",
-      category: "Cloud",
-      date: "November 1, 2025",
-      author: "Tech Team",
-      image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&h=400&fit=crop"
-    },
-    {
-      title: "5 Essential Network Security Best Practices",
-      excerpt: "Learn how to protect your network infrastructure from modern cyber threats.",
-      category: "Security",
-      date: "October 28, 2025",
-      author: "Security Team",
-      image: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=800&h=400&fit=crop"
-    },
-    {
-      title: "AI and Automation: Transforming IT Operations",
-      excerpt: "Discover how AI is revolutionizing the way we manage IT infrastructure.",
-      category: "Innovation",
-      date: "October 25, 2025",
-      author: "Innovation Team",
-      image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&h=400&fit=crop"
-    },
-  ];
+  const c = usePageContent("blog", blogContent);
+  const defaultArticles = blogContent.articles;
 
   return (
     <div className="marketing-page">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="hero-stage max-w-7xl mx-auto px-4 pt-12 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
           <h1 className="text-4xl md:text-5xl font-bold mb-6">
-            Tech <span className="text-accent">Blog</span>
+            {c.hero.titleStart}<span className="text-accent">{c.hero.titleHighlight}</span>{c.hero.titleEnd}
           </h1>
           <p className="text-xl text-foreground-muted max-w-3xl mx-auto">
-            Insights, trends, and innovations in technology
+            {c.hero.subtitle}
           </p>
         </div>
 
@@ -51,17 +29,17 @@ const Blog = () => {
             <div className="flex-1 relative">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-foreground-muted" size={20} />
               <Input 
-                placeholder="Search articles..." 
+                placeholder={c.search.placeholder}
                 className="pl-10"
               />
             </div>
             <Button variant="default" className="bg-accent hover:bg-accent-hover">
-              Search
+              {c.search.buttonText}
             </Button>
           </div>
 
           <div className="flex flex-wrap gap-3">
-            {categories.map((category, index) => (
+            {c.categories.map((category, index) => (
               <Button 
                 key={index}
                 variant={index === 0 ? "default" : "outline"}
@@ -76,11 +54,11 @@ const Blog = () => {
 
         {/* Articles Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {articles.map((article, index) => (
+          {c.articles.map((article, index) => (
             <Card key={index} className="overflow-hidden hover:shadow-xl transition-all duration-300 hover:-translate-y-2 group">
               <div className="relative h-48 overflow-hidden">
                 <img 
-                  src={article.image} 
+                  src={article.coverImage || defaultArticles[index % defaultArticles.length].coverImage}
                   alt={article.title}
                   className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
                 />

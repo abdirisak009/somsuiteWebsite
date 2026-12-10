@@ -39,7 +39,7 @@ export default function DashboardLoginPage() {
           return;
         }
       } catch {
-        if (!cancelled) toast.error("Could not reach CMS API");
+        if (!cancelled) toast.error("Could not prepare workspace");
       } finally {
         if (!cancelled) setChecking(false);
       }
@@ -62,18 +62,6 @@ export default function DashboardLoginPage() {
       toast.success("Signed in");
       router.replace("/dashboard");
     } catch (err) {
-      if (err instanceof CmsApiError && err.status === 404) {
-        toast.error(
-          "CMS API not found (404). Is the Go server running? Restart `npm run dev` after .env changes, or set NEXT_PUBLIC_CMS_API_URL to your API (e.g. http://127.0.0.1:8081)."
-        );
-        return;
-      }
-      if (err instanceof CmsApiError && err.status === 503) {
-        toast.error(
-          "CMS login is off on the server. Set CMS_JWT_SECRET (and bootstrap user) in backend .env."
-        );
-        return;
-      }
       toast.error(
         err instanceof CmsApiError ? err.message : "Sign-in failed"
       );
@@ -272,7 +260,7 @@ export default function DashboardLoginPage() {
                 </Link>
               </Button>
               <p className="text-center text-[11px] leading-relaxed text-muted-foreground dark:text-zinc-600">
-                Protected session · JWT-secured CMS API
+                Demo session · local static data
               </p>
             </div>
           </div>

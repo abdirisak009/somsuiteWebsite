@@ -1,4 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Django
 .env
-*.exe
-/tmp/
-/bin/
+db.sqlite3
+db.sqlite3-journal
+/media/
+/staticfiles/
+local_settings.py
+
+# Tooling
+.pytest_cache/
+.coverage
+htmlcov/
+.ruff_cache/

@@ -13,7 +13,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <ThemeProvider defaultTheme="dark" storageKey="moral-tech-theme">
+      <ThemeProvider defaultTheme="light" storageKey="somsuite-theme">
         <DashboardThemeBridge />
         <TooltipProvider>
           {children}

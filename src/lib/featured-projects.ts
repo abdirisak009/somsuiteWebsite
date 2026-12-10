@@ -134,3 +134,26 @@ export const featuredProjects: FeaturedProject[] = [
     },
   },
 ];
+
+/**
+ * The built-in portfolio in the backend's project shape. Used only when the
+ * backend is unreachable, so the site never shows an empty portfolio.
+ * (The same list seeds the database: backend/apps/cms/migrations/0004.)
+ */
+export function fallbackPublicProjects(): import("@/lib/cms-api").Project[] {
+  return featuredProjects.map((p, i) => ({
+    id: `builtin-${i}`,
+    name: p.title,
+    description: p.description,
+    coverImage: "",
+    galleryImages: [],
+    tags: p.preview.chips,
+    categoryId: null,
+    projectLink: p.href,
+    badge: p.tag,
+    iconUrl: "",
+    displayType: "",
+    accentColor: p.preview.accent,
+    details: [{ label: "Website", value: p.domain }],
+  }));
+}

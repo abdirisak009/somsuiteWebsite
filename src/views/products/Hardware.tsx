@@ -1,57 +1,21 @@
+"use client";
+
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Server, Monitor, HardDrive, Wifi, Shield, Zap, CheckCircle, TrendingUp } from 'lucide-react';
 import Link from 'next/link';
+import { usePageContent } from '@/components/SiteContentProvider';
+import productsHardwareContent from '@/content/pages/products-hardware';
+
+const categoryIcons = [Server, Monitor, Wifi, HardDrive];
+const benefitIcons = [Shield, Zap, TrendingUp];
 
 const Hardware = () => {
-  const categories = [
-    {
-      icon: Server,
-      title: "Servers & Storage",
-      description: "Enterprise-grade servers and storage solutions for optimal performance and scalability",
-      features: ["Dell PowerEdge Servers", "HP ProLiant Systems", "NetApp Storage", "SAN & NAS Solutions"]
-    },
-    {
-      icon: Monitor,
-      title: "Workstations & PCs",
-      description: "High-performance workstations and desktop computers for business productivity",
-      features: ["Dell Precision", "HP Z Workstations", "Business Desktop PCs", "Gaming & CAD Systems"]
-    },
-    {
-      icon: Wifi,
-      title: "Network Equipment",
-      description: "Professional networking hardware for reliable and secure connectivity",
-      features: ["Cisco Switches & Routers", "Ubiquiti Access Points", "Firewalls", "Load Balancers"]
-    },
-    {
-      icon: HardDrive,
-      title: "Data Center Equipment",
-      description: "Complete data center infrastructure solutions for modern enterprises",
-      features: ["Rack Systems", "UPS & Power Distribution", "Cooling Solutions", "Cable Management"]
-    },
-  ];
+  const c = usePageContent('products-hardware', productsHardwareContent);
 
-  const brands = [
-    "Dell", "HP", "Cisco", "Lenovo", "Microsoft", "Intel", "AMD", "NetApp", "Ubiquiti", "APC"
-  ];
-
-  const benefits = [
-    {
-      icon: Shield,
-      title: "Warranty & Support",
-      description: "Comprehensive warranty coverage and technical support for all hardware"
-    },
-    {
-      icon: Zap,
-      title: "Quick Deployment",
-      description: "Fast installation and configuration to minimize downtime"
-    },
-    {
-      icon: TrendingUp,
-      title: "Scalable Solutions",
-      description: "Hardware that grows with your business needs"
-    },
-  ];
+  const categories = c.categories.items.map((item, i) => ({ ...item, icon: categoryIcons[i % categoryIcons.length] }));
+  const brands = c.brands.items;
+  const benefits = c.benefits.items.map((item, i) => ({ ...item, icon: benefitIcons[i % benefitIcons.length] }));
 
   return (
     <div className="marketing-page">
@@ -71,17 +35,17 @@ const Hardware = () => {
           <div className="text-center mb-12">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent/10 border border-accent/20 mb-6 animate-fade-in">
               <Server className="w-4 h-4 text-accent" />
-              <span className="text-sm font-medium text-accent">Enterprise Hardware</span>
+              <span className="text-sm font-medium text-accent">{c.hero.badge}</span>
             </div>
             <h1 className="text-5xl md:text-7xl font-bold mb-6 animate-fade-in">
-              Hardware <span className="text-gradient">Solutions</span>
+              {c.hero.titleStart} <span className="text-gradient">{c.hero.titleHighlight}</span>
             </h1>
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto mb-8 animate-fade-in" style={{ animationDelay: '0.1s' }}>
-              Premium business hardware from leading manufacturers. Built for performance, reliability, and growth.
+              {c.hero.subtitle}
             </p>
-            <Link href="/contact">
+            <Link href={c.hero.ctaHref}>
               <Button variant="hero" size="lg" className="animate-fade-in" style={{ animationDelay: '0.2s' }}>
-                Request Quote
+                {c.hero.ctaLabel}
               </Button>
             </Link>
           </div>
@@ -93,10 +57,10 @@ const Hardware = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-bold mb-4">
-              Product <span className="text-gradient">Categories</span>
+              {c.categories.titleStart} <span className="text-gradient">{c.categories.titleHighlight}</span>
             </h2>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-              Comprehensive hardware solutions for every business need
+              {c.categories.subtitle}
             </p>
           </div>
 
@@ -127,10 +91,10 @@ const Hardware = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-bold mb-4">
-              Trusted <span className="text-gradient">Brands</span>
+              {c.brands.titleStart} <span className="text-gradient">{c.brands.titleHighlight}</span>
             </h2>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-              We partner with industry-leading manufacturers
+              {c.brands.subtitle}
             </p>
           </div>
 
@@ -149,7 +113,7 @@ const Hardware = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-bold mb-4">
-              Why Choose <span className="text-gradient">Our Hardware?</span>
+              {c.benefits.titleStart} <span className="text-gradient">{c.benefits.titleHighlight}</span>
             </h2>
           </div>
 
@@ -174,14 +138,14 @@ const Hardware = () => {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
           <Server className="w-16 h-16 text-accent mx-auto mb-6 animate-float" />
           <h2 className="text-4xl md:text-5xl font-bold mb-6">
-            Ready to Upgrade Your <span className="text-gradient">Hardware?</span>
+            {c.cta.titleStart} <span className="text-gradient">{c.cta.titleHighlight}</span>
           </h2>
           <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
-            Get a customized quote for your business hardware needs
+            {c.cta.description}
           </p>
-          <Link href="/contact">
+          <Link href={c.cta.buttonHref}>
             <Button variant="hero" size="lg">
-              Contact Sales Team
+              {c.cta.buttonLabel}
             </Button>
           </Link>
         </div>

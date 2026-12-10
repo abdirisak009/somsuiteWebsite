@@ -126,10 +126,10 @@ export default function DashboardOverviewPage() {
           className="rounded-2xl border-destructive/50"
         >
           <AlertCircle className="h-4 w-4" />
-          <AlertTitle>API error</AlertTitle>
+          <AlertTitle>Data error</AlertTitle>
           <AlertDescription>
-            {(err as Error).message}. Is the backend running and CORS allowing
-            this origin?
+            {(err as Error).message}. The local static data store returned an
+            error.
           </AlertDescription>
         </Alert>
       )}

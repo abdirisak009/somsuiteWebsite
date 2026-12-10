@@ -13,161 +13,32 @@ import {
   Layers,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { usePageContent } from "@/components/SiteContentProvider";
+import homeContent from "@/content/pages/home";
 
-const navItems = [
-  { id: "dashboard", label: "Dashboard", icon: LayoutDashboard },
-  { id: "sales", label: "Sales & POS", icon: CreditCard },
-  { id: "inventory", label: "Inventory", icon: Database },
-  { id: "finance", label: "Finance", icon: Wallet },
-  { id: "crm", label: "CRM & Sales", icon: Handshake },
-  { id: "mfg", label: "Manufacturing", icon: Factory },
-  { id: "reports", label: "Reports", icon: BarChart3 },
-] as const;
-
-const moduleChips = [
-  "Purchasing",
-  "Web Portal",
-  "CRM & Sales",
-  "Manufacturing",
-  "Distribution",
-  "Finance",
-  "Dashboards",
-  "Projects",
-  "Accounting",
-  "POS",
-  "Billing",
-  "Inventory",
-  "CRM",
-  "HRM",
-];
-
-const views: Record<
-  string,
-  {
-    context: string;
-    kpis: { label: string; value: string; delta: string; up: boolean }[];
-    bars: number[];
-    rows: { sku: string; qty: string }[];
-  }
-> = {
-  dashboard: {
-    context: "Operations overview",
-    kpis: [
-      { label: "Today's sales", value: "$24,680", delta: "+12.4%", up: true },
-      { label: "Stock on hand", value: "18,420", delta: "98% accuracy", up: true },
-      { label: "Open orders", value: "142", delta: "8 due today", up: false },
-    ],
-    bars: [42, 58, 48, 72, 65, 88, 76, 92, 84, 95, 78, 100],
-    rows: [
-      { sku: "#100 Trays", qty: "712 case" },
-      { sku: "BBQ Sauce", qty: "3,508 case" },
-      { sku: "1 Oz Cups", qty: "3,006 case" },
-    ],
-  },
-  sales: {
-    context: "Sales & POS",
-    kpis: [
-      { label: "POS revenue", value: "$8,240", delta: "+6.2%", up: true },
-      { label: "Transactions", value: "386", delta: "vs yesterday", up: true },
-      { label: "Returns", value: "12", delta: "-3", up: true },
-    ],
-    bars: [35, 52, 61, 55, 70, 68, 82, 74, 90, 86, 94, 98],
-    rows: [
-      { sku: "Lane 1 · Card", qty: "$4.1k" },
-      { sku: "Lane 2 · Cash", qty: "$2.8k" },
-      { sku: "Online orders", qty: "94" },
-    ],
-  },
-  inventory: {
-    context: "Inventory control",
-    kpis: [
-      { label: "SKUs active", value: "2,840", delta: "+24 new", up: true },
-      { label: "Low stock", value: "18", delta: "reorder now", up: false },
-      { label: "Transfers", value: "56", delta: "in transit", up: true },
-    ],
-    bars: [50, 45, 62, 58, 71, 69, 75, 80, 77, 85, 82, 88],
-    rows: [
-      { sku: "Warehouse A", qty: "12.4k units" },
-      { sku: "Warehouse B", qty: "5.9k units" },
-      { sku: "Lot #8842", qty: "exp 14d" },
-    ],
-  },
-  finance: {
-    context: "Finance & GL",
-    kpis: [
-      { label: "Cash position", value: "$1.2M", delta: "+4.1%", up: true },
-      { label: "AP due", value: "$84k", delta: "7 vendors", up: false },
-      { label: "AR collected", value: "$210k", delta: "this week", up: true },
-    ],
-    bars: [38, 44, 52, 60, 58, 66, 72, 70, 78, 85, 90, 96],
-    rows: [
-      { sku: "GL · Revenue", qty: "posted" },
-      { sku: "Budget Q2", qty: "on track" },
-      { sku: "Tax prep", qty: "scheduled" },
-    ],
-  },
-  crm: {
-    context: "CRM pipeline",
-    kpis: [
-      { label: "Open deals", value: "47", delta: "$1.8M", up: true },
-      { label: "Win rate", value: "34%", delta: "+2 pts", up: true },
-      { label: "Follow-ups", value: "23", delta: "due today", up: false },
-    ],
-    bars: [30, 40, 55, 50, 68, 72, 65, 88, 82, 91, 87, 93],
-    rows: [
-      { sku: "Acme Corp", qty: "proposal" },
-      { sku: "Northline", qty: "negotiation" },
-      { sku: "Summit LLC", qty: "qualified" },
-    ],
-  },
-  mfg: {
-    context: "Manufacturing",
-    kpis: [
-      { label: "Work orders", value: "28", delta: "6 active", up: true },
-      { label: "Yield", value: "96.2%", delta: "+0.4%", up: true },
-      { label: "Downtime", value: "1.2h", delta: "today", up: true },
-    ],
-    bars: [45, 48, 52, 58, 62, 70, 74, 76, 80, 86, 88, 92],
-    rows: [
-      { sku: "WO-1042", qty: "in progress" },
-      { sku: "BOM · Assembly", qty: "verified" },
-      { sku: "QC batch", qty: "passed" },
-    ],
-  },
-  reports: {
-    context: "Analytics & BI",
-    kpis: [
-      { label: "Dashboards", value: "12", delta: "live", up: true },
-      { label: "Exports", value: "84", delta: "this month", up: true },
-      { label: "Alerts", value: "3", delta: "configured", up: false },
-    ],
-    bars: [55, 60, 58, 75, 78, 82, 88, 85, 92, 96, 94, 100],
-    rows: [
-      { sku: "Sales velocity", qty: "12 wk" },
-      { sku: "Margin report", qty: "ready" },
-      { sku: "Exec summary", qty: "scheduled" },
-    ],
-  },
-};
+const navIcons = [LayoutDashboard, CreditCard, Database, Wallet, Handshake, Factory, BarChart3];
 
 export function HomeErpDashboardPreview() {
-  const [activeId, setActiveId] = useState<string>("dashboard");
+  const { erpPreview: ep } = usePageContent("home", homeContent);
+  const viewCount = ep.views.length;
+  const [activeIndex, setActiveIndex] = useState(0);
 
   useEffect(() => {
-    const ids = navItems.map((n) => n.id);
+    if (viewCount < 2) return;
     let i = 0;
     const tick = () => {
-      i = (i + 1) % ids.length;
-      setActiveId(ids[i]!);
+      i = (i + 1) % viewCount;
+      setActiveIndex(i);
     };
     const t = setInterval(tick, 3200);
     return () => clearInterval(t);
-  }, []);
+  }, [viewCount]);
 
-  const view = views[activeId] ?? views.dashboard;
+  const activeId = String(activeIndex);
+  const view = ep.views[activeIndex] ?? ep.views[0] ?? homeContent.erpPreview.views[0]!;
 
   return (
-    <div className="erp-preview-root relative mx-auto w-full max-w-[520px]">
+    <div className="erp-preview-root relative mx-auto w-full">
       <div
         className="pointer-events-none absolute -inset-4 rounded-3xl bg-[#78d655]/10 blur-2xl"
         aria-hidden
@@ -182,15 +53,16 @@ export function HomeErpDashboardPreview() {
                 <Layers className="h-3.5 w-3.5 text-[#78d655]" />
               </div>
               <span className="text-[10px] font-bold uppercase tracking-wider text-white/90 sm:text-[11px]">
-                AsuiteERP
+                {ep.brandLabel}
               </span>
             </div>
             <nav className="flex flex-1 flex-col gap-0.5" aria-label="ERP modules">
-              {navItems.map(({ id, label, icon: Icon }) => {
-                const active = activeId === id;
+              {ep.views.map(({ navLabel: label }, i) => {
+                const Icon = navIcons[i % navIcons.length]!;
+                const active = activeIndex === i;
                 return (
                   <div
-                    key={id}
+                    key={`${i}-${label}`}
                     className={cn(
                       "flex items-center gap-2 rounded-lg px-2 py-1.5 text-[9px] font-medium transition-all duration-500 sm:text-[10px]",
                       active
@@ -211,7 +83,7 @@ export function HomeErpDashboardPreview() {
             <div className="mb-3 flex items-start justify-between gap-2">
               <div className="min-w-0">
                 <p className="text-[9px] font-semibold uppercase tracking-[0.14em] text-white/40">
-                  Operations
+                  {ep.sectionLabel}
                 </p>
                 <p
                   key={activeId}
@@ -221,7 +93,7 @@ export function HomeErpDashboardPreview() {
                 </p>
               </div>
               <span className="erp-live-badge shrink-0 rounded-full border border-[#78d655]/40 bg-[#78d655]/10 px-2 py-0.5 text-[8px] font-semibold uppercase tracking-wider text-[#78d655] sm:text-[9px]">
-                Live sync
+                {ep.liveBadgeLabel}
               </span>
             </div>
 
@@ -229,9 +101,9 @@ export function HomeErpDashboardPreview() {
               key={`kpis-${activeId}`}
               className="erp-context-fade mb-3 grid grid-cols-3 gap-1.5 sm:gap-2"
             >
-              {view.kpis.map((kpi) => (
+              {view.kpis.map((kpi, i) => (
                 <div
-                  key={kpi.label}
+                  key={`${i}-${kpi.label}`}
                   className="rounded-lg border border-white/[0.06] bg-[#1a221c] px-2 py-2 sm:px-2.5 sm:py-2.5"
                 >
                   <p className="text-[8px] text-white/45 sm:text-[9px]">{kpi.label}</p>
@@ -254,9 +126,9 @@ export function HomeErpDashboardPreview() {
             <div className="flex flex-1 flex-col rounded-lg border border-white/[0.06] bg-[#1a221c]/80 p-2.5 sm:p-3">
               <div className="mb-2 flex items-center justify-between">
                 <span className="text-[9px] font-medium text-white/50 sm:text-[10px]">
-                  Sales velocity (12 wk)
+                  {ep.chartTitle}
                 </span>
-                <span className="text-[9px] font-semibold text-[#78d655]">+18.2% YoY</span>
+                <span className="text-[9px] font-semibold text-[#78d655]">{ep.chartDelta}</span>
               </div>
               <div className="mb-3 flex h-[72px] items-end justify-between gap-1 sm:h-[84px]">
                 {view.bars.map((h, i) => (
@@ -271,13 +143,13 @@ export function HomeErpDashboardPreview() {
                 ))}
               </div>
               <ul className="space-y-1 border-t border-white/[0.06] pt-2">
-                {view.rows.map((row) => (
+                {view.rows.map((row, i) => (
                   <li
-                    key={row.sku}
+                    key={`${i}-${row.name}`}
                     className="flex justify-between text-[9px] sm:text-[10px]"
                   >
-                    <span className="text-white/55">{row.sku}</span>
-                    <span className="font-medium text-white/80">{row.qty}</span>
+                    <span className="text-white/55">{row.name}</span>
+                    <span className="font-medium text-white/80">{row.value}</span>
                   </li>
                 ))}
               </ul>
@@ -288,7 +160,7 @@ export function HomeErpDashboardPreview() {
         {/* Module marquee */}
         <div className="border-t border-white/[0.06] bg-[#0a0e0c] py-2">
           <div className="erp-module-marquee flex w-max gap-2 px-3">
-            {[...moduleChips, ...moduleChips].map((name, i) => (
+            {[...ep.moduleChips, ...ep.moduleChips].map((name, i) => (
               <span
                 key={`${name}-${i}`}
                 className="shrink-0 rounded-md border border-[#78d655]/15 bg-[#78d655]/5 px-2 py-0.5 text-[8px] font-medium text-[#78d655]/90 sm:text-[9px]"

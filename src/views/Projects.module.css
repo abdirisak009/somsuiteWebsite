@@ -1,0 +1,191 @@
+/* /projects page shell (hero + CTA). The gallery styles itself. */
+
+.page {
+  --green: #78d655;
+  --ink: #eef3ee;
+  --ink-soft: rgb(238 243 238 / 0.7);
+  --ink-faint: rgb(238 243 238 / 0.5);
+  --rule: rgb(238 243 238 / 0.12);
+  --bg: #25362c;
+
+  background: var(--bg);
+  color: var(--ink);
+}
+
+:global(html.light) .page {
+  --green: #3f8f24;
+  --ink: #1f2e25;
+  --ink-soft: #40564a;
+  --ink-faint: #75877b;
+  --rule: rgb(31 46 37 / 0.13);
+  --bg: hsl(var(--background));
+}
+
+.hero,
+.body,
+.cta {
+  margin: 0 auto;
+  max-width: 80rem;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .hero,
+  .body,
+  .cta {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+.hero {
+  padding-top: calc(var(--site-header-h, 72px) + 4rem);
+  padding-bottom: 4rem;
+}
+
+.badge {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--green);
+}
+
+.heroGrid {
+  margin-top: 1.25rem;
+  display: grid;
+  gap: 2rem;
+}
+
+@media (min-width: 1024px) {
+  .heroGrid {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+    align-items: end;
+    gap: 4rem;
+  }
+}
+
+.title {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: clamp(3rem, 8.5vw, 7rem);
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+}
+
+.titleAccent {
+  color: var(--green);
+}
+
+.heroAside {
+  border-top: 1px solid var(--rule);
+  padding-top: 1.25rem;
+}
+
+.count {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  font-size: 1.0625rem;
+  color: var(--ink-soft);
+}
+
+.countNumber {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: 3.5rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.subtitle {
+  margin-top: 1rem;
+  max-width: 28rem;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+.body {
+  padding-bottom: 7rem;
+}
+
+.cta {
+  border-top: 1px solid var(--rule);
+  padding-top: 6rem;
+  padding-bottom: 7rem;
+}
+
+.ctaTitle {
+  max-width: 44rem;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: clamp(2.25rem, 5vw, 4rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.ctaText {
+  margin-top: 1.25rem;
+  max-width: 34rem;
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+.ctaActions {
+  margin-top: 2.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.primary,
+.secondary {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 0.75rem;
+  padding: 0 1.5rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s;
+}
+
+.primary {
+  background: #78d655;
+  color: #1f2e25;
+}
+
+.primary:hover {
+  background: #c9f2b5;
+}
+
+:global(html.light) .primary {
+  background: #1f2e25;
+  color: #eef3ee;
+}
+
+:global(html.light) .primary:hover {
+  background: #25362c;
+}
+
+.secondary {
+  border: 1px solid var(--rule);
+}
+
+.secondary:hover {
+  border-color: var(--green);
+}
+
+.primary:focus-visible,
+.secondary:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}

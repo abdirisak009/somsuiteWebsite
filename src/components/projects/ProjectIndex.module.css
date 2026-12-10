@@ -1,0 +1,320 @@
+/*
+ * Portfolio work index. Theme tokens follow the page (dark base, html.light overrides).
+ * Each row/frame receives --accent (the project's colour) inline.
+ */
+
+.index {
+  --green: #78d655;
+  --ink: #eef3ee;
+  --ink-soft: rgb(238 243 238 / 0.68);
+  --ink-faint: rgb(238 243 238 / 0.45);
+  --rule: rgb(238 243 238 / 0.12);
+  --frame: #1b2820;
+  --frame-bar: #223329;
+
+  display: grid;
+  gap: 3rem;
+  color: var(--ink);
+}
+
+:global(html.light) .index {
+  --green: #3f8f24;
+  --ink: #1f2e25;
+  --ink-soft: #40564a;
+  --ink-faint: #75877b;
+  --rule: rgb(31 46 37 / 0.12);
+  --frame: #ffffff;
+  --frame-bar: #eef3ee;
+}
+
+@media (min-width: 1024px) {
+  .index {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 4rem;
+  }
+}
+
+/* ——— Rows ——— */
+
+.rows {
+  border-top: 1px solid var(--rule);
+}
+
+.rows > li {
+  border-bottom: 1px solid var(--rule);
+}
+
+.row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 1rem;
+  row-gap: 0.4rem;
+  padding: 1.35rem 0.25rem 1.35rem 1.25rem;
+  outline: none;
+}
+
+/* Accent bar: the project's own colour, grown on the active row. */
+.row::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 1.35rem;
+  bottom: 1.35rem;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--accent);
+  transform: scaleY(0.35);
+  opacity: 0.55;
+  transition:
+    transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0.3s;
+}
+
+.rowActive::before {
+  transform: none;
+  opacity: 1;
+}
+
+.row:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: -2px;
+  border-radius: 0.5rem;
+}
+
+.rowMain {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 1rem;
+  row-gap: 0.15rem;
+}
+
+.name {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: clamp(1.5rem, 3.2vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  transition: color 0.25s;
+}
+
+.rowActive .name {
+  color: var(--green);
+}
+
+.meta {
+  font-size: 0.9375rem;
+  color: var(--ink-faint);
+}
+
+.rowDesc {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  max-width: 36rem;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.site {
+  display: none;
+  font-size: 0.9375rem;
+  color: var(--ink-faint);
+}
+
+.arrow {
+  grid-column: 2;
+  grid-row: 1;
+  width: 1.5rem;
+  height: 1.5rem;
+  color: var(--ink-faint);
+  transition:
+    color 0.25s,
+    transform 0.25s;
+}
+
+.rowActive .arrow {
+  color: var(--green);
+  transform: translate(2px, -2px);
+}
+
+@media (min-width: 1024px) {
+  .row {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    padding: 1.6rem 0.25rem 1.6rem 1.5rem;
+  }
+  .row::before {
+    top: 1.6rem;
+    bottom: 1.6rem;
+  }
+  /* The preview column carries the description on desktop. */
+  .rowDesc {
+    display: none;
+  }
+  .site {
+    display: block;
+  }
+  .arrow {
+    grid-column: 3;
+  }
+}
+
+/* ——— Preview ——— */
+
+.previewCol {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .previewCol {
+    display: block;
+  }
+}
+
+.sticky {
+  position: sticky;
+  top: calc(var(--site-header-h, 72px) + 2rem);
+}
+
+.frame {
+  overflow: hidden;
+  border-radius: 1rem;
+  border: 1px solid var(--rule);
+  background: var(--frame);
+  box-shadow:
+    0 30px 60px -30px rgb(0 0 0 / 0.45),
+    0 0 0 6px color-mix(in srgb, var(--accent) 10%, transparent);
+  animation: swap 0.35s ease-out;
+}
+
+:global(html.light) .frame {
+  box-shadow:
+    0 30px 60px -34px rgb(31 46 37 / 0.35),
+    0 0 0 6px color-mix(in srgb, var(--accent) 14%, transparent);
+}
+
+@keyframes swap {
+  from {
+    opacity: 0.4;
+    transform: translateY(6px);
+  }
+}
+
+.frameBar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border-bottom: 1px solid var(--rule);
+  background: var(--frame-bar);
+  padding: 0.65rem 0.9rem;
+}
+
+.dots {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.dots span {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--rule);
+}
+
+.address {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  border-radius: 0.4rem;
+  background: var(--frame);
+  padding: 0.25rem 0.7rem;
+  font-size: 0.8125rem;
+  color: var(--ink-faint);
+}
+
+.screen {
+  aspect-ratio: 16 / 10;
+}
+
+.cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* No cover uploaded yet: a poster in the project's colour. */
+.poster {
+  position: relative;
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 1rem;
+  overflow: hidden;
+  padding: 2rem;
+  background:
+    radial-gradient(circle at 85% 15%, color-mix(in srgb, var(--accent) 55%, transparent), transparent 55%),
+    linear-gradient(160deg, color-mix(in srgb, var(--accent) 22%, #1f2e25), #141d17);
+  color: #fff;
+}
+
+.posterName {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: clamp(2rem, 3.4vw, 3rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.chips span {
+  border-radius: 999px;
+  border: 1px solid rgb(255 255 255 / 0.25);
+  background: rgb(255 255 255 / 0.08);
+  padding: 0.2rem 0.65rem;
+  font-size: 0.8125rem;
+  color: rgb(255 255 255 / 0.85);
+}
+
+.previewText {
+  margin-top: 1.5rem;
+  animation: swap 0.35s ease-out;
+}
+
+.previewDesc {
+  max-width: 32rem;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+.previewLink {
+  margin-top: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--green);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frame,
+  .previewText {
+    animation: none;
+  }
+  .row::before,
+  .arrow,
+  .name {
+    transition: none;
+  }
+}

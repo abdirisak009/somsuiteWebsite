@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { GeistSans } from "geist/font/sans";
 import { Providers } from "./providers";
 import { ConditionalLayout } from "@/components/ConditionalLayout";
+import { SiteContentProvider } from "@/components/SiteContentProvider";
+import { fetchAllSiteContent } from "@/lib/site-content";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -17,22 +19,29 @@ export const metadata: Metadata = {
 const themeInitScript = `
 (function () {
   try {
-    var t = localStorage.getItem('moral-tech-theme');
+    var t = localStorage.getItem('somsuite-theme');
+    var dark =
+      t === 'dark' ||
+      (t === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
     document.documentElement.classList.remove('light', 'dark');
-    document.documentElement.classList.add(t === 'light' ? 'light' : 'dark');
+    document.documentElement.classList.add(dark ? 'dark' : 'light');
+    document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
   } catch (e) {
-    document.documentElement.classList.add('dark');
+    document.documentElement.classList.add('light');
+    document.documentElement.style.colorScheme = 'light';
   }
 })();
 `;
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const siteContent = await fetchAllSiteContent();
+
   return (
-    <html lang="en" className="dark" style={{ colorScheme: "dark" }} suppressHydrationWarning>
+    <html lang="en" className="light" style={{ colorScheme: "light" }} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
@@ -41,7 +50,9 @@ export default function RootLayout({
         suppressHydrationWarning
       >
         <Providers>
-          <ConditionalLayout>{children}</ConditionalLayout>
+          <SiteContentProvider content={siteContent}>
+            <ConditionalLayout>{children}</ConditionalLayout>
+          </SiteContentProvider>
         </Providers>
       </body>
     </html>

@@ -8,7 +8,9 @@ This project has been **migrated from Vite + React Router to Next.js (App Router
 - **Build:** `npm run build`
 - **Start (production):** `npm run start`
 
-This is a **frontend-only** Next.js site. No backend or database is connected.
+The frontend ships with a static in-browser data layer, so it runs on its own.
+A Django + PostgreSQL API (dashboard CMS + client portal) lives in [`backend/`](backend/README.md)
+and can be connected through `NEXT_PUBLIC_CMS_API_URL` / `NEXT_PUBLIC_API_BASE_URL`.
 
 ## Key routes
 

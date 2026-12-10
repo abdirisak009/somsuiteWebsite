@@ -6,7 +6,7 @@ import { ThemeProvider } from './components/ThemeProvider'
 
 createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
-    <ThemeProvider defaultTheme="dark" storageKey="moral-tech-theme">
+    <ThemeProvider defaultTheme="light" storageKey="somsuite-theme">
       <App />
     </ThemeProvider>
   </React.StrictMode>

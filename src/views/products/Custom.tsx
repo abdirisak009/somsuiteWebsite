@@ -1,67 +1,21 @@
+"use client";
+
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Code, Smartphone, Globe, Database, Zap, Users, CheckCircle, Rocket } from 'lucide-react';
 import Link from 'next/link';
+import { usePageContent } from '@/components/SiteContentProvider';
+import productsCustomContent from '@/content/pages/products-custom';
+
+const serviceIcons = [Globe, Smartphone, Database, Code];
+const processIcons = [Users, Code, Zap, Rocket];
 
 const Custom = () => {
-  const services = [
-    {
-      icon: Globe,
-      title: "Web Applications",
-      description: "Custom web platforms built with modern frameworks and technologies",
-      features: ["Responsive Design", "Cloud-Native Architecture", "API Integration", "Admin Dashboards"]
-    },
-    {
-      icon: Smartphone,
-      title: "Mobile Apps",
-      description: "Native and cross-platform mobile applications for iOS and Android",
-      features: ["Native Development", "React Native", "Flutter Apps", "App Store Deployment"]
-    },
-    {
-      icon: Database,
-      title: "Enterprise Software",
-      description: "Large-scale business applications tailored to your workflows",
-      features: ["CRM Systems", "ERP Solutions", "Workflow Automation", "Data Analytics"]
-    },
-    {
-      icon: Code,
-      title: "API Development",
-      description: "Robust APIs and microservices for system integration",
-      features: ["RESTful APIs", "GraphQL", "Real-time Services", "Third-party Integration"]
-    },
-  ];
+  const c = usePageContent('products-custom', productsCustomContent);
 
-  const process = [
-    {
-      number: "01",
-      title: "Discovery & Planning",
-      description: "Understanding your requirements and defining project scope",
-      icon: Users
-    },
-    {
-      number: "02",
-      title: "Design & Prototyping",
-      description: "Creating wireframes and interactive prototypes for approval",
-      icon: Code
-    },
-    {
-      number: "03",
-      title: "Development",
-      description: "Agile development with regular updates and testing",
-      icon: Zap
-    },
-    {
-      number: "04",
-      title: "Deployment & Support",
-      description: "Launch and ongoing maintenance with dedicated support",
-      icon: Rocket
-    },
-  ];
-
-  const technologies = [
-    "React", "Node.js", "Python", "Flutter", "React Native", "PostgreSQL",
-    "MongoDB", "AWS", "Azure", "Docker", "Kubernetes", "TypeScript"
-  ];
+  const services = c.services.items.map((item, i) => ({ ...item, icon: serviceIcons[i % serviceIcons.length] }));
+  const process = c.process.steps.map((item, i) => ({ ...item, icon: processIcons[i % processIcons.length] }));
+  const technologies = c.technologies.items;
 
   return (
     <div className="marketing-page">
@@ -81,17 +35,17 @@ const Custom = () => {
           <div className="text-center mb-12">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent/10 border border-accent/20 mb-6 animate-fade-in">
               <Code className="w-4 h-4 text-accent" />
-              <span className="text-sm font-medium text-accent">Tailored Solutions</span>
+              <span className="text-sm font-medium text-accent">{c.hero.badge}</span>
             </div>
             <h1 className="text-5xl md:text-7xl font-bold mb-6 animate-fade-in">
-              Custom <span className="text-gradient">Applications</span>
+              {c.hero.titleStart} <span className="text-gradient">{c.hero.titleHighlight}</span>
             </h1>
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto mb-8 animate-fade-in" style={{ animationDelay: '0.1s' }}>
-              Bespoke software solutions designed specifically for your business needs. From web apps to mobile platforms.
+              {c.hero.subtitle}
             </p>
-            <Link href="/contact">
+            <Link href={c.hero.ctaHref}>
               <Button variant="hero" size="lg" className="animate-fade-in" style={{ animationDelay: '0.2s' }}>
-                Start Your Project
+                {c.hero.ctaLabel}
               </Button>
             </Link>
           </div>
@@ -103,10 +57,10 @@ const Custom = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-bold mb-4">
-              Development <span className="text-gradient">Services</span>
+              {c.services.titleStart} <span className="text-gradient">{c.services.titleHighlight}</span>
             </h2>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-              Full-stack development services for all platforms
+              {c.services.subtitle}
             </p>
           </div>
 
@@ -137,10 +91,10 @@ const Custom = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-bold mb-4">
-              Our <span className="text-gradient">Process</span>
+              {c.process.titleStart} <span className="text-gradient">{c.process.titleHighlight}</span>
             </h2>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-              Proven methodology for successful project delivery
+              {c.process.subtitle}
             </p>
           </div>
 
@@ -164,10 +118,10 @@ const Custom = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-bold mb-4">
-              Technology <span className="text-gradient">Stack</span>
+              {c.technologies.titleStart} <span className="text-gradient">{c.technologies.titleHighlight}</span>
             </h2>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-              Modern tools and frameworks we use
+              {c.technologies.subtitle}
             </p>
           </div>
 
@@ -188,14 +142,14 @@ const Custom = () => {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
           <Rocket className="w-16 h-16 text-accent mx-auto mb-6 animate-float" />
           <h2 className="text-4xl md:text-5xl font-bold mb-6">
-            Let's Build Something <span className="text-gradient">Amazing</span>
+            {c.cta.titleStart} <span className="text-gradient">{c.cta.titleHighlight}</span>
           </h2>
           <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
-            Turn your vision into reality with our custom development services
+            {c.cta.description}
           </p>
-          <Link href="/contact">
+          <Link href={c.cta.buttonHref}>
             <Button variant="hero" size="lg">
-              Discuss Your Project
+              {c.cta.buttonLabel}
             </Button>
           </Link>
         </div>
