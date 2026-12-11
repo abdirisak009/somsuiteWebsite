@@ -1,0 +1,735 @@
+/*
+ * AsuiteERP dashboard on the "What is Somsuite?" band (dark in both themes).
+ * Series colours: lime #78d655 for the main figure, a muted green for the
+ * second; both carry a legend, and every bar shows its value on hover.
+ */
+
+.app {
+  --lime: #78d655;
+  --lime-soft: rgb(120 214 85 / 0.14);
+  --muted-series: #4f6b58;
+  --ink: #eef3ee;
+  --ink-soft: rgb(238 243 238 / 0.7);
+  --ink-faint: rgb(238 243 238 / 0.48);
+  --line: rgb(238 243 238 / 0.1);
+  --surface: #1a261f;
+  --raised: #22332a;
+  --warn: #f0b955;
+  --late: #f08a6c;
+
+  overflow: hidden;
+  border-radius: 1.25rem;
+  border: 1px solid rgb(120 214 85 / 0.22);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 40px 80px -40px rgb(0 0 0 / 0.7);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ——— Title bar ——— */
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  border-bottom: 1px solid var(--line);
+  padding: 0.75rem 1rem;
+}
+
+.logo {
+  display: grid;
+  width: 1.75rem;
+  height: 1.75rem;
+  place-items: center;
+  border-radius: 0.5rem;
+  background: var(--lime);
+  color: #1f2e25;
+}
+
+.logo svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.title {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.note {
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  padding: 0.1rem 0.55rem;
+  font-size: 0.75rem;
+  color: var(--ink-faint);
+}
+
+.live {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--lime);
+}
+
+.live i {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--lime);
+  box-shadow: 0 0 0 0 rgb(120 214 85 / 0.6);
+  animation: beat 2s ease-out infinite;
+}
+
+@keyframes beat {
+  70% {
+    box-shadow: 0 0 0 7px rgb(120 214 85 / 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgb(120 214 85 / 0);
+  }
+}
+
+/* ——— Menu + view ——— */
+
+.body {
+  display: grid;
+}
+
+@media (min-width: 640px) {
+  .body {
+    grid-template-columns: 11.5rem minmax(0, 1fr);
+    height: 35rem;
+  }
+}
+
+.menu {
+  display: flex;
+  gap: 0.25rem;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--line);
+  padding: 0.6rem;
+  scrollbar-width: none;
+}
+
+.menu::-webkit-scrollbar {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .menu {
+    flex-direction: column;
+    overflow: visible;
+    border-bottom: 0;
+    border-right: 1px solid var(--line);
+    padding: 0.7rem;
+  }
+}
+
+.item {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.6rem;
+  overflow: hidden;
+  border-radius: 0.6rem;
+  padding: 0.55rem 0.7rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--ink-faint);
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+
+.item svg {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+}
+
+.item:hover {
+  color: var(--ink);
+  background: rgb(238 243 238 / 0.04);
+}
+
+.itemOn,
+.itemOn:hover {
+  background: var(--lime-soft);
+  color: var(--ink);
+}
+
+.itemOn svg {
+  color: var(--lime);
+}
+
+.item:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: -2px;
+}
+
+.timer {
+  position: absolute;
+  left: 0.7rem;
+  right: 0.7rem;
+  bottom: 0.2rem;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--lime);
+  transform-origin: left;
+}
+
+.timerRun {
+  transform: scaleX(0);
+  animation: fill var(--cycle) linear forwards;
+}
+
+@keyframes fill {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.view {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.7rem;
+  overflow: hidden;
+  padding: 1.1rem;
+  animation: enter 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (min-width: 640px) {
+  .view {
+    padding: 1.1rem 1.4rem 1rem;
+  }
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.viewTitle {
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* ——— Blocks ——— */
+
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.kpi {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.2rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--line);
+  background: var(--raised);
+  padding: 0.7rem 0.8rem;
+}
+
+.kpiLabel {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.75rem;
+  color: var(--ink-faint);
+}
+
+.kpiValue {
+  font-size: clamp(0.95rem, 1.5vw, 1.2rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.delta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--lime);
+}
+
+.delta svg {
+  width: 0.8rem;
+  height: 0.8rem;
+}
+
+/* Lower expenses growth is good news too: keep it calm, not red. */
+.deltaDown {
+  color: var(--ink-soft);
+}
+
+.card {
+  border-radius: 0.85rem;
+  border: 1px solid var(--line);
+  background: var(--raised);
+  padding: 0.8rem 0.9rem 0.9rem;
+}
+
+.cardHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.7rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.cardAside {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 500;
+  color: var(--ink-faint);
+}
+
+.legend i {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 2px;
+}
+
+.legend i + * {
+  margin-right: 0.4rem;
+}
+
+.swatchA {
+  background: var(--lime);
+}
+
+.swatchB {
+  margin-left: 0.5rem;
+  background: var(--muted-series);
+}
+
+/* Columns */
+
+.columns {
+  display: flex;
+  height: 8rem;
+  align-items: stretch;
+  gap: 0.45rem;
+  border-bottom: 1px solid var(--line);
+  background-image: linear-gradient(var(--line) 1px, transparent 1px);
+  background-size: 100% 25%;
+}
+
+.colGroup {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.colBars {
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 2px;
+}
+
+.colA,
+.colB {
+  position: relative;
+  width: min(100%, 1.1rem);
+  border-radius: 4px 4px 0 0;
+  transform-origin: bottom;
+  animation: grow 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  animation-delay: calc(var(--i) * 45ms + 80ms);
+}
+
+.colA {
+  background: var(--lime);
+}
+
+.colB {
+  background: var(--muted-series);
+}
+
+@keyframes grow {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+/* Value on hover, kept as text in the text colour. */
+.colA:hover::after,
+.colB:hover::after {
+  content: attr(data-tip);
+  position: absolute;
+  z-index: 2;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  translate: -50% 0;
+  white-space: nowrap;
+  border-radius: 0.4rem;
+  background: #0f1712;
+  padding: 0.2rem 0.45rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--ink);
+  pointer-events: none;
+}
+
+.colLabel {
+  margin-top: 0.35rem;
+  margin-bottom: -1.25rem;
+  text-align: center;
+  font-size: 0.6875rem;
+  color: var(--ink-faint);
+}
+
+.columns {
+  margin-bottom: 1.25rem;
+}
+
+/* Meter rows */
+
+.meter {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.meter li {
+  display: grid;
+  grid-template-columns: minmax(0, 7.5rem) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 0.8125rem;
+}
+
+.meterLabel {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink-soft);
+}
+
+.meterTrack {
+  height: 0.5rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgb(238 243 238 / 0.07);
+}
+
+.meterFill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--lime);
+  transform-origin: left;
+  animation: stretch 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  animation-delay: calc(var(--i) * 70ms + 80ms);
+}
+
+.meterWarn {
+  background: var(--warn);
+}
+
+@keyframes stretch {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.meterText {
+  min-width: 4.5rem;
+  text-align: right;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Tables and lists */
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+}
+
+.table th {
+  padding: 0 0 0.45rem;
+  text-align: left;
+  font-weight: 500;
+  color: var(--ink-faint);
+}
+
+.table td {
+  border-top: 1px solid var(--line);
+  padding: 0.34rem 0;
+}
+
+.table tbody tr {
+  animation: enter 0.35s ease-out backwards;
+  animation-delay: calc(var(--i) * 50ms + 60ms);
+}
+
+.table tfoot td {
+  border-top: 1px solid rgb(238 243 238 / 0.3);
+  font-weight: 700;
+}
+
+.num {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.table th.num {
+  text-align: right;
+}
+
+.indent {
+  padding-left: 1.1rem !important;
+  color: var(--ink-soft);
+}
+
+.list {
+  display: grid;
+}
+
+.list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 0.8rem;
+  border-top: 1px solid var(--line);
+  padding: 0.42rem 0;
+  font-size: 0.8125rem;
+}
+
+.list li:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.list li > span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.status {
+  min-width: 4.6rem;
+  border-radius: 999px;
+  padding: 0.12rem 0.5rem;
+  text-align: center;
+  font-size: 0.6875rem;
+  font-weight: 700;
+}
+
+.good {
+  background: rgb(120 214 85 / 0.16);
+  color: #a8ef85;
+}
+
+.wait {
+  background: rgb(240 185 85 / 0.16);
+  color: var(--warn);
+}
+
+.late {
+  background: rgb(240 138 108 / 0.16);
+  color: var(--late);
+}
+
+/* Payroll steps */
+
+.steps {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.steps li {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 0.875rem;
+  animation: enter 0.35s ease-out backwards;
+  animation-delay: calc(var(--i) * 70ms + 60ms);
+}
+
+.stepDot {
+  display: grid;
+  width: 1.6rem;
+  height: 1.6rem;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--ink-faint);
+}
+
+.stepDot svg {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.done .stepDot {
+  border-color: transparent;
+  background: var(--lime);
+  color: #1f2e25;
+}
+
+.now .stepDot {
+  border-color: var(--lime);
+  color: var(--lime);
+  box-shadow: 0 0 0 4px rgb(120 214 85 / 0.15);
+}
+
+.next {
+  color: var(--ink-faint);
+}
+
+/* Pipeline funnel */
+
+.funnel {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.funnel li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.8rem;
+  font-size: 0.8125rem;
+}
+
+.funnelBar {
+  width: max(var(--w), 9.5rem);
+  border-radius: 0.5rem;
+  background: linear-gradient(90deg, rgb(120 214 85 / 0.32), rgb(120 214 85 / 0.12));
+  padding: 0.55rem 0.7rem;
+  white-space: nowrap;
+  transform-origin: left;
+  animation: stretch 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  animation-delay: calc(var(--i) * 80ms + 60ms);
+}
+
+.funnelBar strong {
+  margin-right: 0.3rem;
+  color: var(--lime);
+}
+
+/* Reports */
+
+.reports {
+  display: grid;
+}
+
+.reports li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  border-top: 1px solid var(--line);
+  padding: 0.6rem 0;
+  font-size: 0.875rem;
+  animation: enter 0.35s ease-out backwards;
+  animation-delay: calc(var(--i) * 50ms + 60ms);
+}
+
+.reports li:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.reports svg {
+  width: 1rem;
+  height: 1rem;
+  color: var(--lime);
+}
+
+.reports li > span:first-of-type {
+  flex: 1;
+}
+
+.fileTag {
+  border-radius: 0.35rem;
+  border: 1px solid var(--line);
+  padding: 0.1rem 0.4rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+/* ——— Footer link ——— */
+
+.link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border-top: 1px solid var(--line);
+  padding: 0.85rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--lime);
+  transition: background-color 0.2s;
+}
+
+.link svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.link:hover {
+  background: rgb(120 214 85 / 0.08);
+}
+
+.link:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: -2px;
+}
+
+@media (max-width: 479px) {
+  .kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .kpis > :nth-child(3) {
+    grid-column: 1 / -1;
+  }
+  .meter li {
+    grid-template-columns: minmax(0, 6rem) minmax(0, 1fr) auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .view,
+  .colA,
+  .colB,
+  .meterFill,
+  .table tbody tr,
+  .steps li,
+  .funnelBar,
+  .reports li,
+  .live i {
+    animation: none;
+  }
+}

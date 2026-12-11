@@ -19,7 +19,6 @@ import {
   DialogDescription,
 } from "@/components/ui/dialog";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
-import { HomeErpDashboardPreview } from "@/components/home/HomeErpDashboardPreview";
 import { HomeHero } from "@/components/home/HomeHero";
 import { HomeAbout } from "@/components/home/HomeAbout";
 import { HomeProcess } from "@/components/home/HomeProcess";
@@ -107,7 +106,7 @@ function SplitHeading({ start, highlight, end }: { start: string; highlight: str
 export function HomeLanding({ portfolio, totalProjects }: { portfolio: Project[]; totalProjects: number }) {
   const [erpDialogOpen, setErpDialogOpen] = useState(false);
   const c = usePageContent("home", homeContent);
-  const { hero, about, process, trust, services, erp, projects, cta, erpModulesDialog } = c;
+  const { hero, about, process, trust, services, projects, cta, erpModulesDialog } = c;
 
 
   return (
@@ -116,7 +115,7 @@ export function HomeLanding({ portfolio, totalProjects }: { portfolio: Project[]
 
       <HomeProjects content={projects} projects={portfolio} total={totalProjects} />
 
-      <HomeAbout about={about} hub={c.hubDiagram} />
+      <HomeAbout about={about} />
 
       <HomeProcess process={process} />
 
@@ -208,58 +207,6 @@ export function HomeLanding({ portfolio, totalProjects }: { portfolio: Project[]
         </div>
       </section>
 
-      {/* ——— AsuiteERP platform ——— */}
-      <section className={cn("home-erp-section relative py-section-gap", heroFont.variable)}>
-        <div
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_55%_70%_at_30%_50%,rgba(120,214,85,0.08),transparent_70%)]"
-          aria-hidden
-        />
-        <div className="relative mx-auto grid max-w-container-max grid-cols-1 items-center gap-12 px-margin-mobile lg:grid-cols-2 lg:gap-16">
-          <HomeErpDashboardPreview />
-
-          <div className="space-y-6 text-center lg:text-left">
-            <p className="hero-eyebrow">{erp.eyebrow}</p>
-            <h2 className="hero-headline text-3xl sm:text-4xl lg:text-[2.65rem]">
-              <SplitHeading start={erp.titleStart} highlight={erp.titleHighlight} end={erp.titleEnd} />
-            </h2>
-            <p className="hero-lead mx-auto max-w-lg text-left lg:mx-0">
-              {erp.subtitle}
-            </p>
-
-            <ul className="flex flex-wrap justify-center gap-2 lg:justify-start">
-              {erpModulesDialog.modules.slice(0, erp.previewModuleCount).map((m, i) => (
-                <li
-                  key={`${i}-${m.title}`}
-                  className="rounded-full border border-[#78d655]/15 bg-[#78d655]/5 px-2.5 py-1 text-[10px] font-medium text-[#a8ef85]/90 light:text-[#4e9e2f]"
-                >
-                  {m.title}
-                </li>
-              ))}
-              {erp.moreModulesLabel ? (
-                <li className="rounded-full border border-white/10 px-2.5 py-1 text-[10px] font-medium text-white/45 light:border-border light:text-foreground-muted">
-                  {erp.moreModulesLabel}
-                </li>
-              ) : null}
-            </ul>
-
-            <div className="flex flex-wrap justify-center gap-3 pt-2 lg:justify-start">
-              <Button
-                className="h-11 rounded-full border-0 bg-[#78d655] px-7 text-sm font-semibold text-[#25362c] shadow-[0_0_28px_rgba(120,214,85,0.4)] hover:bg-[#65c247]"
-                onClick={() => setErpDialogOpen(true)}
-              >
-                {erp.exploreModulesLabel}
-              </Button>
-              <Button
-                variant="outline"
-                asChild
-                className="h-11 rounded-full border-white/15 bg-white/[0.03] light:border-border light:bg-transparent px-7 text-sm text-white light:text-foreground hover:border-[#78d655]/45 hover:bg-[#78d655]/10"
-              >
-                <Link href={erp.productLinkHref}>{erp.productLinkLabel}</Link>
-              </Button>
-            </div>
-          </div>
-        </div>
-      </section>
 
 
       {/* ——— CTA Banner ——— */}

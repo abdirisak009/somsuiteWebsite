@@ -69,11 +69,25 @@ const homeContent = {
     ],
     ctaLabel: "Learn more about us",
     ctaHref: "/about",
-  },
-
-  hubDiagram: {
-    centerLabel: "Somsuite",
-    nodes: ["Cloud", "Security", "Network", "Managed", "ERP", "Support"],
+    /** Live-looking AsuiteERP dashboard beside the introduction. */
+    erpDemo: {
+      title: "AsuiteERP",
+      sampleNote: "Sample data",
+      linkLabel: "Explore AsuiteERP",
+      linkHref: "/products/flowerp",
+      /** Module names in the dashboard's menu, top to bottom. */
+      modules: [
+        "Overview",
+        "Accounting",
+        "Sales & POS",
+        "Inventory",
+        "Purchasing",
+        "HR & Payroll",
+        "CRM",
+        "Manufacturing",
+        "Reports",
+      ],
+    },
   },
 
   process: {
@@ -84,20 +98,28 @@ const homeContent = {
     subtitle:
       "From first conversation to long-term partnership—clear milestones, fast delivery, and outcomes built for enterprise.",
     stepLabelPrefix: "Step",
+    /** Heading over each step's list of what the client receives. */
+    deliverablesLabel: "What you get",
     steps: [
       {
         title: "Discover your needs",
         body: "We assess infrastructure, risks, and growth plans to define the right IT strategy.",
+        deliverables: ["Review of your current IT", "List of risks to fix first", "Plan and quote"],
       },
       {
         title: "Design & deliver",
         body: "Our team implements cloud, network, security, and software solutions with minimal disruption.",
+        deliverables: ["Project schedule", "Setup and data migration", "Training for your staff"],
       },
       {
         title: "Support & evolve",
         body: "Ongoing managed services and optimization so your technology scales with you.",
+        deliverables: ["Monitoring and updates", "Help desk for your team", "Regular check-ins"],
       },
     ],
+    ctaText: "Not sure where to start? We'll help you plan the first step.",
+    ctaLabel: "Talk to our team",
+    ctaHref: "/contact",
   },
 
   trust: {
@@ -128,151 +150,6 @@ const homeContent = {
     ],
     viewAllLabel: "View all services",
     viewAllHref: "/services",
-  },
-
-  erp: {
-    eyebrow: "Flagship platform",
-    titleStart: "",
-    titleHighlight: "AsuiteERP",
-    titleEnd: "& custom software",
-    subtitle:
-      "One cloud-ready system for purchasing, inventory, finance, CRM, manufacturing, POS, billing, HRM, and more—14+ modules that work together out of the box.",
-    previewModuleCount: 8,
-    moreModulesLabel: "+6 more",
-    exploreModulesLabel: "Explore all modules",
-    productLinkLabel: "View AsuiteERP",
-    productLinkHref: "/products/flowerp",
-  },
-
-  erpPreview: {
-    brandLabel: "AsuiteERP",
-    sectionLabel: "Operations",
-    liveBadgeLabel: "Live sync",
-    chartTitle: "Sales velocity (12 wk)",
-    chartDelta: "+18.2% YoY",
-    views: [
-      {
-        navLabel: "Dashboard",
-        context: "Operations overview",
-        kpis: [
-          { label: "Today's sales", value: "$24,680", delta: "+12.4%", up: true },
-          { label: "Stock on hand", value: "18,420", delta: "98% accuracy", up: true },
-          { label: "Open orders", value: "142", delta: "8 due today", up: false },
-        ],
-        bars: [42, 58, 48, 72, 65, 88, 76, 92, 84, 95, 78, 100],
-        rows: [
-          { name: "#100 Trays", value: "712 case" },
-          { name: "BBQ Sauce", value: "3,508 case" },
-          { name: "1 Oz Cups", value: "3,006 case" },
-        ],
-      },
-      {
-        navLabel: "Sales & POS",
-        context: "Sales & POS",
-        kpis: [
-          { label: "POS revenue", value: "$8,240", delta: "+6.2%", up: true },
-          { label: "Transactions", value: "386", delta: "vs yesterday", up: true },
-          { label: "Returns", value: "12", delta: "-3", up: true },
-        ],
-        bars: [35, 52, 61, 55, 70, 68, 82, 74, 90, 86, 94, 98],
-        rows: [
-          { name: "Lane 1 · Card", value: "$4.1k" },
-          { name: "Lane 2 · Cash", value: "$2.8k" },
-          { name: "Online orders", value: "94" },
-        ],
-      },
-      {
-        navLabel: "Inventory",
-        context: "Inventory control",
-        kpis: [
-          { label: "SKUs active", value: "2,840", delta: "+24 new", up: true },
-          { label: "Low stock", value: "18", delta: "reorder now", up: false },
-          { label: "Transfers", value: "56", delta: "in transit", up: true },
-        ],
-        bars: [50, 45, 62, 58, 71, 69, 75, 80, 77, 85, 82, 88],
-        rows: [
-          { name: "Warehouse A", value: "12.4k units" },
-          { name: "Warehouse B", value: "5.9k units" },
-          { name: "Lot #8842", value: "exp 14d" },
-        ],
-      },
-      {
-        navLabel: "Finance",
-        context: "Finance & GL",
-        kpis: [
-          { label: "Cash position", value: "$1.2M", delta: "+4.1%", up: true },
-          { label: "AP due", value: "$84k", delta: "7 vendors", up: false },
-          { label: "AR collected", value: "$210k", delta: "this week", up: true },
-        ],
-        bars: [38, 44, 52, 60, 58, 66, 72, 70, 78, 85, 90, 96],
-        rows: [
-          { name: "GL · Revenue", value: "posted" },
-          { name: "Budget Q2", value: "on track" },
-          { name: "Tax prep", value: "scheduled" },
-        ],
-      },
-      {
-        navLabel: "CRM & Sales",
-        context: "CRM pipeline",
-        kpis: [
-          { label: "Open deals", value: "47", delta: "$1.8M", up: true },
-          { label: "Win rate", value: "34%", delta: "+2 pts", up: true },
-          { label: "Follow-ups", value: "23", delta: "due today", up: false },
-        ],
-        bars: [30, 40, 55, 50, 68, 72, 65, 88, 82, 91, 87, 93],
-        rows: [
-          { name: "Acme Corp", value: "proposal" },
-          { name: "Northline", value: "negotiation" },
-          { name: "Summit LLC", value: "qualified" },
-        ],
-      },
-      {
-        navLabel: "Manufacturing",
-        context: "Manufacturing",
-        kpis: [
-          { label: "Work orders", value: "28", delta: "6 active", up: true },
-          { label: "Yield", value: "96.2%", delta: "+0.4%", up: true },
-          { label: "Downtime", value: "1.2h", delta: "today", up: true },
-        ],
-        bars: [45, 48, 52, 58, 62, 70, 74, 76, 80, 86, 88, 92],
-        rows: [
-          { name: "WO-1042", value: "in progress" },
-          { name: "BOM · Assembly", value: "verified" },
-          { name: "QC batch", value: "passed" },
-        ],
-      },
-      {
-        navLabel: "Reports",
-        context: "Analytics & BI",
-        kpis: [
-          { label: "Dashboards", value: "12", delta: "live", up: true },
-          { label: "Exports", value: "84", delta: "this month", up: true },
-          { label: "Alerts", value: "3", delta: "configured", up: false },
-        ],
-        bars: [55, 60, 58, 75, 78, 82, 88, 85, 92, 96, 94, 100],
-        rows: [
-          { name: "Sales velocity", value: "12 wk" },
-          { name: "Margin report", value: "ready" },
-          { name: "Exec summary", value: "scheduled" },
-        ],
-      },
-    ],
-    moduleChips: [
-      "Purchasing",
-      "Web Portal",
-      "CRM & Sales",
-      "Manufacturing",
-      "Distribution",
-      "Finance",
-      "Dashboards",
-      "Projects",
-      "Accounting",
-      "POS",
-      "Billing",
-      "Inventory",
-      "CRM",
-      "HRM",
-    ],
   },
 
   projects: {

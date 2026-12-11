@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import Link from "next/link";
 import { ArrowRight, Boxes, Cloud, Network, ShieldCheck, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -11,6 +11,9 @@ import { displayFont } from "./homeFonts";
 /** Icons for the stack, top layer first (aligned by index, cycled for extra layers). */
 const layerIcons: LucideIcon[] = [Boxes, ShieldCheck, Cloud, Network];
 
+/** How long each layer stays lit before the next one takes over. */
+const CYCLE_MS = 2000;
+
 type Props = {
   hero: HomeContent["hero"];
   onViewModules: () => void;
@@ -18,12 +21,48 @@ type Props = {
 
 /**
  * Home hero: the offer drawn as an isometric stack — network at the bottom,
- * AsuiteERP on top. Each layer links to its page; hovering one shows what it is.
+ * AsuiteERP on top. Each layer links to its page. The lit layer moves through
+ * the stack every two seconds; hovering or focusing one holds it there.
  */
 export function HomeHero({ hero, onViewModules }: Props) {
   const layers = hero.layers.length ? hero.layers : [];
-  const [active, setActive] = useState<number | null>(null);
-  const current = active !== null ? layers[active] : null;
+  const [active, setActive] = useState(0);
+  const [held, setHeld] = useState(false);
+  const [seen, setSeen] = useState(false);
+  const [still, setStill] = useState(false);
+  const visualRef = useRef<HTMLDivElement>(null);
+  const count = layers.length;
+  const playing = seen && !held && !still && count > 1;
+  const current = layers[Math.min(active, count - 1)];
+
+  // Only run while the stack is on screen and the tab is visible.
+  useEffect(() => {
+    const el = visualRef.current;
+    if (!el) return;
+    let inView = false;
+    const update = () => setSeen(inView && document.visibilityState === "visible");
+    const io = new IntersectionObserver(([e]) => {
+      inView = !!e?.isIntersecting;
+      update();
+    }, { threshold: 0.3 });
+    io.observe(el);
+    document.addEventListener("visibilitychange", update);
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const motion = () => setStill(mq.matches);
+    motion();
+    mq.addEventListener("change", motion);
+    return () => {
+      io.disconnect();
+      document.removeEventListener("visibilitychange", update);
+      mq.removeEventListener("change", motion);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!playing) return;
+    const t = window.setTimeout(() => setActive((a) => (a + 1) % count), CYCLE_MS);
+    return () => window.clearTimeout(t);
+  }, [active, playing, count]);
 
   return (
     <section className={cn(styles.hero, displayFont.variable)}>
@@ -69,8 +108,18 @@ export function HomeHero({ hero, onViewModules }: Props) {
         </div>
 
         {layers.length > 0 && (
-          <div className={styles.visual}>
-            <div className={styles.stage} onMouseLeave={() => setActive(null)}>
+          <div
+            ref={visualRef}
+            className={styles.visual}
+            style={{ "--cycle": `${CYCLE_MS}ms` } as CSSProperties}
+            onMouseEnter={() => setHeld(true)}
+            onMouseLeave={() => setHeld(false)}
+            onFocus={() => setHeld(true)}
+            onBlur={(e) => {
+              if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setHeld(false);
+            }}
+          >
+            <div className={styles.stage}>
               <div
                 className={styles.scene}
                 style={{ "--count": layers.length } as CSSProperties}
@@ -83,11 +132,10 @@ export function HomeHero({ hero, onViewModules }: Props) {
                     <Link
                       key={`${i}-${layer.name}`}
                       href={layer.href || "/services"}
-                      className={cn(styles.layer, i === 0 && styles.layerTop, active === i && styles.layerActive)}
+                      className={cn(styles.layer, active === i && styles.layerLit, i < active && styles.layerAbove)}
                       style={{ "--level": level } as CSSProperties}
                       onMouseEnter={() => setActive(i)}
                       onFocus={() => setActive(i)}
-                      onBlur={() => setActive(null)}
                       aria-label={layer.description ? `${layer.name}: ${layer.description}` : layer.name}
                     >
                       <span className={styles.face} aria-hidden>
@@ -104,11 +152,31 @@ export function HomeHero({ hero, onViewModules }: Props) {
               </div>
             </div>
 
-            <p className={styles.caption} aria-live="polite">
-              {current ? (
-                <>
+            {count > 1 && (
+              <div className={styles.ticks}>
+                {layers.map((layer, i) => (
+                  <button
+                    key={`${i}-${layer.name}`}
+                    type="button"
+                    className={cn(
+                      styles.tick,
+                      i === active && (playing ? styles.tickRun : styles.tickOn),
+                    )}
+                    onClick={() => setActive(i)}
+                    aria-label={layer.name}
+                    aria-pressed={i === active}
+                  >
+                    <span key={`${active}-${playing}`} className={styles.tickFill} />
+                  </button>
+                ))}
+              </div>
+            )}
+
+            <p className={styles.caption} aria-live={playing ? "off" : "polite"}>
+              {current?.description ? (
+                <span key={active} className={styles.captionText}>
                   <strong>{current.name}</strong> {current.description}
-                </>
+                </span>
               ) : (
                 hero.stackLabel
               )}

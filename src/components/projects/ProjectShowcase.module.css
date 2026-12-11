@@ -95,31 +95,73 @@
   }
 }
 
-/* ——— Controls ——— */
+/* ——— Filter ——— */
 
-.controls {
+.filter {
   position: relative;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  border-top: 1px solid var(--rule);
-  border-bottom: 1px solid var(--rule);
-  padding: 0.75rem 0;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  overflow-x: auto;
+  padding: 0.25rem;
+  scrollbar-width: none;
 }
 
-.timer {
+.filter::-webkit-scrollbar {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .filter {
+    justify-content: flex-start;
+    margin-inline: -1.25rem;
+    padding-inline: 1.25rem;
+  }
+}
+
+.chip {
+  position: relative;
+  flex-shrink: 0;
+  overflow: hidden;
+  isolation: isolate;
+  min-height: 2.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--rule);
+  padding: 0 1.15rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--ink-soft);
+  transition:
+    border-color 0.25s,
+    color 0.25s,
+    background-color 0.25s;
+}
+
+.chip:hover {
+  border-color: var(--green);
+  color: var(--ink);
+}
+
+.chipActive,
+.chipActive:hover {
+  border-color: transparent;
+  background: rgb(120 214 85 / 0.16);
+  color: var(--ink);
+}
+
+/* Fills the open chip with green while it waits for the next project. */
+.chipFill {
   position: absolute;
-  left: 0;
-  bottom: -1px;
-  height: 2px;
-  width: 100%;
-  transform: scaleX(0);
+  z-index: -1;
+  inset: 0;
+  background: #78d655;
   transform-origin: left;
-  background: var(--green);
 }
 
-.timerRunning {
+.chipFillRunning {
+  transform: scaleX(0);
   animation: fill linear forwards;
 }
 
@@ -129,81 +171,19 @@
   }
 }
 
-.names {
-  display: flex;
-  min-width: 0;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.25rem;
-}
-
-.position {
-  display: none;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
-
-/* Phones swipe through the stage; a list of names would push the text away. */
-@media (max-width: 767px) {
-  .names {
-    display: none;
-  }
-  .position {
-    display: block;
-  }
-}
-
-.pick {
-  min-height: 2.5rem;
-  border-radius: 0.6rem;
-  padding: 0.4rem 0.9rem;
-  font-size: 0.9375rem;
-  font-weight: 500;
-  color: var(--ink-soft);
-  transition:
-    background-color 0.2s,
-    color 0.2s;
-}
-
-.pick:hover {
-  color: var(--ink);
-}
-
-.pickActive,
-.pickActive:hover {
-  background: var(--ink);
+.chipActive .chipLabel {
   color: #1f2e25;
 }
 
-:global(html.light) .pickActive {
-  color: #fff;
-}
-
-.step {
-  display: grid;
-  width: 2.75rem;
-  height: 2.75rem;
-  flex-shrink: 0;
-  place-items: center;
-  border-radius: 0.75rem;
-  border: 1px solid var(--rule);
-  transition: border-color 0.2s;
-}
-
-.step:hover {
-  border-color: var(--green);
-}
-
-.step svg,
-.visit svg {
-  width: 1.15rem;
-  height: 1.15rem;
+.chip:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
 }
 
 /* ——— Description ——— */
 
 .below {
-  padding-top: 2.5rem;
+  padding-top: 0.5rem;
 }
 
 @media (min-width: 900px) {
@@ -290,9 +270,7 @@
 }
 
 .visit:focus-visible,
-.view:focus-visible,
-.step:focus-visible,
-.pick:focus-visible {
+.view:focus-visible {
   outline: 2px solid var(--green);
   outline-offset: 2px;
 }

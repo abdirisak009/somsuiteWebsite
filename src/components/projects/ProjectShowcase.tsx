@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { Project } from "@/lib/cms-api";
 import { projectFacts, projectHref, projectIntro, projectLiveUrl } from "@/lib/project-display";
@@ -36,6 +36,7 @@ export function ProjectShowcase({ projects, viewLabel, visitLabel }: Props) {
   const [index, setIndex] = useState(0);
   const touchX = useRef<number | null>(null);
   const root = useRef<HTMLDivElement>(null);
+  const chips = useRef<HTMLDivElement>(null);
   const [held, setHeld] = useState(false); // mouse over it or keyboard inside it
   const [seen, setSeen] = useState(false); // on screen and the tab is open
   const [still, setStill] = useState(false); // visitor prefers no motion
@@ -68,6 +69,14 @@ export function ProjectShowcase({ projects, viewLabel, visitLabel }: Props) {
     return () => clearTimeout(timer);
   }, [playing, active, n]);
 
+  // On phones the chips scroll sideways: keep the open one in view.
+  useEffect(() => {
+    const row = chips.current;
+    const chip = row?.children[active] as HTMLElement | undefined;
+    if (!row || !chip || row.scrollWidth <= row.clientWidth) return;
+    row.scrollTo({ left: chip.offsetLeft - row.offsetLeft - 16, behavior: still ? "auto" : "smooth" });
+  }, [active, still]);
+
   if (n === 0) return null;
   const current = projects[active]!;
   const go = (step: number) => setIndex((active + step + n) % n);
@@ -93,6 +102,32 @@ export function ProjectShowcase({ projects, viewLabel, visitLabel }: Props) {
         if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setHeld(false);
       }}
     >
+      {/* Simple filter: one chip per project; the open one fills up until the next. */}
+      <div ref={chips} className={styles.filter} role="group" aria-label="Choose a project">
+        {projects.map((p, i) => {
+          const on = i === active;
+          return (
+            <button
+              key={p.id}
+              type="button"
+              className={cn(styles.chip, on && styles.chipActive)}
+              aria-pressed={on}
+              onClick={() => setIndex(i)}
+            >
+              {on ? (
+                <span
+                  key={`${active}-${playing}`}
+                  className={cn(styles.chipFill, playing && styles.chipFillRunning)}
+                  style={{ animationDuration: `${AUTOPLAY_MS}ms` }}
+                  aria-hidden
+                />
+              ) : null}
+              <span className={styles.chipLabel}>{p.name}</span>
+            </button>
+          );
+        })}
+      </div>
+
       <div
         className={styles.stage}
         onTouchStart={(e) => {
@@ -139,37 +174,6 @@ export function ProjectShowcase({ projects, viewLabel, visitLabel }: Props) {
         })}
       </div>
 
-      <div className={styles.controls} role="group" aria-label="Choose a project">
-        {/* Fills up while the current project is in front. */}
-        <span
-          key={active}
-          className={cn(styles.timer, playing && styles.timerRunning)}
-          style={{ animationDuration: `${AUTOPLAY_MS}ms` }}
-          aria-hidden
-        />
-        <button type="button" className={styles.step} onClick={() => go(-1)} aria-label="Previous project">
-          <ArrowLeft aria-hidden />
-        </button>
-        <span className={styles.position}>
-          {active + 1} / {n}
-        </span>
-        <div className={styles.names}>
-          {projects.map((p, i) => (
-            <button
-              key={p.id}
-              type="button"
-              className={cn(styles.pick, i === active && styles.pickActive)}
-              aria-pressed={i === active}
-              onClick={() => setIndex(i)}
-            >
-              {p.name}
-            </button>
-          ))}
-        </div>
-        <button type="button" className={styles.step} onClick={() => go(1)} aria-label="Next project">
-          <ArrowRight aria-hidden />
-        </button>
-      </div>
 
       <div className={styles.below} aria-live={playing ? "off" : "polite"}>
         <ProjectInfo key={current.id} project={current} viewLabel={viewLabel} visitLabel={visitLabel} />
