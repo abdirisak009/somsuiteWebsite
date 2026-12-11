@@ -28,6 +28,11 @@ export default {
 				poppins: ["Poppins", "sans-serif"],
 				mono: ["var(--font-mono)", "ui-monospace", "monospace"],
 			},
+			// --input is the field's fill; its outline has its own token.
+			borderColor: {
+				input: 'hsl(var(--input-border))',
+				'input-border': 'hsl(var(--input-border))',
+			},
 			colors: {
 				border: 'hsl(var(--border))',
 				input: 'hsl(var(--input))',

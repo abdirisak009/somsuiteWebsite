@@ -72,8 +72,21 @@ Important variables:
 | `USE_SQLITE=1` | Use SQLite instead of PostgreSQL (tests/local) |
 | `CMS_JWT_SECRET` | Optional dedicated JWT signing key |
 | `CORS_ORIGINS` | Comma-separated allowed frontend origins |
+| `MINIO_*` | Image storage; see below |
 | `NOTIFY_EMAIL` | Where public enquiries are emailed |
 | `SMTP_*` | SMTP credentials; without them email prints to console |
+
+## Uploaded images (MinIO)
+
+Images uploaded in the dashboard go to MinIO when `MINIO_ENDPOINT` is set, otherwise to
+`backend/media`. The bucket is private: files are read through `/public/files/<key>`, and the
+website stores that path without a domain, so moving to another server does not break images.
+
+- `docker compose up` starts MinIO. Set `MINIO_SECRET_KEY` in `backend/.env` first.
+- For a MinIO you already run, set `MINIO_ENDPOINT` (e.g. `https://s3.example.com`),
+  `MINIO_ACCESS_KEY`, `MINIO_SECRET_KEY` and `MINIO_BUCKET`.
+- `python manage.py setup_storage` creates the bucket and copies images already in
+  `backend/media` into it. Compose runs it on every start; it is safe to repeat.
 
 ## Authentication
 
@@ -178,12 +191,10 @@ Point the frontend at this service (see the root `.env.example`):
 
 ```dotenv
 NEXT_PUBLIC_CMS_API_URL=http://localhost:8000
-NEXT_PUBLIC_API_BASE_URL=http://localhost:8000
 ```
 
-The shipped frontend still uses its static localStorage data layer; switching
-`src/lib/cms-api.ts` and `src/lib/api.ts` back to `fetch` against these env vars
-is the remaining integration step.
+The dashboard and public forms (`src/lib/cms-api.ts`) always use this API. The client
+portal (`src/lib/api.ts`) still uses its browser-only sample data.
 
 ## Layout
 

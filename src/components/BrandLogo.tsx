@@ -18,7 +18,8 @@ type BrandLogoProps = {
   alt?: string;
 };
 
-const isRemote = (src: string) => /^(https?:|data:)/.test(src);
+/** Uploaded files are served as they are (Next's optimizer refuses SVG). */
+export const isUploaded = (src: string) => /^(https?:|data:|\/public\/files\/)/.test(src);
 
 /**
  * Light UI: `light.png` · Dark UI: `logo-light.png` (both from `/public`).
@@ -41,7 +42,7 @@ export function BrandLogo({
       <Image
         src={dark}
         alt={alt}
-        unoptimized={isRemote(dark)}
+        unoptimized={isUploaded(dark)}
         width={width}
         height={height}
         className={className}
@@ -55,7 +56,7 @@ export function BrandLogo({
       <Image
         src={light}
         alt={alt}
-        unoptimized={isRemote(light)}
+        unoptimized={isUploaded(light)}
         width={width}
         height={height}
         className={cn("dark:hidden", className)}
@@ -64,7 +65,7 @@ export function BrandLogo({
       <Image
         src={dark}
         alt={alt}
-        unoptimized={isRemote(dark)}
+        unoptimized={isUploaded(dark)}
         width={width}
         height={height}
         className={cn("hidden dark:block", className)}

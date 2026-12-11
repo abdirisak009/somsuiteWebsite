@@ -4,6 +4,9 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, Check } from "lucide-react";
 import { fetchPublicProject } from "@/lib/public-projects";
 import { projectAccent, projectSite } from "@/lib/project-display";
+import projectsContent from "@/content/pages/projects";
+import siteContent from "@/content/pages/site";
+import { fetchAllSiteContent, mergeContent } from "@/lib/site-content";
 import { displayFont } from "@/components/home/homeFonts";
 import { cn } from "@/lib/utils";
 import styles from "./project.module.css";
@@ -12,9 +15,10 @@ type Params = { params: Promise<{ id: string }> };
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const project = await fetchPublicProject((await params).id);
-  if (!project) return { title: "Project not found | Somsuite" };
+  const site = mergeContent(siteContent, (await fetchAllSiteContent())["site"]);
+  if (!project) return { title: `${site.notFoundPage.title} | ${site.browserTitle}` };
   return {
-    title: `${project.name} | Somsuite projects`,
+    title: `${project.name} | ${site.browserTitle}`,
     description: project.description || undefined,
     openGraph: project.coverImage ? { images: [project.coverImage] } : undefined,
   };
@@ -23,6 +27,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 export default async function ProjectPage({ params }: Params) {
   const project = await fetchPublicProject((await params).id);
   if (!project) notFound();
+  const c = mergeContent(projectsContent, (await fetchAllSiteContent())["projects"]).projectPage;
 
   const site = projectSite(project);
   const link = project.projectLink;
@@ -33,11 +38,11 @@ export default async function ProjectPage({ params }: Params) {
     .filter(Boolean);
 
   const facts = [
-    { label: "Client", value: project.clientName },
-    { label: "Year", value: project.year },
-    { label: "Location", value: project.location },
-    { label: "Category", value: project.category?.name },
-    { label: "Type", value: project.displayType },
+    { label: c.clientLabel, value: project.clientName },
+    { label: c.yearLabel, value: project.year },
+    { label: c.locationLabel, value: project.location },
+    { label: c.categoryLabel, value: project.category?.name },
+    { label: c.typeLabel, value: project.displayType },
     ...(project.details ?? []),
   ].filter((f): f is { label: string; value: string } => Boolean(f.label && f.value));
 
@@ -49,7 +54,7 @@ export default async function ProjectPage({ params }: Params) {
       <header className={styles.header}>
         <Link href="/projects" className={styles.back}>
           <ArrowLeft className="h-4 w-4" aria-hidden />
-          All projects
+          {c.backLabel}
         </Link>
         {project.badge ? <p className={styles.badge}>{project.badge}</p> : null}
         <h1 className={styles.title}>{project.name}</h1>
@@ -60,7 +65,7 @@ export default async function ProjectPage({ params }: Params) {
             className={styles.visit}
             {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
           >
-            {external ? `Visit ${site || "site"}` : "Open"}
+            {external ? `${c.visitLabel} ${site}`.trim() : c.openLabel}
             <ArrowUpRight className="h-4 w-4" aria-hidden />
           </a>
         ) : null}
@@ -94,7 +99,7 @@ export default async function ProjectPage({ params }: Params) {
 
           {(project.highlights?.length ?? 0) > 0 && (
             <>
-              <h2 className={styles.subhead}>Highlights</h2>
+              <h2 className={styles.subhead}>{c.highlightsHeading}</h2>
               <ul className={styles.highlights}>
                 {project.highlights!.map((h, i) => (
                   <li key={i}>

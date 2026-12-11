@@ -5,7 +5,9 @@
 /* Pulled from github.com/abdirisak009/somsuite (origin/main src/index.css) — Next.js uses next/font for Inter */
 
 @layer base {
-  :root {
+  /* `.dark` gets the full set too: the dashboard is a dark area inside a light page. */
+  :root,
+  .dark {
     --font-serif: Georgia, ui-serif, serif;
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     --tracking-normal: -0.01em;
@@ -152,18 +154,6 @@
     --sidebar-accent-foreground: 150 25% 11%;
     --sidebar-border: 145 16% 88%;
     --sidebar-ring: 101 56% 34%;
-  }
-
-  .dark {
-    --brand-primary: 150 19% 18%;
-    --background: 150 19% 18%;
-    --background-secondary: 150 16% 20%;
-    --background-tertiary: 150 14% 22%;
-    --foreground: 120 20% 96%;
-    --foreground-muted: 120 8% 72%;
-    --accent: 101 61% 59%;
-    --gradient-hero: #25362c;
-    --gradient-card: #25362c;
   }
 }
 
@@ -1788,4 +1778,18 @@
       transform: none;
     }
   }
+}
+
+/* Dashboard: light green buttons, same as the active sidebar item. On body so dialogs (portals) get it too. */
+body:has([data-somsuite-dashboard]) {
+  --primary: 101 61% 59%;
+  --primary-foreground: 150 22% 12%;
+  --primary-hover: 101 52% 52%;
+}
+
+/* Website inside the dashboard's page editor: show that text and images can be clicked. */
+[data-content-preview] :is(h1, h2, h3, h4, h5, p, a, li, dt, dd, span, button, img):hover:not(:has(:hover)) {
+  outline: 2px solid #78d655;
+  outline-offset: 3px;
+  cursor: pointer;
 }

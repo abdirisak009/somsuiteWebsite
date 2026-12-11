@@ -3,6 +3,12 @@ from __future__ import annotations
 from rest_framework.permissions import BasePermission
 
 
+def is_admin_or_staff(user) -> bool:
+    return bool(
+        getattr(user, "role", None) in {"ADMIN", "STAFF"} or user.is_staff or user.is_superuser
+    )
+
+
 class IsAdminOrStaff(BasePermission):
     """Allow dashboard/CMS access to admins and staff only."""
 
@@ -12,11 +18,7 @@ class IsAdminOrStaff(BasePermission):
         user = getattr(request, "user", None)
         if not user or not user.is_authenticated:
             return False
-        return bool(
-            getattr(user, "role", None) in {"ADMIN", "STAFF"}
-            or user.is_staff
-            or user.is_superuser
-        )
+        return is_admin_or_staff(user)
 
 
 class IsAdmin(BasePermission):

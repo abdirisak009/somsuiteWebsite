@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useState } from 'react'
+import { usePathname } from 'next/navigation'
 
 type Theme = 'dark' | 'light' | 'system'
 
@@ -8,11 +9,9 @@ type ThemeProviderProps = {
   storageKey?: string
 }
 
-export type SetThemeOptions = { persist?: boolean }
-
 type ThemeProviderState = {
   theme: Theme
-  setTheme: (theme: Theme, options?: SetThemeOptions) => void
+  setTheme: (theme: Theme) => void
 }
 
 const initialState: ThemeProviderState = {
@@ -30,6 +29,8 @@ export function ThemeProvider({
 }: ThemeProviderProps) {
   // SSR / first paint: no localStorage — hydrate stored preference on client only.
   const [theme, setTheme] = useState<Theme>(defaultTheme)
+  // The dashboard is light only; the visitor's choice applies to the website.
+  const inDashboard = usePathname()?.startsWith('/dashboard') ?? false
 
   useEffect(() => {
     try {
@@ -45,31 +46,21 @@ export function ThemeProvider({
   useEffect(() => {
     const root = window.document.documentElement
 
+    const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches
+    const dark = !inDashboard && (theme === 'dark' || (theme === 'system' && systemDark))
+
     root.classList.remove('light', 'dark')
-
-    if (theme === 'system') {
-      const systemTheme = window.matchMedia('(prefers-color-scheme: dark)')
-        .matches
-        ? 'dark'
-        : 'light'
-
-      root.classList.add(systemTheme)
-      return
-    }
-
-    root.classList.add(theme)
-  }, [theme])
+    root.classList.add(dark ? 'dark' : 'light')
+    root.style.colorScheme = dark ? 'dark' : 'light'
+  }, [theme, inDashboard])
 
   const value = {
     theme,
-    setTheme: (next: Theme, options?: SetThemeOptions) => {
-      const persist = options?.persist !== false
-      if (persist) {
-        try {
-          localStorage.setItem(storageKey, next)
-        } catch {
-          /* ignore */
-        }
+    setTheme: (next: Theme) => {
+      try {
+        localStorage.setItem(storageKey, next)
+      } catch {
+        /* ignore */
       }
       setTheme(next)
     },

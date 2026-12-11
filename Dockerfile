@@ -1,4 +1,5 @@
-# Frontend-only Next.js build (no backend).
+# Next.js frontend. The Django backend has its own image in backend/.
+# Build: docker build --build-arg NEXT_PUBLIC_CMS_API_URL=https://api.example.com .
 FROM node:22-alpine AS deps
 WORKDIR /app
 COPY package.json package-lock.json ./
@@ -9,6 +10,9 @@ WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 ENV NEXT_TELEMETRY_DISABLED=1
+# Inlined into the browser bundle, so it must be known at build time.
+ARG NEXT_PUBLIC_CMS_API_URL
+ENV NEXT_PUBLIC_CMS_API_URL=$NEXT_PUBLIC_CMS_API_URL
 RUN npm run build
 
 FROM node:22-alpine AS runner

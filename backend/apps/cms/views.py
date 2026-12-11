@@ -1,13 +1,14 @@
 from __future__ import annotations
 
 import json
+import logging
 import mimetypes
-import os
 import secrets
 from datetime import datetime, timezone as dt_timezone
-from pathlib import Path
 
-from django.conf import settings
+from botocore.exceptions import BotoCoreError, ClientError
+from django.core.exceptions import SuspiciousFileOperation
+from django.core.files.storage import default_storage
 from django.db import transaction
 from django.http import FileResponse, Http404, HttpResponse
 from django.shortcuts import get_object_or_404
@@ -46,6 +47,8 @@ from apps.cms.serializers import (
 )
 from apps.common.notifications import notify_new_request
 from apps.common.permissions import IsAdminOrStaff
+
+logger = logging.getLogger(__name__)
 
 
 class CmsViewMixin:
@@ -272,6 +275,9 @@ def _general_inquiries_project() -> Project:
             "description": "Website contact form submissions.",
             "badge": "Enquiry",
             "display_type": "Contact",
+            # An internal inbox, not a portfolio entry.
+            "published": False,
+            "featured": False,
         },
     )
     return project
@@ -347,19 +353,18 @@ class PublicContractSignView(APIView):
 # Uploads
 # ---------------------------------------------------------------------------
 MAX_UPLOAD_BYTES = 20 * 1024 * 1024
-UPLOAD_FOLDERS = {
-    "image/png": "images",
-    "image/jpeg": "images",
-    "image/jpg": "images",
-    "image/webp": "images",
-    "image/gif": "images",
-    "image/svg+xml": "images",
-    "application/pdf": "pdfs",
+# Content type -> (folder, extension). The extension decides how the file is
+# served back, so it comes from here and never from the uploaded file name.
+UPLOAD_TYPES = {
+    "image/png": ("images", ".png"),
+    "image/jpeg": ("images", ".jpg"),
+    "image/jpg": ("images", ".jpg"),
+    "image/webp": ("images", ".webp"),
+    "image/gif": ("images", ".gif"),
+    "image/svg+xml": ("images", ".svg"),
+    "application/pdf": ("pdfs", ".pdf"),
 }
-
-
-def _upload_root() -> Path:
-    return Path(settings.MEDIA_ROOT) / "uploads"
+UPLOAD_PREFIX = "uploads/"
 
 
 class UploadView(CmsViewMixin, APIView):
@@ -376,21 +381,23 @@ class UploadView(CmsViewMixin, APIView):
             )
 
         content_type = (upload.content_type or "").lower().strip()
-        folder = UPLOAD_FOLDERS.get(content_type)
-        if not folder:
+        if content_type not in UPLOAD_TYPES:
             return Response(
                 {"error": "Unsupported file type (images and PDF only)."},
                 status=status.HTTP_415_UNSUPPORTED_MEDIA_TYPE,
             )
 
-        extension = os.path.splitext(upload.name or "")[1].lower()
+        folder, extension = UPLOAD_TYPES[content_type]
         stamp = datetime.now(tz=dt_timezone.utc).strftime("%Y/%m")
         key = f"{folder}/{stamp}/{secrets.token_hex(12)}{extension}"
-        target = _upload_root() / key
-        target.parent.mkdir(parents=True, exist_ok=True)
-        with open(target, "wb") as handle:
-            for chunk in upload.chunks():
-                handle.write(chunk)
+        try:
+            default_storage.save(UPLOAD_PREFIX + key, upload)
+        except (BotoCoreError, ClientError, OSError):
+            logger.exception("Could not store upload %s", key)
+            return Response(
+                {"error": "The file storage is not available. Try again in a moment."},
+                status=status.HTTP_502_BAD_GATEWAY,
+            )
 
         return Response(
             {
@@ -406,16 +413,25 @@ class ServeFileView(APIView):
     permission_classes = [AllowAny]
 
     def get(self, request, key: str):
-        key = key.lstrip("/")
-        base = _upload_root().resolve()
-        target = (base / key).resolve()
-        if base not in target.parents and target != base:
-            raise Http404("File not found")
-        if not target.is_file():
-            raise Http404("File not found")
+        try:
+            handle = default_storage.open(UPLOAD_PREFIX + key.lstrip("/"), "rb")
+        except (FileNotFoundError, IsADirectoryError, SuspiciousFileOperation):
+            raise Http404("File not found") from None
+        except (BotoCoreError, ClientError):
+            logger.exception("Could not read upload %s", key)
+            return Response(
+                {"error": "The file storage is not available."},
+                status=status.HTTP_502_BAD_GATEWAY,
+            )
 
-        content_type = mimetypes.guess_type(str(target))[0] or "application/octet-stream"
-        response = FileResponse(open(target, "rb"), content_type=content_type)
+        content_type = mimetypes.guess_type(key)[0] or "application/octet-stream"
+        response = FileResponse(handle, content_type=content_type)
+        response["X-Content-Type-Options"] = "nosniff"
+        if content_type == "image/svg+xml":
+            # An SVG can carry scripts; opened on its own it must not run them.
+            response["Content-Security-Policy"] = (
+                "default-src 'none'; style-src 'unsafe-inline'; img-src data:; sandbox"
+            )
         response["Cache-Control"] = "public, max-age=31536000, immutable"
         return response
 

@@ -5,17 +5,18 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   cmsLogin,
-  fetchCmsAuthStatus,
   getCmsToken,
+  isCmsConfigured,
   setCmsSession,
   CmsApiError,
 } from "@/lib/cms-api";
+import { DashboardLogo } from "@/components/dashboard/DashboardSidebar";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
-import { ArrowLeft, Lock, Mail, Sparkles } from "lucide-react";
+import { ArrowLeft, Lock, Mail } from "lucide-react";
 
 export default function DashboardLoginPage() {
   const router = useRouter();
@@ -25,28 +26,9 @@ export default function DashboardLoginPage() {
   const [checking, setChecking] = useState(true);
 
   useEffect(() => {
-    let cancelled = false;
-    (async () => {
-      try {
-        const enabled = await fetchCmsAuthStatus();
-        if (cancelled) return;
-        if (!enabled) {
-          router.replace("/dashboard");
-          return;
-        }
-        if (getCmsToken()) {
-          router.replace("/dashboard");
-          return;
-        }
-      } catch {
-        if (!cancelled) toast.error("Could not prepare workspace");
-      } finally {
-        if (!cancelled) setChecking(false);
-      }
-    })();
-    return () => {
-      cancelled = true;
-    };
+    // The dashboard checks the token itself and sends us back here if it has expired.
+    if (getCmsToken()) router.replace("/dashboard");
+    else setChecking(false);
   }, [router]);
 
   const onSubmit = async (e: React.FormEvent) => {
@@ -88,7 +70,7 @@ export default function DashboardLoginPage() {
   }
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-background text-foreground dark:bg-[#1a241e] dark:text-zinc-100">
+    <div data-somsuite-dashboard className="relative min-h-screen overflow-hidden bg-background text-foreground dark:bg-[#1a241e] dark:text-zinc-100">
       {/* Ambient layers */}
       <div className="pointer-events-none fixed inset-0" aria-hidden>
         <div className="absolute -left-[20%] -top-[10%] h-[min(720px,90vw)] w-[min(720px,90vw)] rounded-full bg-[hsl(var(--brand-accent)/0.1)] blur-[100px]" />
@@ -106,23 +88,6 @@ export default function DashboardLoginPage() {
       </div>
 
       <div className="relative z-10 flex min-h-screen flex-col items-center justify-center px-4 py-12 sm:px-6">
-        {/* Top badge */}
-        <div
-          className={cn(
-            "mb-8 flex items-center gap-2 rounded-full border border-[hsl(var(--brand-accent)/0.25)]",
-            "bg-[hsl(var(--brand-accent)/0.06)] px-4 py-1.5 backdrop-blur-md",
-            "shadow-[0_0_32px_-12px_hsl(var(--brand-accent)/0.35)]"
-          )}
-        >
-          <Sparkles
-            className="h-3.5 w-3.5 text-[hsl(var(--brand-accent))]"
-            strokeWidth={2}
-          />
-          <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground dark:text-zinc-400">
-            Secure workspace
-          </span>
-        </div>
-
         {/* Glass card */}
         <div
           className={cn(
@@ -139,15 +104,8 @@ export default function DashboardLoginPage() {
               "dark:bg-[hsl(var(--card))]/90 dark:supports-[backdrop-filter]:bg-[hsl(var(--card))]/75"
             )}
           >
-            {/* Brand mark (no logo image) */}
-            <div className="mb-8 flex flex-col items-center gap-3">
-              <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-[#78d655] to-[#65c247] text-[#1a241e] shadow-[0_8px_28px_-8px_rgba(120,214,85,0.6)]">
-                <Sparkles className="h-7 w-7" strokeWidth={2.25} />
-              </span>
-              <span className="text-center">
-                <span className="block text-lg font-bold tracking-tight text-foreground dark:text-white">Somsuite</span>
-                <span className="block text-[11px] font-medium text-muted-foreground dark:text-white/45">Technology Solutions</span>
-              </span>
+            <div className="mb-8 flex justify-center">
+              <DashboardLogo className="h-14 max-w-[220px]" />
             </div>
 
             <div className="mb-8 space-y-2 text-center">
@@ -158,6 +116,17 @@ export default function DashboardLoginPage() {
                 Sign in to manage content, HR, contracts, and quotations.
               </p>
             </div>
+
+            {!isCmsConfigured() && (
+              <p
+                role="alert"
+                className="mb-6 rounded-xl border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm text-foreground"
+              >
+                This site is not connected to its backend yet. Set{" "}
+                <code className="font-mono text-xs">NEXT_PUBLIC_CMS_API_URL</code> and
+                rebuild the site.
+              </p>
+            )}
 
             <form onSubmit={onSubmit} className="space-y-5">
               <div className="space-y-2">
@@ -222,24 +191,9 @@ export default function DashboardLoginPage() {
                 <Button
                   type="submit"
                   disabled={busy}
-                  className={cn(
-                    "group relative h-12 w-full overflow-hidden rounded-xl border-0",
-                    "bg-gradient-to-r from-[hsl(var(--brand-accent))] via-[hsl(var(--brand-accent))] to-[hsl(var(--brand-accent-muted))]",
-                    "text-[15px] font-bold tracking-tight text-white dark:text-[hsl(var(--brand-primary))]",
-                    "shadow-[0_8px_32px_-8px_hsl(var(--brand-accent)/0.55),0_0_0_1px_hsl(var(--brand-accent)/0.2)_inset]",
-                    "transition-all duration-300 ease-out",
-                    "hover:scale-[1.02] hover:shadow-[0_12px_40px_-8px_hsl(var(--brand-accent)/0.45)]",
-                    "active:scale-[0.98]",
-                    "disabled:opacity-55 disabled:hover:scale-100 disabled:hover:shadow-[0_8px_32px_-8px_hsl(var(--brand-accent)/0.55)]"
-                  )}
+                  className="h-12 w-full rounded-xl text-[15px] font-semibold"
                 >
-                  <span
-                    className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full"
-                    aria-hidden
-                  />
-                  <span className="relative">
-                    {busy ? "Signing in…" : "Sign in"}
-                  </span>
+                  {busy ? "Signing in…" : "Sign in"}
                 </Button>
               </div>
             </form>
@@ -259,9 +213,6 @@ export default function DashboardLoginPage() {
                   Back to site
                 </Link>
               </Button>
-              <p className="text-center text-[11px] leading-relaxed text-muted-foreground dark:text-zinc-600">
-                Demo session · local static data
-              </p>
             </div>
           </div>
         </div>

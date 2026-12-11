@@ -72,6 +72,17 @@ class CmsApiTests(APITestCase):
         self.assertEqual(me.data["email"], "admin@test.local")
         self.assertEqual(me.data["role"], "admin")
 
+    def test_client_accounts_cannot_sign_in_to_the_dashboard(self):
+        self.logout()
+        User.objects.create_user(
+            email="client@test.local", password="Passw0rd!", name="Client", role="CLIENT"
+        )
+        response = self.client.post(
+            "/auth/login", {"email": "client@test.local", "password": "Passw0rd!"}, format="json"
+        )
+        self.assertEqual(response.status_code, 403)
+        self.assertNotIn("token", response.data)
+
     def test_protected_endpoints_require_authentication(self):
         self.logout()
         response = self.client.get("/categories")
@@ -130,6 +141,9 @@ class CmsApiTests(APITestCase):
         request_obj = Request.objects.get(id=created.data["id"])
         self.assertEqual(request_obj.project.name, "General Inquiries")
         self.assertEqual(request_obj.project.category.name, "General")
+        # The enquiries inbox must never show up in the public portfolio.
+        names = [p["name"] for p in self.client.get("/public/projects").data]
+        self.assertNotIn("General Inquiries", names)
 
     def test_digital_contract_public_signing_flow(self):
         created = self.client.post(
@@ -220,6 +234,19 @@ class CmsApiTests(APITestCase):
         self.assertEqual(served.status_code, 200)
         self.assertIn("immutable", served["Cache-Control"])
         self.assertEqual(b"".join(served.streaming_content), PNG_BYTES)
+
+    def test_upload_extension_comes_from_the_type_and_svg_cannot_run_scripts(self):
+        upload = SimpleUploadedFile("evil.html", b"<svg/>", content_type="image/svg+xml")
+        url = self.client.post("/uploads", {"file": upload}, format="multipart").data["url"]
+        self.assertTrue(url.endswith(".svg"))
+        served = self.client.get(url)
+        self.assertEqual(served["Content-Type"], "image/svg+xml")
+        self.assertIn("sandbox", served["Content-Security-Policy"])
+        self.assertEqual(served["X-Content-Type-Options"], "nosniff")
+
+    def test_missing_or_outside_files_are_not_found(self):
+        for key in ("images/nope.png", "../../config/settings.py", "images"):
+            self.assertEqual(self.client.get(f"/public/files/{key}").status_code, 404, key)
 
     def test_project_portfolio_fields_and_public_visibility(self):
         created = self.client.post(

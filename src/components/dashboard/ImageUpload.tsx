@@ -13,13 +13,15 @@ type ImageUploadProps = {
   className?: string;
   /** Square-ish preview height in px (default 160). */
   height?: number;
+  /** Logos and icons: show the whole image, on a tone where dark and white art both read. */
+  contain?: boolean;
 };
 
 /**
- * Uploads an image to object storage (MinIO) and reports back its URL.
+ * Uploads an image to the backend (stored in MinIO on the server) and reports back its path.
  * Shows a live preview and a remove button.
  */
-export function ImageUpload({ value, onChange, className, height = 160 }: ImageUploadProps) {
+export function ImageUpload({ value, onChange, className, height = 160, contain }: ImageUploadProps) {
   const inputRef = React.useRef<HTMLInputElement>(null);
   const [busy, setBusy] = React.useState(false);
 
@@ -65,7 +67,7 @@ export function ImageUpload({ value, onChange, className, height = 160 }: ImageU
           <img
             src={value}
             alt="Uploaded preview"
-            className="h-full w-full object-cover"
+            className={cn("h-full w-full", contain ? "bg-[#8fa398] object-contain p-4" : "object-cover")}
           />
           <div className="absolute inset-0 flex items-center justify-center gap-2 bg-black/55 opacity-0 transition-opacity group-hover:opacity-100">
             <button

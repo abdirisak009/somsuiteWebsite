@@ -8,14 +8,16 @@ This project has been **migrated from Vite + React Router to Next.js (App Router
 - **Build:** `npm run build`
 - **Start (production):** `npm run start`
 
-The frontend ships with a static in-browser data layer, so it runs on its own.
-A Django + PostgreSQL API (dashboard CMS + client portal) lives in [`backend/`](backend/README.md)
-and can be connected through `NEXT_PUBLIC_CMS_API_URL` / `NEXT_PUBLIC_API_BASE_URL`.
+The dashboard, contact forms and contract signing need the Django API in
+[`backend/`](backend/README.md). Set `NEXT_PUBLIC_CMS_API_URL` to its address before
+`npm run dev` or `npm run build` (it is inlined at build time). Without it the marketing pages
+still render from built-in defaults, but nobody can sign in to the dashboard.
 
 ## Key routes
 
 - `/` — Home  
-- `/login`, `/admin`, `/dashboard` — Placeholder pages (no backend)  
+- `/dashboard` — Admin dashboard (staff sign-in, data from the database)  
+- `/login`, `/admin`, `/clients` — Client portal (still browser-only sample data)  
 - `/about`, `/services`, `/contact`, `/products/*`, etc. — Marketing pages  
 
 ---

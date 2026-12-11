@@ -3,6 +3,8 @@
 import { useState, useRef, useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
+import { usePageContent } from '@/components/SiteContentProvider';
+import chatContent from '@/content/pages/chat';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card } from '@/components/ui/card';
@@ -15,7 +17,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 
-type Message = { role: 'user' | 'assistant'; content: string };
+type Message = { role: 'user' | 'assistant'; content: string; showContact?: boolean };
 
 const LANGUAGES = {
   en: { name: 'English', flag: '🇬🇧' },
@@ -26,6 +28,7 @@ const LANGUAGES = {
 };
 
 export const SupportChat = () => {
+  const c = usePageContent('chat', chatContent);
   const pathname = usePathname();
   const isHome = pathname === '/';
   const [isOpen, setIsOpen] = useState(false);
@@ -49,13 +52,13 @@ export const SupportChat = () => {
     if (isOpen && !hasGreeted) {
       const greetingMessage: Message = { 
         role: 'assistant', 
-        content: 'Hi, How can I help you? If you need to speak with a human agent, just let me know!' 
+        content: c.greetingText
       };
       setMessages([greetingMessage]);
       setHasGreeted(true);
       setShowGreetingBubble(false);
     }
-  }, [isOpen, hasGreeted]);
+  }, [isOpen, hasGreeted, c.greetingText]);
 
   useEffect(() => {
     // Show greeting bubble after 1 second on page load
@@ -67,7 +70,7 @@ export const SupportChat = () => {
   }, []);
 
   const openContact = () => {
-    window.location.href = "/contact";
+    window.location.href = c.contactButtonHref || "/contact";
   };
 
   const sendMessage = async () => {
@@ -87,8 +90,8 @@ export const SupportChat = () => {
       setTimeout(() => {
         const humanResponse: Message = {
           role: 'assistant',
-          content:
-            "We can connect you with our team. Use the button below to open our contact page and send a message.",
+          content: c.humanReplyText,
+          showContact: true,
         };
         setMessages((prev) => [...prev, humanResponse]);
       }, 500);
@@ -101,8 +104,8 @@ export const SupportChat = () => {
       ...prev,
       {
         role: "assistant",
-        content:
-          "Thanks for your message. Use the button below to reach us on our contact page—we'll get back to you there.",
+        content: c.replyText,
+        showContact: true,
       },
     ]);
     setIsLoading(false);
@@ -114,6 +117,8 @@ export const SupportChat = () => {
       sendMessage();
     }
   };
+
+  if (!c.showChat) return null;
 
   return (
     <>
@@ -138,8 +143,8 @@ export const SupportChat = () => {
                   <MessageCircle className="w-4 h-4 sm:w-5 sm:h-5 text-primary" />
                 </div>
                 <div>
-                  <p className="font-semibold text-foreground text-xs sm:text-sm mb-1">Hi, How can I help you?</p>
-                  <p className="text-[10px] sm:text-xs text-muted-foreground">Click the chat button to start</p>
+                  <p className="font-semibold text-foreground text-xs sm:text-sm mb-1">{c.bubbleTitle}</p>
+                  <p className="text-[10px] sm:text-xs text-muted-foreground">{c.bubbleHint}</p>
                 </div>
               </div>
             </div>
@@ -206,10 +211,10 @@ export const SupportChat = () => {
                     <MessageCircle className="w-6 h-6 text-primary animate-pulse" style={{ animationDuration: '2s' }} />
                   </div>
                   <div>
-                    <h3 className="font-bold text-white text-lg">Support Chat</h3>
+                    <h3 className="font-bold text-white text-lg">{c.windowTitle}</h3>
                     <div className="flex items-center gap-1">
                       <div className="w-2 h-2 rounded-full bg-green-400 animate-pulse"></div>
-                      <p className="text-xs text-white/70">Online • Ready to help</p>
+                      <p className="text-xs text-white/70">{c.windowStatus}</p>
                     </div>
                   </div>
                 </div>
@@ -269,13 +274,13 @@ export const SupportChat = () => {
                   </div>
                 </div>
                 
-                {msg.role === "assistant" && /button below/i.test(msg.content) && (
+                {msg.showContact && (
                   <div className="flex justify-start mt-2 animate-fade-in">
                     <Button
                       onClick={openContact}
                       className="bg-accent hover:bg-accent-hover text-primary flex items-center gap-2 shadow-lg"
                     >
-                      Go to contact
+                      {c.contactButtonLabel}
                     </Button>
                   </div>
                 )}
@@ -300,7 +305,7 @@ export const SupportChat = () => {
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 onKeyPress={handleKeyPress}
-                placeholder="Type your message..."
+                placeholder={c.inputPlaceholder}
                 disabled={isLoading}
                 className="flex-1"
               />
@@ -314,7 +319,7 @@ export const SupportChat = () => {
               </Button>
             </div>
             <p className="text-xs text-muted-foreground mt-2 text-center">
-              For detailed help, use our contact page
+              {c.footnote}
             </p>
           </div>
         </Card>

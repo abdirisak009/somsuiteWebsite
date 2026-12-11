@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 import { ArrowDown, ArrowUp, ChevronDown, Plus, Trash2 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -49,23 +49,29 @@ function itemTitle(item: Json, index: number): string {
   return `Item ${index + 1}`;
 }
 
+/** The field to reveal, e.g. after clicking its text in the preview. `n` changes on every request. */
+export type ContentFocus = { path: string; n: number } | null;
+export const ContentFocusContext = createContext<ContentFocus>(null);
+
 type FieldProps = {
   name: string;
+  /** Where the value sits in the document, e.g. "hero.stats.0.label". */
+  path: string;
   value: Json;
   template: Json;
   onChange: (v: Json) => void;
   depth?: number;
 };
 
-export function ContentField({ name, value, template, onChange, depth = 0 }: FieldProps) {
+export function ContentField({ name, path, value, template, onChange, depth = 0 }: FieldProps) {
   const label = humanizeKey(name);
 
   if (typeof template === "string") {
     const str = typeof value === "string" ? value : "";
     if (IMAGE_KEY.test(name)) {
       return (
-        <FieldShell label={label}>
-          <ImageUpload value={str} onChange={onChange} height={140} />
+        <FieldShell label={label} path={path}>
+          <ImageUpload value={str} onChange={onChange} height={140} contain={/logo|icon/i.test(name)} />
           <Input
             value={str}
             onChange={(e) => onChange(e.target.value)}
@@ -77,7 +83,7 @@ export function ContentField({ name, value, template, onChange, depth = 0 }: Fie
     }
     const long = LONG_KEY.test(name) || template.length > 80 || str.length > 80;
     return (
-      <FieldShell label={label}>
+      <FieldShell label={label} path={path}>
         {long ? (
           <Textarea value={str} onChange={(e) => onChange(e.target.value)} rows={3} />
         ) : (
@@ -93,7 +99,7 @@ export function ContentField({ name, value, template, onChange, depth = 0 }: Fie
 
   if (typeof template === "number") {
     return (
-      <FieldShell label={label}>
+      <FieldShell label={label} path={path}>
         <Input
           type="number"
           value={typeof value === "number" ? value : 0}
@@ -116,6 +122,7 @@ export function ContentField({ name, value, template, onChange, depth = 0 }: Fie
     return (
       <ArrayField
         label={label}
+        path={path}
         value={Array.isArray(value) ? value : []}
         template={template}
         onChange={onChange}
@@ -136,7 +143,7 @@ export function ContentField({ name, value, template, onChange, depth = 0 }: Fie
         <legend className="px-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
           {label}
         </legend>
-        <ObjectFields value={obj} template={template} onChange={onChange} depth={depth + 1} />
+        <ObjectFields path={path} value={obj} template={template} onChange={onChange} depth={depth + 1} />
       </fieldset>
     );
   }
@@ -145,11 +152,13 @@ export function ContentField({ name, value, template, onChange, depth = 0 }: Fie
 }
 
 export function ObjectFields({
+  path,
   value,
   template,
   onChange,
   depth = 0,
 }: {
+  path: string;
   value: Record<string, Json>;
   template: Record<string, Json>;
   onChange: (v: Record<string, Json>) => void;
@@ -161,6 +170,7 @@ export function ObjectFields({
         <ContentField
           key={key}
           name={key}
+          path={path ? `${path}.${key}` : key}
           value={value[key] ?? template[key]}
           template={template[key]}
           onChange={(v) => onChange({ ...value, [key]: v })}
@@ -173,12 +183,14 @@ export function ObjectFields({
 
 function ArrayField({
   label,
+  path,
   value,
   template,
   onChange,
   depth,
 }: {
   label: string;
+  path: string;
   value: Json[];
   template: Json[];
   onChange: (v: Json) => void;
@@ -186,6 +198,13 @@ function ArrayField({
 }) {
   const itemTemplate: Json = template[0] ?? "";
   const [open, setOpen] = useState<number | null>(null);
+  const focus = useContext(ContentFocusContext);
+
+  useEffect(() => {
+    if (focus?.path.startsWith(`${path}.`)) {
+      setOpen(Number(focus.path.slice(path.length + 1).split(".")[0]));
+    }
+  }, [focus, path]);
 
   const move = (from: number, to: number) => {
     if (to < 0 || to >= value.length) return;
@@ -239,6 +258,7 @@ function ArrayField({
                 <div className="min-w-0 flex-1">
                   <ContentField
                     name={label.toLowerCase().endsWith("images") ? "image" : "text"}
+                    path={`${path}.${i}`}
                     value={item}
                     template={itemTemplate}
                     onChange={(v) => onChange(value.map((x, idx) => (idx === i ? v : x)))}
@@ -269,6 +289,7 @@ function ArrayField({
               {expanded && (
                 <div className="border-t border-border p-3 dark:border-white/10">
                   <ObjectFields
+                    path={`${path}.${i}`}
                     value={isObject(item) ? item : {}}
                     template={itemTemplate as Record<string, Json>}
                     onChange={(v) => onChange(value.map((x, idx) => (idx === i ? v : x)))}
@@ -284,9 +305,17 @@ function ArrayField({
   );
 }
 
-function FieldShell({ label, children }: { label: string; children: React.ReactNode }) {
+function FieldShell({
+  label,
+  path,
+  children,
+}: {
+  label: string;
+  path: string;
+  children: React.ReactNode;
+}) {
   return (
-    <div className="space-y-1.5">
+    <div className="scroll-mt-24 space-y-1.5 rounded-md" data-field={path}>
       <span className="block text-sm font-medium">{label}</span>
       {children}
     </div>

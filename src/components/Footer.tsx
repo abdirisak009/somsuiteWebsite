@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
+import { isUploaded } from "@/components/BrandLogo";
 import {
   Mail,
   Phone,
@@ -36,7 +37,7 @@ const Footer = () => {
             <Image
               src={logoSrc}
               alt={c.brand.logoAlt}
-              unoptimized={/^(https?:|data:)/.test(logoSrc)}
+              unoptimized={isUploaded(logoSrc)}
               width={220}
               height={61}
               className="mb-5 h-12 w-auto max-w-[220px] object-contain object-left sm:h-14"

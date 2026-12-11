@@ -99,15 +99,15 @@ export default function QuotationsPage() {
       );
       const body: QuotationUpsertBody = {
         customerName: form.customerName.trim(),
-        customerEmail: form.customerEmail.trim() || undefined,
-        customerCompany: form.customerCompany.trim() || undefined,
-        customerAddress: form.customerAddress.trim() || undefined,
+        customerEmail: form.customerEmail.trim(),
+        customerCompany: form.customerCompany.trim(),
+        customerAddress: form.customerAddress.trim(),
         taxPercent: form.taxPercent,
         validUntil: form.validUntilStr.trim()
           ? form.validUntilStr.trim()
           : null,
         status: form.status,
-        notes: form.notes.trim() || undefined,
+        notes: form.notes.trim(),
         lines,
       };
       if (lines.length === 0) {

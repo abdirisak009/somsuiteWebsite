@@ -12,6 +12,18 @@ const projectsContent = {
   viewProjectLabel: "View project",
   filterAllLabel: "All",
   emptyText: "No projects in this category yet.",
+  /** Labels on each project's own page. */
+  projectPage: {
+    backLabel: "All projects",
+    visitLabel: "Visit",
+    openLabel: "Open",
+    highlightsHeading: "Highlights",
+    clientLabel: "Client",
+    yearLabel: "Year",
+    locationLabel: "Location",
+    categoryLabel: "Category",
+    typeLabel: "Type",
+  },
   cta: {
     title: "Ready to build yours?",
     subtitle:

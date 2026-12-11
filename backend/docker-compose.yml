@@ -18,12 +18,34 @@ services:
       timeout: 5s
       retries: 10
 
+  # Uploaded images and PDFs. Reached only by the backend; the admin console is
+  # on http://127.0.0.1:9001 of the server. MinIO, Inc. no longer publishes its own
+  # images, so this is a community-maintained fork; MINIO_IMAGE selects another one.
+  minio:
+    image: ${MINIO_IMAGE:-pgsty/minio:RELEASE.2026-08-04T00-00-00Z}
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ACCESS_KEY:-somsuite}
+      MINIO_ROOT_PASSWORD: ${MINIO_SECRET_KEY:?Set MINIO_SECRET_KEY in backend/.env (8+ characters)}
+    ports:
+      - "127.0.0.1:${MINIO_CONSOLE_PORT:-9001}:9001"
+    volumes:
+      - miniodata:/data
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
   backend:
     build:
       context: .
     restart: unless-stopped
     depends_on:
       db:
+        condition: service_healthy
+      minio:
         condition: service_healthy
     environment:
       DJANGO_DEBUG: "0"
@@ -32,6 +54,10 @@ services:
       DJANGO_CSRF_TRUSTED_ORIGINS: ${DJANGO_CSRF_TRUSTED_ORIGINS:-http://localhost:3000}
       DATABASE_URL: postgresql://${POSTGRES_USER:-somsuite}:${POSTGRES_PASSWORD:-somsuite}@db:5432/${POSTGRES_DB:-somsuite}
       CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000,http://127.0.0.1:3000}
+      MINIO_ENDPOINT: ${MINIO_ENDPOINT:-http://minio:9000}
+      MINIO_ACCESS_KEY: ${MINIO_ACCESS_KEY:-somsuite}
+      MINIO_SECRET_KEY: ${MINIO_SECRET_KEY}
+      MINIO_BUCKET: ${MINIO_BUCKET:-somsuite}
       NOTIFY_EMAIL: ${NOTIFY_EMAIL:-}
       SMTP_HOST: ${SMTP_HOST:-}
       SMTP_PORT: ${SMTP_PORT:-587}
@@ -43,6 +69,7 @@ services:
       - media:/app/media
     command: >
       sh -c "python manage.py migrate --noinput &&
+             python manage.py setup_storage &&
              gunicorn config.wsgi:application --bind 0.0.0.0:8000
              --workers 3 --timeout 60 --access-logfile - --error-logfile -"
 
@@ -64,5 +91,6 @@ services:
              python manage.py seed_demo"
 
 volumes:
+  miniodata:
   pgdata:
   media:

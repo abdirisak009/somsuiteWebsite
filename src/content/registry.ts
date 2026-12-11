@@ -5,6 +5,8 @@
  * view passes to `usePageContent`. `defaults` is the built-in copy, which also
  * defines the shape the dashboard editor renders.
  */
+import site from "./pages/site";
+import chat from "./pages/chat";
 import header from "./pages/header";
 import footer from "./pages/footer";
 import home from "./pages/home";
@@ -41,12 +43,16 @@ export type SitePageEntry = {
   group: string;
   /** Public URL to preview, if the entry is a page. */
   path?: string;
+  /** Page that shows this block, when it has no page of its own (default "/"). */
+  previewPath?: string;
   defaults: Record<string, unknown>;
 };
 
 export const SITE_PAGES: SitePageEntry[] = [
-  { key: "header", label: "Header (navigation)", group: "Site-wide", defaults: header },
+  { key: "site", label: "Browser title, icon & 404 page", group: "Site-wide", previewPath: "/page-not-found", defaults: site },
+  { key: "header", label: "Logo & menu", group: "Site-wide", defaults: header },
   { key: "footer", label: "Footer", group: "Site-wide", defaults: footer },
+  { key: "chat", label: "Support chat", group: "Site-wide", defaults: chat },
   { key: "home", label: "Home", group: "Main pages", path: "/", defaults: home },
   { key: "about", label: "About", group: "Main pages", path: "/about", defaults: about },
   { key: "services", label: "Services", group: "Main pages", path: "/services", defaults: services },

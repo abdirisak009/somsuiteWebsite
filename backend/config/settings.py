@@ -212,8 +212,37 @@ STATIC_ROOT = BASE_DIR / "staticfiles"
 MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
 
+# Uploaded images and PDFs: MinIO (or any S3-compatible store) when MINIO_ENDPOINT
+# is set, otherwise the local media folder. The bucket stays private; files are
+# always served through /public/files/<key>.
+MINIO_ENDPOINT = env("MINIO_ENDPOINT")
+
+
+def _build_media_storage() -> dict:
+    if not MINIO_ENDPOINT:
+        return {"BACKEND": "django.core.files.storage.FileSystemStorage"}
+    access_key, secret_key = env("MINIO_ACCESS_KEY"), env("MINIO_SECRET_KEY")
+    if not access_key or not secret_key:
+        raise ImproperlyConfigured(
+            "MINIO_ACCESS_KEY and MINIO_SECRET_KEY must be set when MINIO_ENDPOINT is set"
+        )
+    return {
+        "BACKEND": "storages.backends.s3.S3Storage",
+        "OPTIONS": {
+            "endpoint_url": MINIO_ENDPOINT,
+            "access_key": access_key,
+            "secret_key": secret_key,
+            "bucket_name": env("MINIO_BUCKET", "somsuite"),
+            "region_name": env("MINIO_REGION", "us-east-1"),
+            "addressing_style": "path",
+            "default_acl": None,
+            "file_overwrite": False,
+        },
+    }
+
+
 STORAGES = {
-    "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+    "default": _build_media_storage(),
     "staticfiles": {
         "BACKEND": (
             "django.contrib.staticfiles.storage.StaticFilesStorage"

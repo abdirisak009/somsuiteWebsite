@@ -10,14 +10,14 @@ from rest_framework_simplejwt.tokens import RefreshToken
 
 from apps.accounts.models import User
 from apps.accounts.serializers import CmsUserSerializer, PortalUserSerializer
-from apps.common.permissions import IsAdminOrStaff
+from apps.common.permissions import IsAdminOrStaff, is_admin_or_staff
 
 
 def _issue_token(user: User) -> str:
     return str(RefreshToken.for_user(user).access_token)
 
 
-def _login(request, *, serializer_class):
+def _login(request, *, serializer_class, staff_only=False):
     email = str(request.data.get("email", "")).strip().lower()
     password = str(request.data.get("password", ""))
     if not email or not password:
@@ -28,6 +28,12 @@ def _login(request, *, serializer_class):
         return Response(
             {"error": "Invalid email or password."},
             status=status.HTTP_401_UNAUTHORIZED,
+        )
+
+    if staff_only and not is_admin_or_staff(user):
+        return Response(
+            {"error": "This account does not have access to the dashboard."},
+            status=status.HTTP_403_FORBIDDEN,
         )
 
     return Response(
@@ -54,7 +60,7 @@ class CmsLoginView(APIView):
     permission_classes = [AllowAny]
 
     def post(self, request):
-        return _login(request, serializer_class=CmsUserSerializer)
+        return _login(request, serializer_class=CmsUserSerializer, staff_only=True)
 
 
 class CmsMeView(APIView):

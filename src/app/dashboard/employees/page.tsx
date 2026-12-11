@@ -69,7 +69,7 @@ function emptyForm(): EmployeeInput {
   };
 }
 
-function toDateInput(iso?: string): string {
+function toDateInput(iso?: string | null): string {
   if (!iso) return "";
   return iso.slice(0, 10);
 }
@@ -91,9 +91,7 @@ export default function EmployeesPage() {
     mutationFn: async () => {
       const payload: EmployeeInput = {
         ...form,
-        hireDate: hireDateStr.trim()
-          ? `${hireDateStr}T00:00:00Z`
-          : undefined,
+        hireDate: hireDateStr.trim() || null,
       };
       if (editing) {
         return cmsApi.updateEmployee(editing.id, payload);
