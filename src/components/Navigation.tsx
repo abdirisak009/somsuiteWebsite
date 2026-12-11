@@ -25,6 +25,9 @@ import {
   ChevronDown,
   ChevronRight,
   ArrowUpRight,
+  ArrowRight,
+  Phone,
+  Clock,
   type LucideIcon,
 } from "lucide-react";
 
@@ -157,6 +160,7 @@ const Navigation = () => {
   return (
     <nav className={cn("fixed top-0 z-[200] w-full font-nav", navFont.variable)}>
       <div ref={headerRef} className="flex flex-col overflow-visible">
+        {c.topBar?.show !== false && c.topBar ? <TopBar bar={c.topBar} /> : null}
         <header
           className={cn(
             "relative z-[1] overflow-visible border-b transition-all duration-300",
@@ -455,5 +459,46 @@ const Navigation = () => {
     </nav>
   );
 };
+
+/** Light green bar above the menu: a short message and how to reach us. */
+function TopBar({ bar }: { bar: HeaderContent["topBar"] }) {
+  const linkClass =
+    "inline-flex items-center gap-1.5 rounded transition-opacity hover:opacity-75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1f2e25]/50";
+  return (
+    <div className="relative z-[2] bg-[#78d655] text-[#1f2e25]">
+      <div className="mx-auto flex h-9 max-w-7xl items-center justify-between gap-4 px-4 text-[13px] font-medium sm:px-6 lg:px-8">
+        <p className="flex min-w-0 items-center gap-3">
+          {bar.message ? <span className="hidden truncate md:inline">{bar.message}</span> : null}
+          {bar.linkLabel ? (
+            <Link href={bar.linkHref || "/contact"} className={cn(linkClass, "shrink-0 font-bold")}>
+              {bar.linkLabel}
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+            </Link>
+          ) : null}
+        </p>
+        <div className="flex shrink-0 items-center gap-5">
+          {bar.hours ? (
+            <span className="hidden items-center gap-1.5 xl:inline-flex">
+              <Clock className="h-3.5 w-3.5" aria-hidden />
+              {bar.hours}
+            </span>
+          ) : null}
+          {bar.email ? (
+            <a href={`mailto:${bar.email}`} className={cn(linkClass, "hidden lg:inline-flex")}>
+              <Mail className="h-3.5 w-3.5" aria-hidden />
+              {bar.email}
+            </a>
+          ) : null}
+          {bar.phone ? (
+            <a href={bar.phoneHref || `tel:${bar.phone.replace(/[^+\d]/g, "")}`} className={linkClass}>
+              <Phone className="h-3.5 w-3.5" aria-hidden />
+              {bar.phone}
+            </a>
+          ) : null}
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export default Navigation;

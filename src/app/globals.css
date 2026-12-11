@@ -624,12 +624,8 @@
   /* Decorative overlays on marketing pages — keep subtle on dark */
   html.dark .marketing-page .absolute.inset-0[class*="from-background"],
   html:not(.light) .marketing-page .absolute.inset-0[class*="from-background"] {
-    background: radial-gradient(
-      ellipse 80% 60% at 50% 0%,
-      rgba(120, 214, 85, 0.1),
-      transparent 70%
-    ) !important;
-    opacity: 1 !important;
+    /* Dark mode stays flat dark green. */
+    background: none !important;
   }
 
   html.dark .marketing-page section.bg-gradient-to-b,
