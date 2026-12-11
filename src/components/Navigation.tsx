@@ -110,12 +110,28 @@ const Navigation = () => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileExpanded, setMobileExpanded] = useState<Record<string, boolean>>({});
   const headerRef = useRef<HTMLDivElement>(null);
+  const progressRef = useRef<HTMLSpanElement>(null);
+  const topBarRef = useRef<HTMLDivElement>(null);
+
+  /** When the header last started unfolding at the top of the page. */
+  const unfoldedAt = useRef(0);
+
+  // A folded top bar must not take keyboard focus.
+  useEffect(() => {
+    topBarRef.current?.toggleAttribute("inert", scrolled);
+    if (!scrolled) unfoldedAt.current = Date.now();
+  }, [scrolled]);
   const pathname = usePathname();
   const c = usePageContent("header", headerContent);
   const navEntries = buildNavEntries(c);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 16);
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 16);
+      // How far down the page the visitor is, drawn under the floating header.
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      progressRef.current?.style.setProperty("--read", String(max > 0 ? Math.min(1, window.scrollY / max) : 0));
+    };
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
@@ -125,20 +141,31 @@ const Navigation = () => {
     const el = headerRef.current;
     if (!el) return;
 
-    const syncHeaderHeight = () => {
+    // The page is pushed down by the full header (top bar included). While
+    // scrolled the header shrinks into a floating bar; keep the offset so the
+    // page does not jump, and measure again once it has settled back.
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const measure = () => {
+      // Only the full header counts: not while folded or still unfolding.
+      if (window.scrollY > 16 || Date.now() - unfoldedAt.current < 520) return;
       document.documentElement.style.setProperty("--site-header-h", `${el.offsetHeight}px`);
     };
+    const syncHeaderHeight = () => {
+      clearTimeout(timer);
+      timer = setTimeout(measure, 560);
+    };
 
-    syncHeaderHeight();
+    measure();
     const observer = new ResizeObserver(syncHeaderHeight);
     observer.observe(el);
     window.addEventListener("resize", syncHeaderHeight);
 
     return () => {
+      clearTimeout(timer);
       observer.disconnect();
       window.removeEventListener("resize", syncHeaderHeight);
     };
-  }, [isOpen, scrolled]);
+  }, []);
 
   const toggleMobileSection = (key: string) =>
     setMobileExpanded((prev) => ({ ...prev, [key]: !prev[key] }));
@@ -160,20 +187,48 @@ const Navigation = () => {
   return (
     <nav className={cn("fixed top-0 z-[200] w-full font-nav", navFont.variable)}>
       <div ref={headerRef} className="flex flex-col overflow-visible">
-        {c.topBar?.show !== false && c.topBar ? <TopBar bar={c.topBar} /> : null}
-        <header
+        {c.topBar?.show !== false && c.topBar ? (
+          // Folds away on scroll.
+          <div
+            className={cn(
+              "grid transition-[grid-template-rows,opacity] duration-500 ease-[cubic-bezier(0.2,0.8,0.2,1)] motion-reduce:transition-none",
+              scrolled ? "grid-rows-[0fr] opacity-0" : "grid-rows-[1fr] opacity-100"
+            )}
+            ref={topBarRef}
+          >
+            <div className="min-h-0 overflow-hidden">
+              <TopBar bar={c.topBar} />
+            </div>
+          </div>
+        ) : null}
+        {/* On scroll the header lifts off the edges into a floating rounded bar. */}
+        <div
           className={cn(
-            "relative z-[1] overflow-visible border-b transition-all duration-300",
-            scrolled
-              ? "border-[#78d655]/20 bg-[#25362c]/95 shadow-[0_8px_32px_-12px_rgba(0,0,0,0.45)] backdrop-blur-2xl light:border-border light:bg-background light:shadow-[0_8px_32px_-12px_rgba(15,23,42,0.12)]"
-              : "border-[#78d655]/15 bg-[#25362c]/90 backdrop-blur-xl light:border-border light:bg-background"
+            "transition-[padding] duration-500 ease-[cubic-bezier(0.2,0.8,0.2,1)] motion-reduce:transition-none",
+            scrolled && "px-3 pt-3 sm:px-5"
           )}
         >
+        <header
+          className={cn(
+            "relative z-[1] mx-auto overflow-visible transition-all duration-500 ease-[cubic-bezier(0.2,0.8,0.2,1)] motion-reduce:transition-none",
+            scrolled
+              ? "max-w-6xl rounded-2xl border border-[#78d655]/25 bg-[#25362c]/90 shadow-[0_18px_48px_-16px_rgba(0,0,0,0.6)] backdrop-blur-2xl light:border-[#1f2e25]/10 light:bg-white/85 light:shadow-[0_18px_48px_-18px_rgba(31,46,37,0.3)]"
+              : "max-w-[100vw] rounded-none border-b border-[#78d655]/15 bg-[#25362c]/90 backdrop-blur-xl light:border-border light:bg-background"
+          )}
+        >
+          <span
+            ref={progressRef}
+            className={cn(
+              "pointer-events-none absolute inset-x-5 bottom-0 h-[2px] origin-left scale-x-[var(--read,0)] rounded-full bg-[#78d655] transition-opacity duration-500",
+              scrolled ? "opacity-100" : "opacity-0"
+            )}
+            aria-hidden
+          />
           <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 overflow-visible px-4 sm:px-6 lg:gap-6 lg:px-8">
             <div
               className={cn(
-                "flex w-full items-center justify-between gap-3 overflow-visible transition-[height] duration-300 lg:gap-6",
-                scrolled ? "h-[3.5rem] lg:h-16" : "h-16 lg:h-[4.5rem]"
+                "flex w-full items-center justify-between gap-3 overflow-visible transition-[height] duration-500 lg:gap-6",
+                scrolled ? "h-14 lg:h-[3.75rem]" : "h-16 lg:h-[4.5rem]"
               )}
             >
               {/* Logo */}
@@ -455,6 +510,7 @@ const Navigation = () => {
             </div>
           )}
         </header>
+        </div>
       </div>
     </nav>
   );

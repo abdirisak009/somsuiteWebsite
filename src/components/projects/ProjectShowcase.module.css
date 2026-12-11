@@ -98,6 +98,7 @@
 /* ——— Controls ——— */
 
 .controls {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -105,6 +106,27 @@
   border-top: 1px solid var(--rule);
   border-bottom: 1px solid var(--rule);
   padding: 0.75rem 0;
+}
+
+.timer {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 2px;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: left;
+  background: var(--green);
+}
+
+.timerRunning {
+  animation: fill linear forwards;
+}
+
+@keyframes fill {
+  to {
+    transform: scaleX(1);
+  }
 }
 
 .names {

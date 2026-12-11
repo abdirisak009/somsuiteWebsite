@@ -114,6 +114,8 @@ export function HomeLanding({ portfolio, totalProjects }: { portfolio: Project[]
     <div className="somsuite-page-bg overflow-hidden text-on-surface">
       <HomeHero hero={hero} onViewModules={() => setErpDialogOpen(true)} />
 
+      <HomeProjects content={projects} projects={portfolio} total={totalProjects} />
+
       <HomeAbout about={about} hub={c.hubDiagram} />
 
       <HomeProcess process={process} />
@@ -259,7 +261,6 @@ export function HomeLanding({ portfolio, totalProjects }: { portfolio: Project[]
         </div>
       </section>
 
-      <HomeProjects content={projects} projects={portfolio} total={totalProjects} />
 
       {/* ——— CTA Banner ——— */}
       <section className={cn("home-cta-section relative py-14 sm:py-16 lg:py-20", heroFont.variable)}>
