@@ -10,6 +10,7 @@ const projectsContent = {
   },
   /** The projects themselves are managed in Dashboard → Projects. */
   viewProjectLabel: "View project",
+  visitWebsiteLabel: "Visit website",
   filterAllLabel: "All",
   emptyText: "No projects in this category yet.",
   /** Labels on each project's own page. */

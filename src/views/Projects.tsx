@@ -38,6 +38,7 @@ const Projects = ({ portfolio }: { portfolio: Project[] }) => {
           projects={portfolio}
           allLabel={c.filterAllLabel}
           viewLabel={c.viewProjectLabel}
+          visitLabel={c.visitWebsiteLabel}
           emptyText={c.emptyText}
         />
       </section>

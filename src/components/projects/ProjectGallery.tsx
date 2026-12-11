@@ -1,17 +1,19 @@
 "use client";
 
-import { useMemo, useState, type CSSProperties } from "react";
+import { useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { Project } from "@/lib/cms-api";
-import { projectAccent, projectHref, projectSite } from "@/lib/project-display";
+import { projectFacts, projectHref, projectIntro, projectLiveUrl } from "@/lib/project-display";
+import { ProjectSlab } from "./ProjectSlab";
 import styles from "./ProjectGallery.module.css";
 
 type Props = {
   projects: Project[];
   allLabel: string;
   viewLabel: string;
+  visitLabel: string;
   emptyText: string;
 };
 
@@ -21,10 +23,11 @@ function groupOf(p: Project): string {
 }
 
 /**
- * Every published project as large browser-frame cards. Filters appear once
- * projects use two or more categories. Every third card spans the full width.
+ * Every published project as a 3D screen with its website link. Filters appear once
+ * projects use two or more categories. Every third one spans
+ * the full width, with its text beside it.
  */
-export function ProjectGallery({ projects, allLabel, viewLabel, emptyText }: Props) {
+export function ProjectGallery({ projects, allLabel, viewLabel, visitLabel, emptyText }: Props) {
   const [filter, setFilter] = useState<string | null>(null);
 
   const groups = useMemo(() => {
@@ -55,58 +58,43 @@ export function ProjectGallery({ projects, allLabel, viewLabel, emptyText }: Pro
         <ul className={styles.grid}>
           {shown.map((p, i) => {
             const href = projectHref(p);
-            const external = /^https?:/.test(href);
-            const site = projectSite(p);
+            const live = projectLiveUrl(p);
+            const facts = projectFacts(p);
+            const intro = projectIntro(p);
             return (
-              <li
-                key={p.id}
-                className={cn(styles.item, i % 3 === 0 && styles.itemWide)}
-                style={{ "--accent": projectAccent(p) } as CSSProperties}
-              >
-                <Link
-                  href={href}
-                  className={styles.card}
-                  {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
-                >
-                  <span className={styles.frame}>
-                    <span className={styles.frameBar} aria-hidden>
-                      <span className={styles.dots}>
-                        <span />
-                        <span />
-                        <span />
-                      </span>
-                      <span className={styles.address}>{site || p.name}</span>
-                    </span>
-                    <span className={styles.screen}>
-                      {p.coverImage ? (
-                        <img src={p.coverImage} alt="" className={styles.cover} loading="lazy" />
-                      ) : (
-                        <span className={styles.poster} aria-hidden>
-                          <span className={styles.posterName}>{p.name}</span>
-                          {p.tags.length > 0 && (
-                            <span className={styles.chips}>
-                              {p.tags.slice(0, 4).map((t) => (
-                                <span key={t}>{t}</span>
-                              ))}
-                            </span>
-                          )}
-                        </span>
-                      )}
-                    </span>
-                  </span>
+              <li key={p.id} className={cn(styles.item, i % 3 === 0 && styles.itemWide)}>
+                <ProjectSlab project={p} angled={i % 3 === 2 ? "right" : "left"}>
+                  <Link href={href} className={styles.hit} tabIndex={-1} aria-hidden />
+                </ProjectSlab>
 
-                  <span className={styles.info}>
-                    <span className={styles.titleRow}>
-                      <span className={styles.name}>{p.name}</span>
-                      <ArrowUpRight className={styles.arrow} aria-hidden />
-                    </span>
-                    <span className={styles.meta}>
-                      {[p.badge || groupOf(p), p.year, site].filter(Boolean).join("  /  ")}
-                    </span>
-                    {p.description ? <span className={styles.desc}>{p.description}</span> : null}
-                    <span className={styles.srOnly}>{viewLabel}</span>
-                  </span>
-                </Link>
+                <div className={styles.info}>
+                  <div>
+                    <h2 className={styles.name}>
+                      <Link href={href}>{p.name}</Link>
+                    </h2>
+                    {facts.length > 0 && (
+                      <ul className={styles.facts}>
+                        {facts.map((f) => (
+                          <li key={f}>{f}</li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                  <div>
+                    {intro ? <p className={styles.desc}>{intro}</p> : null}
+                    <div className={styles.actions}>
+                      {live ? (
+                        <a href={live} target="_blank" rel="noreferrer" className={styles.visit}>
+                          {visitLabel}
+                          <ArrowUpRight aria-hidden />
+                        </a>
+                      ) : null}
+                      <Link href={href} className={styles.view}>
+                        {viewLabel}
+                      </Link>
+                    </div>
+                  </div>
+                </div>
               </li>
             );
           })}

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, Check } from "lucide-react";
 import { fetchPublicProject } from "@/lib/public-projects";
-import { projectAccent, projectSite } from "@/lib/project-display";
+import { projectAccent, projectIntro, projectSite, projectUrl } from "@/lib/project-display";
 import projectsContent from "@/content/pages/projects";
 import siteContent from "@/content/pages/site";
 import { fetchAllSiteContent, mergeContent } from "@/lib/site-content";
@@ -30,7 +30,8 @@ export default async function ProjectPage({ params }: Params) {
   const c = mergeContent(projectsContent, (await fetchAllSiteContent())["projects"]).projectPage;
 
   const site = projectSite(project);
-  const link = project.projectLink;
+  const link = projectUrl(project);
+  const intro = projectIntro(project);
   const external = /^https?:/.test(link);
   const paragraphs = (project.body || "")
     .split(/\n\s*\n/)
@@ -58,7 +59,7 @@ export default async function ProjectPage({ params }: Params) {
         </Link>
         {project.badge ? <p className={styles.badge}>{project.badge}</p> : null}
         <h1 className={styles.title}>{project.name}</h1>
-        {project.description ? <p className={styles.lead}>{project.description}</p> : null}
+        {intro ? <p className={styles.lead}>{intro}</p> : null}
         {link ? (
           <a
             href={link}

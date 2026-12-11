@@ -1,0 +1,214 @@
+/* A website as a solid 3D screen. --accent (the project's colour) is set inline. */
+
+.scene {
+  --frame: #1b2820;
+  --frame-bar: #223329;
+  --line: rgb(238 243 238 / 0.14);
+  --address: rgb(238 243 238 / 0.6);
+
+  position: relative;
+  perspective: 1500px;
+}
+
+:global(html.light) .scene {
+  --frame: #ffffff;
+  --frame-bar: #eef3ee;
+  --line: rgb(31 46 37 / 0.14);
+  --address: #5b6e62;
+}
+
+.slab {
+  --rest-x: 0deg;
+  --rest-y: 0deg;
+
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateX(calc(var(--rest-x) + var(--py, 0) * -7deg)) rotateY(calc(var(--rest-y) + var(--px, 0) * 10deg));
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Follow the mouse closely; ease back when it leaves. */
+.slab[data-live] {
+  transition-duration: 0.12s;
+}
+
+.angled .slab {
+  --rest-x: 8deg;
+  --rest-y: 24deg;
+}
+
+.angledBack .slab {
+  --rest-x: 8deg;
+  --rest-y: -24deg;
+}
+
+.angled .slab[data-live] {
+  --rest-x: 4deg;
+  --rest-y: 12deg;
+}
+
+.angledBack .slab[data-live] {
+  --rest-x: 4deg;
+  --rest-y: -12deg;
+}
+
+/* ——— Thickness: stacked plates behind the face ——— */
+
+.layer {
+  position: absolute;
+  inset: 0;
+  border-radius: 1.1rem;
+}
+
+.layer1 {
+  transform: translateZ(-18px);
+  background: color-mix(in srgb, var(--accent) 85%, #1f2e25);
+}
+
+.layer2 {
+  transform: translateZ(-36px);
+  background: color-mix(in srgb, var(--accent) 65%, #1f2e25);
+}
+
+.layer3 {
+  transform: translateZ(-54px);
+  background: color-mix(in srgb, var(--accent) 45%, #1f2e25);
+}
+
+.face {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.1rem;
+  border: 1px solid var(--line);
+  background: var(--frame);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--frame-bar);
+  padding: 0.6rem 0.9rem;
+}
+
+.dots {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.dots span {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--line);
+}
+
+.dots span:first-child {
+  background: var(--accent);
+}
+
+.address {
+  flex: 1;
+  max-width: 22rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  border-radius: 0.4rem;
+  background: var(--frame);
+  padding: 0.22rem 0.7rem;
+  font-size: 0.8125rem;
+  color: var(--address);
+}
+
+/* Website screenshots are wide; keep their logo and headline in view. */
+.screen {
+  aspect-ratio: 2 / 1;
+}
+
+.cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left top;
+}
+
+.poster {
+  display: flex;
+  height: 100%;
+  align-items: flex-end;
+  padding: 7%;
+  background:
+    radial-gradient(circle at 85% 15%, color-mix(in srgb, var(--accent) 60%, transparent), transparent 55%),
+    linear-gradient(160deg, color-mix(in srgb, var(--accent) 26%, #1f2e25), #17211b);
+  color: #fff;
+  container-type: inline-size;
+}
+
+.posterName {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: clamp(1.5rem, 11cqi, 5.5rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+/* Light sliding over the glass, under the mouse. */
+.sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    circle at calc(50% + var(--px, 0) * 50%) calc(50% + var(--py, 0) * 50%),
+    rgb(255 255 255 / 0.22),
+    transparent 45%
+  );
+  transition: opacity 0.3s;
+}
+
+.slab[data-live] .sheen {
+  opacity: 1;
+}
+
+/* Soft shadow on the ground. */
+.floor {
+  position: absolute;
+  z-index: -1;
+  left: 6%;
+  right: 6%;
+  bottom: -2.75rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--accent) 30%, #000);
+  opacity: 0.45;
+  filter: blur(26px);
+}
+
+:global(html.light) .floor {
+  background: color-mix(in srgb, var(--accent) 45%, #1f2e25);
+  opacity: 0.35;
+}
+
+@media (max-width: 639px) {
+  .layer1 {
+    transform: translateZ(-9px);
+  }
+  .layer2 {
+    transform: translateZ(-18px);
+  }
+  .layer3 {
+    transform: translateZ(-27px);
+  }
+  .scene {
+    perspective: 900px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slab {
+    --px: 0 !important;
+    --py: 0 !important;
+    transition: none;
+  }
+}

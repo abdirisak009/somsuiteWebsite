@@ -5,7 +5,7 @@ import { ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { Project } from "@/lib/cms-api";
 import type { HomeContent } from "@/content/pages/home";
-import { ProjectIndex } from "@/components/projects/ProjectIndex";
+import { ProjectShowcase } from "@/components/projects/ProjectShowcase";
 import styles from "./HomeProjects.module.css";
 import { displayFont } from "./homeFonts";
 
@@ -16,7 +16,7 @@ type Props = {
   total: number;
 };
 
-/** "Our projects": header plus the work index of featured projects (managed in Dashboard → Projects). */
+/** "Our projects": header plus the 3D showcase (managed in Dashboard → Projects). */
 export function HomeProjects({ content, projects, total }: Props) {
   if (projects.length === 0) return null;
   return (
@@ -34,7 +34,11 @@ export function HomeProjects({ content, projects, total }: Props) {
           {content.subtitle ? <p className={styles.subtitle}>{content.subtitle}</p> : null}
         </header>
 
-        <ProjectIndex projects={projects} viewLabel={content.viewProjectLabel} />
+        <ProjectShowcase
+          projects={projects}
+          viewLabel={content.viewProjectLabel}
+          visitLabel={content.visitWebsiteLabel}
+        />
 
         {content.viewAllLabel ? (
           <Link href={content.viewAllHref || "/projects"} className={styles.explore}>

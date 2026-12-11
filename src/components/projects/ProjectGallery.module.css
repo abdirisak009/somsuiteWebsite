@@ -1,4 +1,4 @@
-/* All-projects gallery. Cards receive --accent (the project's colour) inline. */
+/* All-projects gallery. The 3D screens are in ProjectSlab. */
 
 .gallery {
   --green: #78d655;
@@ -9,6 +9,7 @@
   --frame: #1b2820;
   --frame-bar: #223329;
 
+  padding-top: 1.5rem;
   color: var(--ink);
 }
 
@@ -96,210 +97,112 @@
   }
 }
 
-.card {
-  display: block;
-  border-radius: 1.25rem;
-  outline: none;
-}
-
-.card:focus-visible {
-  outline: 2px solid var(--green);
-  outline-offset: 6px;
-}
-
-.frame {
-  display: block;
-  overflow: hidden;
-  border-radius: 1.1rem;
-  border: 1px solid var(--rule);
-  background: var(--frame);
-  box-shadow:
-    0 30px 60px -36px rgb(0 0 0 / 0.5),
-    0 0 0 0 color-mix(in srgb, var(--accent) 0%, transparent);
-  transition:
-    transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
-    box-shadow 0.35s;
-}
-
-.card:hover .frame,
-.card:focus-visible .frame {
-  transform: translateY(-6px);
-  box-shadow:
-    0 40px 70px -36px rgb(0 0 0 / 0.55),
-    0 0 0 6px color-mix(in srgb, var(--accent) 22%, transparent);
-}
-
-.frameBar {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  border-bottom: 1px solid var(--rule);
-  background: var(--frame-bar);
-  padding: 0.6rem 0.9rem;
-}
-
-.dots {
-  display: flex;
-  gap: 0.35rem;
-}
-
-.dots span {
-  width: 0.6rem;
-  height: 0.6rem;
-  border-radius: 50%;
-  background: var(--rule);
-}
-
-.address {
-  flex: 1;
-  max-width: 22rem;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  border-radius: 0.4rem;
-  background: var(--frame);
-  padding: 0.22rem 0.7rem;
-  font-size: 0.8125rem;
-  color: var(--ink-faint);
-}
-
-.screen {
-  display: block;
-  aspect-ratio: 16 / 10;
-}
-
-.itemWide .screen {
-  aspect-ratio: 16 / 9;
-}
-
-@media (min-width: 900px) {
-  .itemWide .screen {
-    aspect-ratio: 21 / 9;
-  }
-}
-
-.cover {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top;
-}
-
-.poster {
-  display: flex;
-  height: 100%;
-  flex-direction: column;
-  justify-content: flex-end;
-  gap: 1rem;
-  padding: clamp(1.5rem, 3vw, 2.5rem);
-  background:
-    radial-gradient(circle at 85% 15%, color-mix(in srgb, var(--accent) 55%, transparent), transparent 55%),
-    linear-gradient(160deg, color-mix(in srgb, var(--accent) 24%, #1f2e25), #141d17);
-  color: #fff;
-}
-
-.posterName {
-  font-family: var(--font-display), system-ui, sans-serif;
-  font-size: clamp(2rem, 4vw, 3.5rem);
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: -0.045em;
-}
-
-.itemWide .posterName {
-  font-size: clamp(2.5rem, 6vw, 5rem);
-}
-
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-}
-
-.chips span {
-  border-radius: 999px;
-  border: 1px solid rgb(255 255 255 / 0.25);
-  background: rgb(255 255 255 / 0.08);
-  padding: 0.2rem 0.65rem;
-  font-size: 0.8125rem;
-  color: rgb(255 255 255 / 0.85);
+.hit {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
 }
 
 /* ——— Caption ——— */
 
 .info {
-  display: block;
-  padding: 1.5rem 0.25rem 0;
+  display: grid;
+  gap: 1rem;
+  padding: 3.25rem 0.25rem 0;
 }
 
-.titleRow {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
+@media (min-width: 900px) {
+  .itemWide {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.8fr);
+    align-items: center;
+    gap: 4.5rem;
+  }
+  .itemWide .info {
+    padding: 0;
+  }
 }
 
 .name {
   font-family: var(--font-display), system-ui, sans-serif;
-  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  font-size: clamp(1.6rem, 2.8vw, 2.25rem);
   font-weight: 700;
-  line-height: 1.1;
+  line-height: 1.08;
   letter-spacing: -0.035em;
-  transition: color 0.25s;
 }
 
-.card:hover .name {
+.name a {
+  transition: color 0.2s;
+}
+
+.name a:hover {
   color: var(--green);
 }
 
-.arrow {
-  width: 1.5rem;
-  height: 1.5rem;
-  flex-shrink: 0;
-  color: var(--ink-faint);
-  transition:
-    transform 0.25s,
-    color 0.25s;
-}
-
-.card:hover .arrow {
-  color: var(--green);
-  transform: translate(2px, -2px);
-}
-
-.meta {
-  margin-top: 0.4rem;
-  display: block;
+.facts {
+  margin-top: 0.6rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.1rem;
   font-size: 0.9375rem;
   color: var(--ink-faint);
-  white-space: pre-wrap;
 }
 
 .desc {
-  margin-top: 0.85rem;
-  display: block;
   max-width: 38rem;
   font-size: 1.0625rem;
   line-height: 1.6;
+  white-space: pre-line;
   color: var(--ink-soft);
 }
 
-.srOnly {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
+.actions {
+  margin-top: 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .frame,
-  .name,
-  .arrow {
-    transition: none;
-  }
-  .card:hover .frame {
-    transform: none;
-  }
+.visit,
+.view {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.45rem;
+  border-radius: 0.7rem;
+  padding: 0 1.15rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s;
+}
+
+.visit {
+  background: #78d655;
+  color: #1f2e25;
+}
+
+.visit:hover {
+  background: #8fe06f;
+}
+
+.visit svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.view {
+  border: 1px solid var(--rule);
+}
+
+.view:hover {
+  border-color: var(--green);
+}
+
+.visit:focus-visible,
+.view:focus-visible,
+.name a:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
 }

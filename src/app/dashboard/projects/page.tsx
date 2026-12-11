@@ -111,7 +111,7 @@ const emptyForm: ProjectForm = {
   galleryImages: [],
   accentColor: "",
   published: true,
-  featured: false,
+  featured: true,
   sortOrder: "0",
 };
 
@@ -171,7 +171,7 @@ function toUpsertBody(f: ProjectForm): ProjectUpsertBody {
 function compareProjects(a: Project, b: Project): number {
   const diff = (a.sortOrder ?? 0) - (b.sortOrder ?? 0);
   if (diff !== 0) return diff;
-  return a.name.localeCompare(b.name);
+  return (b.createdAt ?? "").localeCompare(a.createdAt ?? "");
 }
 
 function publicProjectHref(id: string) {
@@ -277,9 +277,8 @@ export default function ProjectsPage() {
 
   const openCreate = () => {
     setEditing(null);
-    const nextOrder = data.length
-      ? Math.max(...data.map((p) => p.sortOrder ?? 0)) + 1
-      : 0;
+    // Newest first: equal numbers are ordered by date, so match the current first one.
+    const nextOrder = Math.min(0, ...data.map((p) => p.sortOrder ?? 0));
     setForm({ ...emptyForm, sortOrder: String(nextOrder) });
     setDialogOpen(true);
   };
@@ -460,8 +459,7 @@ export default function ProjectsPage() {
           </h2>
           <p className="mt-1 max-w-2xl text-sm text-muted-foreground dark:text-zinc-400">
             Portfolio projects shown on the public website. Drafts stay hidden;
-            featured projects appear in the home page &ldquo;Our projects&rdquo;
-            section.
+            the home page shows up to 5 published projects, featured ones first.
           </p>
         </div>
         <Button onClick={openCreate} className={ctaClass}>
@@ -731,9 +729,9 @@ export default function ProjectsPage() {
                 </div>
                 <div className="flex items-center justify-between gap-4">
                   <div>
-                    <Label htmlFor="p-featured">Featured on home page</Label>
+                    <Label htmlFor="p-featured">Show first on home page</Label>
                     <p className="text-xs text-muted-foreground">
-                      Shown in the &ldquo;Our projects&rdquo; section.
+                      The home page shows up to 5 projects and picks these first.
                     </p>
                   </div>
                   <Switch
@@ -745,7 +743,7 @@ export default function ProjectsPage() {
                 <Field
                   label="Sort order"
                   htmlFor="p-sort"
-                  hint="Lower numbers appear first."
+                  hint="Lower numbers appear first; with equal numbers, the newest comes first."
                 >
                   <Input
                     id="p-sort"

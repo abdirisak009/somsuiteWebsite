@@ -284,6 +284,7 @@ const homeContent = {
       "Websites and platforms we've designed and built—live products for consulting, education, engineering, and enterprise.",
     /** The projects themselves are managed in Dashboard → Projects. */
     viewProjectLabel: "View project",
+    visitWebsiteLabel: "Visit website",
     viewAllLabel: "Explore all projects",
     viewAllHref: "/projects",
   },

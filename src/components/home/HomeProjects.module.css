@@ -4,6 +4,7 @@
   --ink-soft: rgb(238 243 238 / 0.7);
   --rule: rgb(238 243 238 / 0.14);
 
+  overflow: hidden; /* side slabs reach past the edges */
   color: var(--ink);
   border-top: 1px solid var(--rule);
 }
