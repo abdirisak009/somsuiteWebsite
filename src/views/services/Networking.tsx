@@ -1,129 +1,214 @@
 "use client";
 
-import { Card } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import Link from 'next/link';
-import { Network, Server, Shield, Zap, CheckCircle, ArrowRight } from 'lucide-react';
-import { usePageContent } from '@/components/SiteContentProvider';
-import servicesNetworkingContent from '@/content/pages/services-networking';
+import Link from "next/link";
+import {
+  Activity,
+  ArrowRight,
+  Cable,
+  Check,
+  Compass,
+  Gauge,
+  Globe,
+  LifeBuoy,
+  Monitor,
+  Router,
+  Server,
+  ShieldCheck,
+  Wifi,
+  type LucideIcon,
+} from "lucide-react";
+import { cn } from "@/lib/utils";
+import { usePageContent } from "@/components/SiteContentProvider";
+import servicesNetworkingContent from "@/content/pages/services-networking";
+import { displayFont } from "@/components/home/homeFonts";
+import styles from "./Networking.module.css";
+
+/** Icons for the service list, by position (cycled if more items are added). */
+const serviceIcons: LucideIcon[] = [Compass, Cable, ShieldCheck, Activity, Gauge, LifeBuoy];
+
+/** Diagram nodes, in the order of `diagram.nodes`; x/y are percentages of the 480×400 drawing. */
+const nodes: { icon: LucideIcon; x: number; y: number; core?: boolean }[] = [
+  { icon: Globe, x: 50, y: 11 },
+  { icon: ShieldCheck, x: 50, y: 34 },
+  { icon: Router, x: 50, y: 57, core: true },
+  { icon: Monitor, x: 17.08, y: 84 },
+  { icon: Wifi, x: 50, y: 84 },
+  { icon: Server, x: 82.92, y: 84 },
+];
+
+/** Links between the nodes, in drawing coordinates; packets travel along them. */
+const links = [
+  { d: "M240 44 V136", up: false },
+  { d: "M240 136 V228", up: false },
+  { d: "M240 228 C240 296 82 268 82 336", up: false },
+  { d: "M240 228 V336", up: true },
+  { d: "M240 228 C240 296 398 268 398 336", up: true },
+];
 
 const Networking = () => {
   const c = usePageContent("services-networking", servicesNetworkingContent);
+  const nodeNames = c.diagram?.nodes ?? [];
 
   return (
-    <div className="marketing-page">
-      {/* Hero Section */}
-      <section className="marketing-hero">
-        <div className="absolute inset-0 opacity-10">
-          <div className="tech-pattern absolute inset-0" />
-        </div>
-
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <h1 className="text-5xl md:text-6xl font-bold text-white light:text-foreground mb-6">
-                {c.hero.titleStart} <span className="text-accent">{c.hero.titleHighlight}</span>
-              </h1>
-              <p className="text-xl text-white/80 light:text-foreground-muted mb-8 leading-relaxed">
-                {c.hero.subtitle}
-              </p>
-              <Button
-                variant="default"
-                size="lg"
-                asChild
-                className="bg-accent hover:bg-accent-hover text-primary font-semibold px-10"
-              >
-                <Link href={c.hero.ctaHref}>
-                  {c.hero.ctaLabel} <ArrowRight className="ml-2" />
+    <div className={cn(styles.page, displayFont.variable)}>
+      {/* Hero */}
+      <section className={styles.hero}>
+        <div className={cn(styles.wrap, styles.heroGrid)}>
+          <div className={styles.heroCopy}>
+            {c.hero.eyebrow ? <p className={styles.eyebrow}>{c.hero.eyebrow}</p> : null}
+            <h1 className={styles.title}>
+              {c.hero.titleStart} <span className={styles.titleAccent}>{c.hero.titleHighlight}</span>
+            </h1>
+            <p className={styles.lead}>{c.hero.subtitle}</p>
+            <div className={styles.actions}>
+              <Link href={c.hero.ctaHref || "/contact"} className={styles.primary}>
+                {c.hero.ctaLabel}
+                <ArrowRight className="h-4 w-4" aria-hidden />
+              </Link>
+              {c.hero.secondaryCtaLabel ? (
+                <Link href={c.hero.secondaryCtaHref || "#approach"} className={styles.secondary}>
+                  {c.hero.secondaryCtaLabel}
                 </Link>
-              </Button>
-            </div>
-            <div className="grid grid-cols-2 gap-4">
-              {[Network, Server, Shield, Zap].map((Icon, i) => (
-                <Card key={i} className="p-8 bg-white/5 backdrop-blur-sm border-white/10 light:bg-card light:border-border flex items-center justify-center">
-                  <Icon className="w-16 h-16 text-accent" />
-                </Card>
-              ))}
+              ) : null}
             </div>
           </div>
+
+          <figure className={styles.panel} aria-label={c.diagram?.title}>
+            <figcaption className={styles.panelHead}>
+              <span className={styles.panelTitle}>{c.diagram?.title}</span>
+              {c.diagram?.note ? <span className={styles.panelNote}>{c.diagram.note}</span> : null}
+              {c.diagram?.status ? (
+                <span className={styles.panelStatus}>
+                  <span className={styles.statusDot} aria-hidden />
+                  {c.diagram.status}
+                </span>
+              ) : null}
+            </figcaption>
+
+            <div className={styles.map}>
+              <svg className={styles.links} viewBox="0 0 480 400" aria-hidden>
+                {links.map((l, i) => (
+                  <path key={i} id={`net-link-${i}`} d={l.d} className={styles.link} />
+                ))}
+                {links.map((l, i) =>
+                  [0, 1].map((k) => (
+                    <circle key={`${i}-${k}`} r="3.5" className={styles.packet}>
+                      <animateMotion
+                        dur="2.4s"
+                        begin={`-${(i * 0.35 + k * 1.2).toFixed(2)}s`}
+                        repeatCount="indefinite"
+                        keyPoints={l.up ? "1;0" : "0;1"}
+                        keyTimes="0;1"
+                        calcMode="linear"
+                      >
+                        <mpath href={`#net-link-${i}`} />
+                      </animateMotion>
+                    </circle>
+                  )),
+                )}
+              </svg>
+
+              {nodes.map((n, i) => {
+                const Icon = n.icon;
+                const name = nodeNames[i];
+                if (!name) return null;
+                return (
+                  <div
+                    key={i}
+                    className={cn(styles.node, n.core && styles.nodeCore, n.y > 80 && styles.nodeLeaf)}
+                    style={{ left: `${n.x}%`, top: `${n.y}%` }}
+                  >
+                    <span className={styles.nodeIcon}>
+                      <Icon className="h-5 w-5" strokeWidth={1.75} aria-hidden />
+                    </span>
+                    <span className={styles.nodeName}>{name}</span>
+                  </div>
+                );
+              })}
+            </div>
+          </figure>
         </div>
       </section>
 
-      {/* Services Overview */}
-      <section className="marketing-section">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold mb-4">
-              {c.services.titleStart} <span className="text-accent">{c.services.titleHighlight}</span>
+      {/* Services */}
+      <section className={styles.section}>
+        <div className={styles.wrap}>
+          <header className={styles.head}>
+            <h2 className={styles.h2}>
+              {c.services.titleStart} <span className={styles.titleAccent}>{c.services.titleHighlight}</span>
             </h2>
-            <p className="text-xl text-foreground-muted max-w-3xl mx-auto">
-              {c.services.subtitle}
-            </p>
-          </div>
+            <p className={styles.headText}>{c.services.subtitle}</p>
+          </header>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {c.services.items.map((service, i) => (
-              <Card key={i} className="p-8 hover:border-accent transition-all hover:shadow-xl">
-                <h3 className="text-xl font-bold mb-4">{service.title}</h3>
-                <p className="text-foreground-muted leading-relaxed">{service.description}</p>
-              </Card>
-            ))}
-          </div>
+          <ul className={styles.services}>
+            {c.services.items.map((s, i) => {
+              const Icon = serviceIcons[i % serviceIcons.length]!;
+              return (
+                <li key={`${i}-${s.title}`} className={styles.service}>
+                  <span className={styles.serviceIcon}>
+                    <Icon className="h-5 w-5" strokeWidth={1.75} aria-hidden />
+                  </span>
+                  <h3 className={styles.serviceTitle}>{s.title}</h3>
+                  <p className={styles.serviceText}>{s.description}</p>
+                </li>
+              );
+            })}
+          </ul>
         </div>
       </section>
 
-      {/* Benefits */}
-      <section className="marketing-section-muted">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
-            <div>
-              <h2 className="text-4xl font-bold mb-8">
-                {c.whyChooseUs.titleStart} <span className="text-accent">{c.whyChooseUs.titleHighlight}</span>
-              </h2>
-              <div className="space-y-6">
-                {c.whyChooseUs.items.map((benefit, i) => (
-                  <div key={i} className="flex items-start space-x-4">
-                    <CheckCircle className="w-6 h-6 text-accent flex-shrink-0 mt-1" />
-                    <span className="text-foreground-muted text-lg">{benefit}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
+      {/* Approach: a real sequence, so it is numbered */}
+      <section id="approach" className={cn(styles.section, styles.sectionRule)}>
+        <div className={styles.wrap}>
+          <header className={styles.head}>
+            <h2 className={styles.h2}>{c.approach.title}</h2>
+            {c.approach.subtitle ? <p className={styles.headText}>{c.approach.subtitle}</p> : null}
+          </header>
 
-            <Card className="p-10 bg-gradient-to-br from-accent/5 to-accent/10 border-accent/20">
-              <h3 className="text-2xl font-bold mb-6">{c.approach.title}</h3>
-              <div className="space-y-6">
-                {c.approach.steps.map((step, i) => (
-                  <div key={i}>
-                    <h4 className="font-bold text-lg mb-2">{i + 1}. {step.title}</h4>
-                    <p className="text-foreground-muted">{step.description}</p>
-                  </div>
-                ))}
-              </div>
-            </Card>
-          </div>
+          <ol className={styles.steps}>
+            {c.approach.steps.map((step, i) => (
+              <li key={`${i}-${step.title}`} className={styles.step}>
+                <span className={styles.stepNum}>{String(i + 1).padStart(2, "0")}</span>
+                <h3 className={styles.stepTitle}>{step.title}</h3>
+                <p className={styles.stepText}>{step.description}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* Why us */}
+      <section className={cn(styles.section, styles.sectionRule)}>
+        <div className={cn(styles.wrap, styles.why)}>
+          <h2 className={styles.h2}>
+            {c.whyChooseUs.titleStart} <span className={styles.titleAccent}>{c.whyChooseUs.titleHighlight}</span>
+          </h2>
+          <ul className={styles.checks}>
+            {c.whyChooseUs.items.map((item, i) => (
+              <li key={`${i}-${item}`} className={styles.check}>
+                <span className={styles.checkMark}>
+                  <Check className="h-3.5 w-3.5" strokeWidth={2.5} aria-hidden />
+                </span>
+                {item}
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
       {/* CTA */}
-      <section className="marketing-cta">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-4xl font-bold text-white mb-6">
-            {c.cta.title}
-          </h2>
-          <p className="text-xl text-white/80 mb-8">
-            {c.cta.subtitle}
-          </p>
-          <Button
-            variant="default"
-            size="lg"
-            asChild
-            className="bg-accent hover:bg-accent-hover text-primary font-semibold px-10"
-          >
-            <Link href={c.cta.buttonHref}>
-              {c.cta.buttonLabel} <ArrowRight className="ml-2" />
+      <section className={styles.ctaSection}>
+        <div className={styles.wrap}>
+          <div className={styles.cta}>
+            <div>
+              <h2 className={styles.ctaTitle}>{c.cta.title}</h2>
+              <p className={styles.ctaText}>{c.cta.subtitle}</p>
+            </div>
+            <Link href={c.cta.buttonHref || "/contact"} className={styles.primary}>
+              {c.cta.buttonLabel}
+              <ArrowRight className="h-4 w-4" aria-hidden />
             </Link>
-          </Button>
+          </div>
         </div>
       </section>
     </div>

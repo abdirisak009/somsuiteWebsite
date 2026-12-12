@@ -1,11 +1,20 @@
 const servicesNetworkingContent = {
   hero: {
+    eyebrow: "Networking service",
     titleStart: "Corporate",
     titleHighlight: "Networking",
     subtitle:
       "Enterprise-grade networking infrastructure designed for reliability, performance, and scalability. Build a foundation that supports your business growth.",
     ctaLabel: "Get Started",
     ctaHref: "/contact",
+    secondaryCtaLabel: "See how we work",
+    secondaryCtaHref: "#approach",
+  },
+  diagram: {
+    title: "Your network",
+    note: "Sample view",
+    status: "All links up",
+    nodes: ["Internet", "Firewall", "Core switch", "Office LAN", "Wi-Fi", "Servers"],
   },
   services: {
     titleStart: "Networking",
@@ -57,6 +66,7 @@ const servicesNetworkingContent = {
   },
   approach: {
     title: "Our Approach",
+    subtitle: "From the first site visit to the support that follows.",
     steps: [
       {
         title: "Assessment",

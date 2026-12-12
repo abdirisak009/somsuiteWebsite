@@ -32,7 +32,7 @@ const ManagedServices = () => {
                 variant="default"
                 size="lg"
                 asChild
-                className="bg-accent hover:bg-accent-hover text-primary font-semibold px-10"
+                className="bg-accent hover:bg-accent-hover text-[#1f2e25] light:text-white font-semibold px-10"
               >
                 <Link href={c.hero.ctaHref}>
                   {c.hero.ctaLabel} <ArrowRight className="ml-2" />
@@ -140,7 +140,7 @@ const ManagedServices = () => {
                 className={`p-8 ${tier.recommended ? 'border-2 border-accent shadow-xl shadow-accent/20' : 'hover:border-accent'} transition-all relative`}
               >
                 {tier.recommended && (
-                  <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-accent text-primary px-4 py-1 rounded-full text-sm font-bold">
+                  <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-accent text-[#1f2e25] light:text-white px-4 py-1 rounded-full text-sm font-bold">
                     {c.tiers.recommendedBadge}
                   </div>
                 )}
@@ -182,7 +182,7 @@ const ManagedServices = () => {
             variant="default"
             size="lg"
             asChild
-            className="bg-accent hover:bg-accent-hover text-primary font-semibold px-10"
+            className="bg-accent hover:bg-accent-hover text-[#1f2e25] light:text-white font-semibold px-10"
           >
             <Link href={c.cta.buttonHref}>
               {c.cta.buttonLabel} <ArrowRight className="ml-2" />

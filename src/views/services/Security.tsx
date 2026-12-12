@@ -32,7 +32,7 @@ const Security = () => {
             variant="default"
             size="lg"
             asChild
-            className="bg-accent hover:bg-accent-hover text-primary font-semibold px-10"
+            className="bg-accent hover:bg-accent-hover text-[#1f2e25] light:text-white font-semibold px-10"
           >
             <Link href={c.hero.ctaHref}>
               {c.hero.ctaLabel} <ArrowRight className="ml-2" />
@@ -135,7 +135,7 @@ const Security = () => {
             variant="default"
             size="lg"
             asChild
-            className="bg-accent hover:bg-accent-hover text-primary font-semibold px-10"
+            className="bg-accent hover:bg-accent-hover text-[#1f2e25] light:text-white font-semibold px-10"
           >
             <Link href={c.cta.buttonHref}>
               {c.cta.buttonLabel} <ArrowRight className="ml-2" />
